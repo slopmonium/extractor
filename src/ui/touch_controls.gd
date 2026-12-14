@@ -38,6 +38,12 @@ var reload := false
 
 # Touch index -> Role of each finger on the screen.
 var _touches: Dictionary[int, int] = {}
+# Touch index -> where that finger was last seen. Movement is worked out from
+# this rather than taken from InputEventScreenDrag.relative: Godot 4.8's web
+# platform computes relative against the wrong finger when two move at once
+# (it keys the previous position by the event's slot, not the finger), which
+# made the view jump while moving and looking together.
+var _last_positions: Dictionary[int, Vector2] = {}
 var _stick_origin := Vector2.ZERO
 var _stick_offset := Vector2.ZERO
 
@@ -59,7 +65,7 @@ func _input(event: InputEvent) -> void:
 			_release(touch.index)
 	elif event is InputEventScreenDrag:
 		var drag := make_input_local(event) as InputEventScreenDrag
-		_drag(drag.index, drag.position, drag.relative)
+		_drag(drag.index, drag.position)
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -84,6 +90,7 @@ func _press(index: int, at: Vector2) -> void:
 		var stick_free := not _touches.values().has(Role.STICK)
 		role = Role.STICK if at.x < size.x * stick_zone and stick_free else Role.LOOK
 	_touches[index] = role
+	_last_positions[index] = at
 	match role:
 		Role.STICK:
 			_stick_origin = at
@@ -100,7 +107,9 @@ func _press(index: int, at: Vector2) -> void:
 			pause_pressed.emit()
 
 
-func _drag(index: int, at: Vector2, relative: Vector2) -> void:
+func _drag(index: int, at: Vector2) -> void:
+	var relative: Vector2 = at - _last_positions.get(index, at)
+	_last_positions[index] = at
 	match _touches.get(index, Role.NONE):
 		Role.STICK:
 			_stick_offset = (at - _stick_origin).limit_length(stick_radius)
@@ -114,6 +123,7 @@ func _drag(index: int, at: Vector2, relative: Vector2) -> void:
 func _release(index: int) -> void:
 	var role: int = _touches.get(index, Role.NONE)
 	_touches.erase(index)
+	_last_positions.erase(index)
 	match role:
 		Role.STICK:
 			move = Vector2.ZERO
@@ -128,6 +138,7 @@ func _release(index: int) -> void:
 
 func _release_all() -> void:
 	_touches.clear()
+	_last_positions.clear()
 	move = Vector2.ZERO
 	sprint = false
 	fire = false
