@@ -6,7 +6,7 @@ import os
 import sys
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
 S = 7  # px per metre
-X0, Z0, X1, Z1 = -56, -44, 56, 56
+X0, Z0, X1, Z1 = -56, -44, 56, 64
 W, H = (X1 - X0) * S, (Z1 - Z0) * S
 
 BG, CARD, BORDER, FG, MUTED, GOLD = "#0e0d12", "#15131b", "#2a2633", "#ece6da", "#9c95a8", "#d6ae5c"
@@ -104,8 +104,24 @@ g += room("", "", 14, -20, 22, 20, "none")
 g.append(vtext(18, -4, "Loading Spine · 8×40 m"))
 g += room("6", "Ringing Room", 22, -20, 48, 20, "mid", "rows of call-test booths", "6 m")
 g += room("", "", -48, 20, -4, 36, "low")
-g.append(text(-20, 26.4, "1 · Freight Receiving", 14, FG, 600))
-g.append(text(-20, 29, "44×16 m · open to the roof", 11, MUTED, family="Geist Mono, monospace"))
+g.append(text(-25, 34.6, "1 · Freight Receiving · 44×16 m · open to the roof", 12, FG, 600))
+# Receiving dressing: the order cargo moves in (weigh, stage, lift) gives the cover.
+PROP = "#3a3446"
+for x0, z0, x1, z1 in [(-46, 22, -39, 22.3), (-46, 31.7, -39, 32),        # lift barriers
+                       (-41.7, 24.4, -39.3, 25.6), (-41.7, 28.9, -39.3, 30.1),  # waiting loads
+                       (-34.2, 26, -31.8, 27.2), (-34.2, 30, -31.8, 31.2),    # inbound lane
+                       (-20, 25, -18, 28), (-20.95, 31, -18.55, 32.2),        # cask stack, outbound
+                       (-27, 20.2, -15, 21.6),                                # racking
+                       (-15.3, 28.7, -14.7, 29.3), (-9.3, 28.7, -8.7, 29.3),  # ward arch
+                       (-12.8, 28.2, -11.2, 29.8), (-8.2, 30, -7.4, 31),      # cask on scale, console
+                       (-9, 20.2, -4.2, 25.3)]:                               # office
+    g.append(rect(x0, z0, x1, z1, fill=PROP, stroke="#4a4458", sw=1))
+g.append(rect(-14.5, 27, -9.5, 31, fill="none", stroke="#4a4458", sw=1, dash="3 2"))
+g.append(text(-21, 23.6, "racking", 10, MUTED))
+g.append(text(-19, 29.6, "casks", 10, MUTED))
+g.append(text(-33, 29.2, "staging", 10, MUTED))
+g.append(text(-12, 32.6, "weigh &amp; ward", 10, MUTED))
+g.append(text(-6.6, 26.6, "office", 10, MUTED))
 g += room("", "", -4, 20, 8, 36, "none")
 g.append(text(2, 22.8, "Gate Lobby", 12, FG, 600))
 g += room("9", "Quarters &amp; Canteen", 8, 20, 48, 36, "low", "canteen west · bunks east", "6 m")
@@ -139,12 +155,19 @@ g.append(text(-41, 26.6, "E1", 12, "#4cc38a", 700))
 g.append(text(-41, 28.8, "freight lift", 11, "#4cc38a", 600))
 g += [rect(44, -28, 48, -24, fill="#4cc38a", stroke="#4cc38a", sw=2, op=0.15, dash="5 3")]
 g.append(text(39, -25.6, "E3 airlock", 11, "#4cc38a", 700))
-g += marker(-19, 41, "A", "#e5484d")
-g.append(text(-19, 45.5, "spawn A · dock apron (outside)", 11, MUTED))
+g += marker(-13, 42.5, "A", "#e5484d")
+g.append(text(-6, 47.2, "spawn A · dock apron (outside)", 11, MUTED))
 g += marker(-52, -30, "B", "#e5484d")
 g += marker(52, 28, "C", "#e5484d")
 g.append(rect(-48, 36, 10, 44, fill="none", stroke=BORDER, dash="6 4"))
-g.append(text(-37, 40, "dock apron", 11, MUTED))
+g.append(text(-42, 40, "dock apron", 11, MUTED))
+# the freighter, berthed stern-first at the west dock door; walk-through hold
+for x0, z0, x1, z1 in [(-34.5, 44, -32, 52), (-20, 46, -17.5, 52)]:       # nacelles
+    g.append(rect(x0, z0, x1, z1, fill=PROP, stroke="#4a4458", sw=1))
+g.append(rect(-32, 36.2, -20, 55, fill="none", stroke=FG, sw=2))
+g.append(door(-20, 42.5, 3, True))
+g.append(text(-26, 47, "freighter", 12, FG, 600))
+g.append(text(-26, 49.2, "open hold · side hatch", 10, MUTED))
 open(f"{out}/ground.svg", "w").write(frame("Foundry 7 · Ground floor", "y = 0 m · 96 × 72 m footprint", g, legend))
 
 # ---------- upper deck (y = +6) ----------

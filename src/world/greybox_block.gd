@@ -1,8 +1,8 @@
 @tool
 class_name GreyboxBlock
 extends StaticBody3D
-## A solid box for blocking out levels. Set its size and colour; it builds its
-## own mesh and collision shape, in the editor too.
+## A box for blocking out levels. Set its size and colour; it builds its own
+## mesh and, unless it isn't solid, its collision shape, in the editor too.
 
 const SHADER := preload("res://src/world/greybox.gdshader")
 
@@ -13,6 +13,12 @@ const SHADER := preload("res://src/world/greybox.gdshader")
 @export var color := Color(0.55, 0.57, 0.6):
 	set(value):
 		color = value
+		_rebuild()
+## Off for things players and shots pass through: floor markings, small
+## props they would otherwise snag on.
+@export var solid := true:
+	set(value):
+		solid = value
 		_rebuild()
 
 # One material per colour, shared by every block.
@@ -42,6 +48,7 @@ func _rebuild() -> void:
 	var shape := BoxShape3D.new()
 	shape.size = size
 	_collision.shape = shape
+	_collision.disabled = not solid
 
 
 static func _material_for(block_color: Color) -> ShaderMaterial:

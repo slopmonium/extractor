@@ -1,34 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="784" height="700" viewBox="0 0 784 700">
-<rect width="784" height="700" fill="#0e0d12"/>
-<line x1="0" y1="0" x2="0" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="28" y1="0" x2="28" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="56" y1="0" x2="56" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="84" y1="0" x2="84" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="112" y1="0" x2="112" y2="700" stroke="#ece6da" stroke-opacity="0.14"/>
-<line x1="140" y1="0" x2="140" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="168" y1="0" x2="168" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="196" y1="0" x2="196" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="224" y1="0" x2="224" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="252" y1="0" x2="252" y2="700" stroke="#ece6da" stroke-opacity="0.14"/>
-<line x1="280" y1="0" x2="280" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="308" y1="0" x2="308" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="336" y1="0" x2="336" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="364" y1="0" x2="364" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="392" y1="0" x2="392" y2="700" stroke="#ece6da" stroke-opacity="0.14"/>
-<line x1="420" y1="0" x2="420" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="448" y1="0" x2="448" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="476" y1="0" x2="476" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="504" y1="0" x2="504" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="532" y1="0" x2="532" y2="700" stroke="#ece6da" stroke-opacity="0.14"/>
-<line x1="560" y1="0" x2="560" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="588" y1="0" x2="588" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="616" y1="0" x2="616" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="644" y1="0" x2="644" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="672" y1="0" x2="672" y2="700" stroke="#ece6da" stroke-opacity="0.14"/>
-<line x1="700" y1="0" x2="700" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="728" y1="0" x2="728" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="756" y1="0" x2="756" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
-<line x1="784" y1="0" x2="784" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="784" height="756" viewBox="0 0 784 756">
+<rect width="784" height="756" fill="#0e0d12"/>
+<line x1="0" y1="0" x2="0" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="28" y1="0" x2="28" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="56" y1="0" x2="56" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="84" y1="0" x2="84" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="112" y1="0" x2="112" y2="756" stroke="#ece6da" stroke-opacity="0.14"/>
+<line x1="140" y1="0" x2="140" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="168" y1="0" x2="168" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="196" y1="0" x2="196" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="224" y1="0" x2="224" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="252" y1="0" x2="252" y2="756" stroke="#ece6da" stroke-opacity="0.14"/>
+<line x1="280" y1="0" x2="280" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="308" y1="0" x2="308" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="336" y1="0" x2="336" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="364" y1="0" x2="364" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="392" y1="0" x2="392" y2="756" stroke="#ece6da" stroke-opacity="0.14"/>
+<line x1="420" y1="0" x2="420" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="448" y1="0" x2="448" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="476" y1="0" x2="476" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="504" y1="0" x2="504" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="532" y1="0" x2="532" y2="756" stroke="#ece6da" stroke-opacity="0.14"/>
+<line x1="560" y1="0" x2="560" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="588" y1="0" x2="588" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="616" y1="0" x2="616" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="644" y1="0" x2="644" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="672" y1="0" x2="672" y2="756" stroke="#ece6da" stroke-opacity="0.14"/>
+<line x1="700" y1="0" x2="700" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="728" y1="0" x2="728" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="756" y1="0" x2="756" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="784" y1="0" x2="784" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
 <line x1="0" y1="0" x2="784" y2="0" stroke="#ece6da" stroke-opacity="0.07"/>
 <line x1="0" y1="28" x2="784" y2="28" stroke="#ece6da" stroke-opacity="0.14"/>
 <line x1="0" y1="56" x2="784" y2="56" stroke="#ece6da" stroke-opacity="0.07"/>
@@ -55,6 +55,8 @@
 <line x1="0" y1="644" x2="784" y2="644" stroke="#ece6da" stroke-opacity="0.07"/>
 <line x1="0" y1="672" x2="784" y2="672" stroke="#ece6da" stroke-opacity="0.07"/>
 <line x1="0" y1="700" x2="784" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
+<line x1="0" y1="728" x2="784" y2="728" stroke="#ece6da" stroke-opacity="0.14"/>
+<line x1="0" y1="756" x2="784" y2="756" stroke="#ece6da" stroke-opacity="0.07"/>
 <rect x="56" y="56" width="672" height="504" fill="none" fill-opacity="1" stroke="#ece6da" stroke-width="3"/>
 <rect x="56" y="56" width="672" height="112" fill="#72a9f2" fill-opacity="0.1" stroke="#72a9f2" stroke-width="1.5"/>
 <rect x="56" y="56" width="672" height="112" fill="none" fill-opacity="1" stroke="#72a9f2" stroke-width="1.5"/>
@@ -83,8 +85,27 @@
 <text x="637.0" y="337.40000000000003" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">rows of call-test booths</text>
 <rect x="56" y="448" width="308" height="112" fill="#6fcb8e" fill-opacity="0.1" stroke="#6fcb8e" stroke-width="1.5"/>
 <rect x="56" y="448" width="308" height="112" fill="none" fill-opacity="1" stroke="#6fcb8e" stroke-width="1.5"/>
-<text x="252" y="492.80000000000007" font-family="Geist, Inter, sans-serif" font-size="14" font-weight="600" fill="#ece6da" text-anchor="middle">1 · Freight Receiving</text>
-<text x="252" y="511" font-family="Geist Mono, monospace" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">44×16 m · open to the roof</text>
+<text x="217" y="550.1999999999999" font-family="Geist, Inter, sans-serif" font-size="12" font-weight="600" fill="#ece6da" text-anchor="middle">1 · Freight Receiving · 44×16 m · open to the roof</text>
+<rect x="70" y="462" width="49" height="2.099999999999966" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="70" y="529.9" width="49" height="2.1000000000000227" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="100.09999999999998" y="478.80000000000007" width="16.80000000000004" height="8.399999999999864" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="100.09999999999998" y="510.30000000000007" width="16.80000000000004" height="8.399999999999864" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="152.59999999999997" y="490" width="16.80000000000004" height="8.400000000000034" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="152.59999999999997" y="518" width="16.80000000000004" height="8.399999999999977" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="252" y="483" width="14" height="21" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="245.34999999999997" y="525" width="16.800000000000068" height="8.399999999999977" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="203" y="449.40000000000003" width="84" height="9.799999999999898" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="284.90000000000003" y="508.90000000000003" width="4.199999999999932" height="4.199999999999989" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="326.90000000000003" y="508.90000000000003" width="4.199999999999932" height="4.199999999999989" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="302.40000000000003" y="505.40000000000003" width="11.199999999999932" height="11.199999999999989" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="334.59999999999997" y="518" width="5.600000000000023" height="7" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="329" y="449.40000000000003" width="33.599999999999966" height="35.69999999999993" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="290.5" y="497" width="35.0" height="28" fill="none" fill-opacity="1" stroke="#4a4458" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="245" y="473.19999999999993" font-family="Geist, Inter, sans-serif" font-size="10" font-weight="400" fill="#9c95a8" text-anchor="middle">racking</text>
+<text x="259" y="515.1999999999999" font-family="Geist, Inter, sans-serif" font-size="10" font-weight="400" fill="#9c95a8" text-anchor="middle">casks</text>
+<text x="161" y="512.4" font-family="Geist, Inter, sans-serif" font-size="10" font-weight="400" fill="#9c95a8" text-anchor="middle">staging</text>
+<text x="308" y="536.1999999999999" font-family="Geist, Inter, sans-serif" font-size="10" font-weight="400" fill="#9c95a8" text-anchor="middle">weigh &amp; ward</text>
+<text x="345.8" y="494.19999999999993" font-family="Geist, Inter, sans-serif" font-size="10" font-weight="400" fill="#9c95a8" text-anchor="middle">office</text>
 <rect x="364" y="448" width="84" height="112" fill="#9c95a8" fill-opacity="0.1" stroke="#9c95a8" stroke-width="1.5"/>
 <rect x="364" y="448" width="84" height="112" fill="none" fill-opacity="1" stroke="#9c95a8" stroke-width="1.5"/>
 <text x="406" y="467.59999999999997" font-family="Geist, Inter, sans-serif" font-size="12" font-weight="600" fill="#ece6da" text-anchor="middle">Gate Lobby</text>
@@ -142,31 +163,37 @@
 <text x="105" y="509.59999999999997" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#4cc38a" text-anchor="middle">freight lift</text>
 <rect x="700" y="112" width="28" height="28" fill="#4cc38a" fill-opacity="0.15" stroke="#4cc38a" stroke-width="2" stroke-dasharray="5 3"/>
 <text x="665" y="128.79999999999998" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="700" fill="#4cc38a" text-anchor="middle">E3 airlock</text>
-<circle cx="259" cy="595" r="11.200000000000001" fill="#e5484d" fill-opacity="0.18" stroke="#e5484d" stroke-width="2"/>
-<text x="259" y="598.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="700" fill="#e5484d" text-anchor="middle">A</text>
-<text x="259" y="626.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">spawn A · dock apron (outside)</text>
+<circle cx="301" cy="605.5" r="11.200000000000001" fill="#e5484d" fill-opacity="0.18" stroke="#e5484d" stroke-width="2"/>
+<text x="301" y="609.0" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="700" fill="#e5484d" text-anchor="middle">A</text>
+<text x="350" y="638.4" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">spawn A · dock apron (outside)</text>
 <circle cx="28" cy="98" r="11.200000000000001" fill="#e5484d" fill-opacity="0.18" stroke="#e5484d" stroke-width="2"/>
 <text x="28" y="101.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="700" fill="#e5484d" text-anchor="middle">B</text>
 <circle cx="756" cy="504" r="11.200000000000001" fill="#e5484d" fill-opacity="0.18" stroke="#e5484d" stroke-width="2"/>
 <text x="756" y="507.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="700" fill="#e5484d" text-anchor="middle">C</text>
 <rect x="56" y="560" width="406" height="56" fill="none" fill-opacity="1" stroke="#2a2633" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="133" y="588" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">dock apron</text>
+<text x="98" y="588" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">dock apron</text>
+<rect x="150.5" y="616" width="17.5" height="56" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="252" y="630" width="17.5" height="42" fill="#3a3446" fill-opacity="1" stroke="#4a4458" stroke-width="1"/>
+<rect x="168" y="561.4" width="84" height="131.60000000000002" fill="none" fill-opacity="1" stroke="#ece6da" stroke-width="2"/>
+<rect x="249.20000000000002" y="595.0" width="5.599999999999966" height="21.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
+<text x="210" y="637" font-family="Geist, Inter, sans-serif" font-size="12" font-weight="600" fill="#ece6da" text-anchor="middle">freighter</text>
+<text x="210" y="652.4" font-family="Geist, Inter, sans-serif" font-size="10" font-weight="400" fill="#9c95a8" text-anchor="middle">open hold · side hatch</text>
 <text x="14" y="21" font-family="Cinzel, Georgia, serif" font-size="20" font-weight="700" fill="#ece6da" text-anchor="start">Foundry 7 · Ground floor</text>
 <text x="14" y="39.20000000000001" font-family="Geist Mono, monospace" font-size="12" font-weight="500" fill="#d6ae5c" text-anchor="start">y = 0 m · 96 × 72 m footprint</text>
-<rect x="14" y="655" width="12" height="12" fill="#6fcb8e" fill-opacity="0.6"/>
-<text x="30.79999999999999" y="665" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">low loot</text>
-<rect x="105.0" y="655" width="12" height="12" fill="#72a9f2" fill-opacity="0.6"/>
-<text x="121.79999999999998" y="665" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">mid loot</text>
-<rect x="196.0" y="655" width="12" height="12" fill="#e8a33d" fill-opacity="0.6"/>
-<text x="212.79999999999998" y="665" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">high loot</text>
-<rect x="294.0" y="655" width="12" height="12" fill="#b39af7" fill-opacity="0.6"/>
-<text x="310.8" y="665" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">stairs (ramps)</text>
-<rect x="427.0" y="655" width="12" height="12" fill="#d6ae5c" fill-opacity="0.6"/>
-<text x="443.8" y="665" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">openings</text>
-<rect x="518.0" y="655" width="12" height="12" fill="#4cc38a" fill-opacity="0.6"/>
-<text x="534.8000000000001" y="665" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">extraction</text>
-<rect x="623.0" y="655" width="12" height="12" fill="#e5484d" fill-opacity="0.6"/>
-<text x="639.8000000000001" y="665" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">party spawn</text>
-<line x1="14" y1="689.5" x2="154" y2="689.5" stroke="#ece6da" stroke-width="2"/>
-<text x="168" y="692.3000000000001" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">20 m · grid 4 m · north up · x east, z south, origin at the furnace</text>
+<rect x="14" y="711" width="12" height="12" fill="#6fcb8e" fill-opacity="0.6"/>
+<text x="30.79999999999999" y="721" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">low loot</text>
+<rect x="105.0" y="711" width="12" height="12" fill="#72a9f2" fill-opacity="0.6"/>
+<text x="121.79999999999998" y="721" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">mid loot</text>
+<rect x="196.0" y="711" width="12" height="12" fill="#e8a33d" fill-opacity="0.6"/>
+<text x="212.79999999999998" y="721" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">high loot</text>
+<rect x="294.0" y="711" width="12" height="12" fill="#b39af7" fill-opacity="0.6"/>
+<text x="310.8" y="721" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">stairs (ramps)</text>
+<rect x="427.0" y="711" width="12" height="12" fill="#d6ae5c" fill-opacity="0.6"/>
+<text x="443.8" y="721" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">openings</text>
+<rect x="518.0" y="711" width="12" height="12" fill="#4cc38a" fill-opacity="0.6"/>
+<text x="534.8000000000001" y="721" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">extraction</text>
+<rect x="623.0" y="711" width="12" height="12" fill="#e5484d" fill-opacity="0.6"/>
+<text x="639.8000000000001" y="721" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">party spawn</text>
+<line x1="14" y1="745.5" x2="154" y2="745.5" stroke="#ece6da" stroke-width="2"/>
+<text x="168" y="748.3000000000001" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="start">20 m · grid 4 m · north up · x east, z south, origin at the furnace</text>
 </svg>

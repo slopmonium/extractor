@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://src/maps/game_map.gd" id="1_njtjh"]
 [ext_resource type="Script" path="res://src/world/greybox_block.gd" id="2_hm8sw"]
 [ext_resource type="PackedScene" path="res://src/raid/extraction_zone.tscn" id="3_bmiw6"]
-[ext_resource type="Script" path="res://src/raid/extraction_zone.gd" id="4_6pgeo"]
 [ext_resource type="Script" path="res://src/maps/foundry_7/toll.gd" id="5_h4mut"]
 [ext_resource type="Script" path="res://src/maps/foundry_7/toll_gate.gd" id="6_831i1"]
 [ext_resource type="Script" path="res://src/maps/foundry_7/toll_lights.gd" id="7_mbkon"]
@@ -12,7 +11,6 @@
 [ext_resource type="Script" path="res://src/maps/foundry_7/escape_pod.gd" id="10_0n2rv"]
 [ext_resource type="Script" path="res://src/maps/spawn_layout.gd" id="11_7f3cc"]
 [ext_resource type="PackedScene" path="res://src/world/target_dummy.tscn" id="12_y6aa3"]
-[ext_resource type="Script" path="res://src/world/target_dummy.gd" id="13_h3ewd"]
 [ext_resource type="Script" path="res://src/world/kill_volume.gd" id="14_j7o2p"]
 
 [sub_resource type="Environment" id="Environment_df0vb"]
@@ -116,6 +114,18 @@ light_color = Color(1, 0.85, 0.6, 1)
 light_energy = 1.1
 omni_range = 14.0
 omni_attenuation = 0.8
+
+[node name="LiftBeacon" type="OmniLight3D" parent="Lights" unique_id=1147131151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 12, 27)
+light_color = Color(0.4, 1, 0.6, 1)
+light_energy = 1.4
+omni_range = 14.0
+
+[node name="HoldLight" type="OmniLight3D" parent="Lights" unique_id=442215137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 5, 45)
+light_color = Color(1, 0.85, 0.65, 1)
+light_energy = 0.9
+omni_range = 10.0
 
 [node name="Shell" type="Node3D" parent="." unique_id=1222301109]
 
@@ -1195,54 +1205,561 @@ script = ExtResource("2_hm8sw")
 size = Vector3(0.6, 16, 0.6)
 color = Color(0.3, 0.6, 0.45, 1)
 
-[node name="Freighter" type="StaticBody3D" parent="Receiving" unique_id=2107371486]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 2.5, 27.5)
-script = ExtResource("2_hm8sw")
-size = Vector3(14.000001, 5, 7.0000005)
-color = Color(0.4, 0.38, 0.45, 1)
+[node name="GravLift" type="Node3D" parent="Receiving" unique_id=1956976833]
 
-[node name="FreighterRamp" type="StaticBody3D" parent="Receiving" unique_id=629796443]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.3, 32)
+[node name="BarrierNorth" type="StaticBody3D" parent="Receiving/GravLift" unique_id=2036770560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.5, 0.5, 22.15)
 script = ExtResource("2_hm8sw")
-size = Vector3(4, 0.6, 2)
-color = Color(0.4, 0.38, 0.45, 1)
+size = Vector3(7.0000005, 1, 0.3)
+color = Color(0.86, 0.68, 0.2, 1)
 
-[node name="Crate1" type="StaticBody3D" parent="Receiving" unique_id=1821463087]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.75, 23)
+[node name="BarrierSouth" type="StaticBody3D" parent="Receiving/GravLift" unique_id=535471905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.5, 0.5, 31.85)
 script = ExtResource("2_hm8sw")
-size = Vector3(1.5000001, 1.5000001, 1.5000001)
-color = Color(0.47, 0.44, 0.4, 1)
+size = Vector3(7.0000005, 1, 0.3)
+color = Color(0.86, 0.68, 0.2, 1)
 
-[node name="Crate2" type="StaticBody3D" parent="Receiving" unique_id=869102089]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.75, 31)
-script = ExtResource("2_hm8sw")
-size = Vector3(1.5000001, 1.5000001, 1.5000001)
-color = Color(0.47, 0.44, 0.4, 1)
+[node name="WaitingLoad1" type="Node3D" parent="Receiving/GravLift" unique_id=1296338573]
 
-[node name="Crate3" type="StaticBody3D" parent="Receiving" unique_id=724652182]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0.75, 34)
+[node name="Pallet" type="StaticBody3D" parent="Receiving/GravLift/WaitingLoad1" unique_id=1827999180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.5, 0.075, 25)
 script = ExtResource("2_hm8sw")
-size = Vector3(1.5000001, 1.5000001, 1.5000001)
-color = Color(0.47, 0.44, 0.4, 1)
+size = Vector3(2.4, 0.15, 1.2)
+color = Color(0.45, 0.36, 0.3, 1)
 
-[node name="Crate4" type="StaticBody3D" parent="Receiving" unique_id=529885348]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.75, 27)
+[node name="Casks" type="StaticBody3D" parent="Receiving/GravLift/WaitingLoad1" unique_id=1969009520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.5, 0.625, 25)
 script = ExtResource("2_hm8sw")
-size = Vector3(1.5000001, 1.5000001, 1.5000001)
-color = Color(0.47, 0.44, 0.4, 1)
+size = Vector3(2.2, 0.95000005, 1)
+color = Color(0.3, 0.55, 0.55, 1)
 
-[node name="Crate5" type="StaticBody3D" parent="Receiving" unique_id=1250415508]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 0.75, 34.5)
+[node name="WaitingLoad2" type="Node3D" parent="Receiving/GravLift" unique_id=1830287290]
+
+[node name="Pallet" type="StaticBody3D" parent="Receiving/GravLift/WaitingLoad2" unique_id=1337174351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.5, 0.075, 29.5)
 script = ExtResource("2_hm8sw")
-size = Vector3(1.5000001, 1.5000001, 1.5000001)
-color = Color(0.47, 0.44, 0.4, 1)
+size = Vector3(2.4, 0.15, 1.2)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="Casks" type="StaticBody3D" parent="Receiving/GravLift/WaitingLoad2" unique_id=719842532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.5, 0.625, 29.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.2, 0.95000005, 1)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="Controls" type="StaticBody3D" parent="Receiving/GravLift" unique_id=678529394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.199997, 0.6, 22.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.8, 1.2, 0.6)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="ControlsLamp" type="StaticBody3D" parent="Receiving/GravLift" unique_id=1761611015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.2, 1.2750001, 22.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 0.15, 0.4)
+color = Color(0.3, 0.6, 0.45, 1)
+
+[node name="CarriageNorth" type="StaticBody3D" parent="Receiving/GravLift" unique_id=1103970822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 13.6, 22)
+script = ExtResource("2_hm8sw")
+size = Vector3(10, 0.4, 0.4)
+color = Color(0.3, 0.6, 0.45, 1)
+
+[node name="CarriageSouth" type="StaticBody3D" parent="Receiving/GravLift" unique_id=544258901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 13.6, 32)
+script = ExtResource("2_hm8sw")
+size = Vector3(10, 0.4, 0.4)
+color = Color(0.3, 0.6, 0.45, 1)
+
+[node name="CarriageWest" type="StaticBody3D" parent="Receiving/GravLift" unique_id=1477772249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 13.6, 27)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.4, 0.4, 10)
+color = Color(0.3, 0.6, 0.45, 1)
+
+[node name="CarriageEast" type="StaticBody3D" parent="Receiving/GravLift" unique_id=353545959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 13.6, 27)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.4, 0.4, 10)
+color = Color(0.3, 0.6, 0.45, 1)
+
+[node name="Emitter" type="StaticBody3D" parent="Receiving/GravLift" unique_id=851076905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 13, 27)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 0.8, 3.0000002)
+color = Color(0.3, 0.6, 0.45, 1)
+
+[node name="Docks" type="Node3D" parent="Receiving" unique_id=1857696378]
+
+[node name="LevelerWest" type="StaticBody3D" parent="Receiving/Docks" unique_id=793264048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.005, 35.1)
+script = ExtResource("2_hm8sw")
+size = Vector3(8, 0.010000001, 1.4000001)
+color = Color(0.86, 0.68, 0.2, 1)
+solid = false
+
+[node name="BumperWWest" type="StaticBody3D" parent="Receiving/Docks" unique_id=2046631831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.2, 0.4, 35.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.4, 0.8, 0.4)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="BumperEWest" type="StaticBody3D" parent="Receiving/Docks" unique_id=1516811157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.8, 0.4, 35.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.4, 0.8, 0.4)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="LevelerEast" type="StaticBody3D" parent="Receiving/Docks" unique_id=2119668188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.005, 35.1)
+script = ExtResource("2_hm8sw")
+size = Vector3(8, 0.010000001, 1.4000001)
+color = Color(0.86, 0.68, 0.2, 1)
+solid = false
+
+[node name="BumperWEast" type="StaticBody3D" parent="Receiving/Docks" unique_id=1867297242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 0.4, 35.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.4, 0.8, 0.4)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="BumperEEast" type="StaticBody3D" parent="Receiving/Docks" unique_id=1103060582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 0.4, 35.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.4, 0.8, 0.4)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="GravSled" type="StaticBody3D" parent="Receiving/Docks" unique_id=652219259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 0.6, 33.3)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.4, 0.8, 1.4000001)
+color = Color(0.86, 0.68, 0.2, 1)
+
+[node name="SledCask" type="StaticBody3D" parent="Receiving/Docks" unique_id=1611846027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 1.65, 33.300003)
+script = ExtResource("2_hm8sw")
+size = Vector3(1.4000001, 1.3000001, 1.2)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="Staging" type="Node3D" parent="Receiving" unique_id=1419249325]
+
+[node name="LaneLine1" type="StaticBody3D" parent="Receiving/Staging" unique_id=296942905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 0.005, 23.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(13.000001, 0.010000001, 0.2)
+color = Color(0.86, 0.68, 0.2, 1)
+solid = false
+
+[node name="LaneLine2" type="StaticBody3D" parent="Receiving/Staging" unique_id=1626817041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 0.005, 33.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(13.000001, 0.010000001, 0.2)
+color = Color(0.86, 0.68, 0.2, 1)
+solid = false
+
+[node name="LaneLine3" type="StaticBody3D" parent="Receiving/Staging" unique_id=1571096661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.005, 28.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.2, 0.010000001, 9.8)
+color = Color(0.86, 0.68, 0.2, 1)
+solid = false
+
+[node name="LaneLine4" type="StaticBody3D" parent="Receiving/Staging" unique_id=1462070973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.005, 28.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.2, 0.010000001, 9.8)
+color = Color(0.86, 0.68, 0.2, 1)
+solid = false
+
+[node name="Inbound1" type="Node3D" parent="Receiving/Staging" unique_id=529630065]
+
+[node name="Pallet" type="StaticBody3D" parent="Receiving/Staging/Inbound1" unique_id=1231275294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0.075, 26.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.4, 0.15, 1.2)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="Casks" type="StaticBody3D" parent="Receiving/Staging/Inbound1" unique_id=890276992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0.625, 26.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.2, 0.95000005, 1)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="Inbound2" type="Node3D" parent="Receiving/Staging" unique_id=69215515]
+
+[node name="Pallet" type="StaticBody3D" parent="Receiving/Staging/Inbound2" unique_id=213100845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0.075, 30.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.4, 0.15, 1.2)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="Casks" type="StaticBody3D" parent="Receiving/Staging/Inbound2" unique_id=977409679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0.625, 30.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.2, 0.95000005, 1)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="CaskStack" type="Node3D" parent="Receiving/Staging" unique_id=97084261]
+
+[node name="Pallet" type="StaticBody3D" parent="Receiving/Staging/CaskStack" unique_id=949058272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0.075, 26.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(2, 0.15, 3.0000002)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="Casks" type="StaticBody3D" parent="Receiving/Staging/CaskStack" unique_id=718012261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 1.375, 26.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(1.8000001, 2.45, 2.8000002)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="Outbound" type="Node3D" parent="Receiving/Staging" unique_id=522840928]
+
+[node name="Pallet" type="StaticBody3D" parent="Receiving/Staging/Outbound" unique_id=1540178786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.75, 0.075, 31.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.5, 0.15, 1.2)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="Casks" type="StaticBody3D" parent="Receiving/Staging/Outbound" unique_id=1594205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.75, 0.625, 31.600002)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.3000002, 0.95000005, 1)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="WeighStation" type="Node3D" parent="Receiving" unique_id=1258374890]
+
+[node name="Scale" type="StaticBody3D" parent="Receiving/WeighStation" unique_id=461457397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.005, 29)
+script = ExtResource("2_hm8sw")
+size = Vector3(5, 0.010000001, 4)
+color = Color(0.42, 0.45, 0.5, 1)
+solid = false
+
+[node name="ArchWest" type="StaticBody3D" parent="Receiving/WeighStation" unique_id=238361305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.1, 29)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 4.2000003, 0.6)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="ArchEast" type="StaticBody3D" parent="Receiving/WeighStation" unique_id=1301655063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.1, 29)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 4.2000003, 0.6)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="ArchLintel" type="StaticBody3D" parent="Receiving/WeighStation" unique_id=1405342507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.3, 29)
+script = ExtResource("2_hm8sw")
+size = Vector3(6.6000004, 0.6, 0.6)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="WardLamp" type="StaticBody3D" parent="Receiving/WeighStation" unique_id=1248802936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3.9, 29)
+script = ExtResource("2_hm8sw")
+size = Vector3(1.2, 0.2, 0.4)
+color = Color(0.3, 0.6, 0.45, 1)
+
+[node name="CaskOnScale" type="Node3D" parent="Receiving/WeighStation" unique_id=1577494545]
+
+[node name="Pallet" type="StaticBody3D" parent="Receiving/WeighStation/CaskOnScale" unique_id=1812079414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.075, 29)
+script = ExtResource("2_hm8sw")
+size = Vector3(1.6, 0.15, 1.6)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="Casks" type="StaticBody3D" parent="Receiving/WeighStation/CaskOnScale" unique_id=308390525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.625, 29)
+script = ExtResource("2_hm8sw")
+size = Vector3(1.4000001, 0.95000005, 1.4000001)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="Console" type="StaticBody3D" parent="Receiving/WeighStation" unique_id=901159555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 0.6, 30.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.8, 1.2, 1)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="Office" type="Node3D" parent="Receiving" unique_id=585915564]
+
+[node name="West1" type="StaticBody3D" parent="Receiving/Office" unique_id=2116142147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.5, 20.475)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.2, 3.0000002, 0.55)
+color = Color(0.4, 0.43, 0.5, 1)
+
+[node name="West2" type="StaticBody3D" parent="Receiving/Office" unique_id=593733419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.55, 22.75)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.2, 1.1, 4)
+color = Color(0.4, 0.43, 0.5, 1)
+
+[node name="West3" type="StaticBody3D" parent="Receiving/Office" unique_id=60618845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.7, 22.75)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.2, 0.6, 4)
+color = Color(0.4, 0.43, 0.5, 1)
+
+[node name="West4" type="StaticBody3D" parent="Receiving/Office" unique_id=81125515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.5, 25.025)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.2, 3.0000002, 0.55)
+color = Color(0.4, 0.43, 0.5, 1)
+
+[node name="South1" type="StaticBody3D" parent="Receiving/Office" unique_id=1885186910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.85, 1.5, 25.2)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.5, 3.0000002, 0.2)
+color = Color(0.4, 0.43, 0.5, 1)
+
+[node name="South2" type="StaticBody3D" parent="Receiving/Office" unique_id=2055840084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6000004, 2.7, 25.2)
+script = ExtResource("2_hm8sw")
+size = Vector3(2, 0.6, 0.2)
+color = Color(0.4, 0.43, 0.5, 1)
+
+[node name="South3" type="StaticBody3D" parent="Receiving/Office" unique_id=1539111674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.35, 1.5, 25.2)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.5, 3.0000002, 0.2)
+color = Color(0.4, 0.43, 0.5, 1)
+
+[node name="South4" type="StaticBody3D" parent="Receiving/Office" unique_id=288871745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.55, 25.2)
+script = ExtResource("2_hm8sw")
+size = Vector3(1.6, 1.1, 0.2)
+color = Color(0.4, 0.43, 0.5, 1)
+
+[node name="South5" type="StaticBody3D" parent="Receiving/Office" unique_id=412527816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 2.7, 25.2)
+script = ExtResource("2_hm8sw")
+size = Vector3(1.6, 0.6, 0.2)
+color = Color(0.4, 0.43, 0.5, 1)
+
+[node name="South6" type="StaticBody3D" parent="Receiving/Office" unique_id=1187842414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35, 1.5, 25.2)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 3.0000002, 0.2)
+color = Color(0.4, 0.43, 0.5, 1)
+
+[node name="Roof" type="StaticBody3D" parent="Receiving/Office" unique_id=329809746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 3.1, 22.8)
+script = ExtResource("2_hm8sw")
+size = Vector3(5, 0.2, 5.2000003)
+color = Color(0.4, 0.43, 0.5, 1)
+
+[node name="Desk" type="StaticBody3D" parent="Receiving/Office" unique_id=901706224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.4, 21.3)
+script = ExtResource("2_hm8sw")
+size = Vector3(2, 0.8, 1)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="ManifestTerminal" type="StaticBody3D" parent="Receiving/Office" unique_id=1095767026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 1, 21.2)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 0.4, 0.4)
+color = Color(0.15, 0.17, 0.25, 1)
+
+[node name="FileCabinet" type="StaticBody3D" parent="Receiving/Office" unique_id=100676815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, 0.7, 20.7)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.8, 1.4000001, 0.6)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="Racking" type="Node3D" parent="Receiving" unique_id=1008150504]
+
+[node name="Upright" type="StaticBody3D" parent="Receiving/Racking" unique_id=578189005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 2.6, 20.900002)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.16000001, 5.2000003, 1.4000001)
+color = Color(0.86, 0.68, 0.2, 1)
+
+[node name="Upright2" type="StaticBody3D" parent="Receiving/Racking" unique_id=1201234309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 2.6, 20.900002)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.16000001, 5.2000003, 1.4000001)
+color = Color(0.86, 0.68, 0.2, 1)
+
+[node name="Upright3" type="StaticBody3D" parent="Receiving/Racking" unique_id=300457160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 2.6, 20.900002)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.16000001, 5.2000003, 1.4000001)
+color = Color(0.86, 0.68, 0.2, 1)
+
+[node name="Upright4" type="StaticBody3D" parent="Receiving/Racking" unique_id=1967810977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.6, 20.900002)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.16000001, 5.2000003, 1.4000001)
+color = Color(0.86, 0.68, 0.2, 1)
+
+[node name="Beam" type="StaticBody3D" parent="Receiving/Racking" unique_id=661239592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 2.475, 20.900002)
+script = ExtResource("2_hm8sw")
+size = Vector3(12.000001, 0.15, 1.4000001)
+color = Color(0.86, 0.68, 0.2, 1)
+
+[node name="Beam2" type="StaticBody3D" parent="Receiving/Racking" unique_id=108173265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 4.875, 20.900002)
+script = ExtResource("2_hm8sw")
+size = Vector3(12.000001, 0.15, 1.4000001)
+color = Color(0.86, 0.68, 0.2, 1)
+
+[node name="Bay1Low" type="Node3D" parent="Receiving/Racking" unique_id=178181828]
+
+[node name="Pallet" type="StaticBody3D" parent="Receiving/Racking/Bay1Low" unique_id=310007214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.8, 0.075, 20.9)
+script = ExtResource("2_hm8sw")
+size = Vector3(1.8000001, 0.15, 1.2)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="Casks" type="StaticBody3D" parent="Receiving/Racking/Bay1Low" unique_id=1228037328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.8, 0.675, 20.9)
+script = ExtResource("2_hm8sw")
+size = Vector3(1.6, 1.0500001, 1)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="Bay3Low" type="Node3D" parent="Receiving/Racking" unique_id=445124028]
+
+[node name="Pallet" type="StaticBody3D" parent="Receiving/Racking/Bay3Low" unique_id=2024649225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.075, 20.9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.2, 0.15, 1.2)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="Casks" type="StaticBody3D" parent="Receiving/Racking/Bay3Low" unique_id=1513922555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.1750001, 20.9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 2.0500002, 1)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="Bay1High" type="StaticBody3D" parent="Receiving/Racking" unique_id=924920857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.25, 3.125, 20.9)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.5, 1.1500001, 1)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="Bay2High" type="StaticBody3D" parent="Receiving/Racking" unique_id=1674815634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.1, 3.125, 20.9)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.2, 1.1500001, 1)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="Bay3High" type="StaticBody3D" parent="Receiving/Racking" unique_id=1357971468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.9, 3.125, 20.9)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.2, 1.1500001, 1)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="Crane" type="Node3D" parent="Receiving" unique_id=1009856726]
+
+[node name="RailNorth" type="StaticBody3D" parent="Receiving/Crane" unique_id=259568449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 10.25, 20.400002)
+script = ExtResource("2_hm8sw")
+size = Vector3(43.600002, 0.5, 0.4)
+color = Color(0.72, 0.55, 0.25, 1)
+
+[node name="RailSouth" type="StaticBody3D" parent="Receiving/Crane" unique_id=209048986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 10.25, 35.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(43.600002, 0.5, 0.4)
+color = Color(0.72, 0.55, 0.25, 1)
+
+[node name="Bridge" type="StaticBody3D" parent="Receiving/Crane" unique_id=987298432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 10.4, 28)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.8, 0.8, 14.800001)
+color = Color(0.72, 0.55, 0.25, 1)
+
+[node name="Trolley" type="StaticBody3D" parent="Receiving/Crane" unique_id=447497794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.8, 9.6, 26.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.4, 0.8, 2)
+color = Color(0.72, 0.55, 0.25, 1)
+
+[node name="Cable" type="StaticBody3D" parent="Receiving/Crane" unique_id=507510789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.8, 7.3999996, 26.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.1, 3.6000001, 0.1)
+color = Color(0.42, 0.45, 0.5, 1)
+solid = false
+
+[node name="HangingCask" type="StaticBody3D" parent="Receiving/Crane" unique_id=1054214402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.8, 4.8999996, 26.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(1.4000001, 1.4000001, 1.4000001)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="Evacuation" type="Node3D" parent="Receiving" unique_id=884057671]
+
+[node name="HardHat1" type="StaticBody3D" parent="Receiving/Evacuation" unique_id=1245994782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 0.075, 33)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 0.15, 0.3)
+color = Color(0.92, 0.76, 0.2, 1)
+solid = false
+
+[node name="HardHat2" type="StaticBody3D" parent="Receiving/Evacuation" unique_id=913421893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0.075, 30.2)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 0.15, 0.3)
+color = Color(0.92, 0.76, 0.2, 1)
+solid = false
+
+[node name="HardHat3" type="StaticBody3D" parent="Receiving/Evacuation" unique_id=1471125474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.075, 34.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 0.15, 0.3)
+color = Color(0.92, 0.76, 0.2, 1)
+solid = false
+
+[node name="HardHat4" type="StaticBody3D" parent="Receiving/Evacuation" unique_id=1746961724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0.075, 31)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 0.15, 0.3)
+color = Color(0.92, 0.76, 0.2, 1)
+solid = false
+
+[node name="HardHat5" type="StaticBody3D" parent="Receiving/Evacuation" unique_id=768297049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0.075, 22.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 0.15, 0.3)
+color = Color(0.92, 0.76, 0.2, 1)
+solid = false
+
+[node name="Phone1" type="StaticBody3D" parent="Receiving/Evacuation" unique_id=2092482214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.5, 0.01, 34.8)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.080000006, 0.020000001, 0.16000001)
+color = Color(0.15, 0.17, 0.25, 1)
+solid = false
+
+[node name="Phone2" type="StaticBody3D" parent="Receiving/Evacuation" unique_id=1455347195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.4, 0.01, 27.8)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.080000006, 0.020000001, 0.16000001)
+color = Color(0.15, 0.17, 0.25, 1)
+solid = false
+
+[node name="Phone3" type="StaticBody3D" parent="Receiving/Evacuation" unique_id=16240394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 0.01, 32.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.080000006, 0.020000001, 0.16000001)
+color = Color(0.15, 0.17, 0.25, 1)
+solid = false
+
+[node name="Phone4" type="StaticBody3D" parent="Receiving/Evacuation" unique_id=1008535110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.5, 0.01, 24.1)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.080000006, 0.020000001, 0.16000001)
+color = Color(0.15, 0.17, 0.25, 1)
+solid = false
 
 [node name="GateLobby" type="Node3D" parent="." unique_id=2034072683]
 
 [node name="Desk" type="StaticBody3D" parent="GateLobby" unique_id=1965139581]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.55, 27.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0.55, 23.25)
 script = ExtResource("2_hm8sw")
-size = Vector3(1.8000001, 1.1, 5)
+size = Vector3(1, 1.1, 3.5)
 color = Color(0.45, 0.36, 0.3, 1)
 
 [node name="ST4" type="StaticBody3D" parent="GateLobby" unique_id=544647810]
@@ -1917,34 +2434,46 @@ outline_modulate = Color(0.05, 0.05, 0.07, 0.9)
 text = "Airlock"
 font_size = 48
 
+[node name="ReceivingOffice" type="Label3D" parent="Signs" unique_id=206912852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.6, 25.45)
+pixel_size = 0.016
+modulate = Color(0.93, 0.9, 0.85, 1)
+outline_modulate = Color(0.05, 0.05, 0.07, 0.9)
+text = "Receiving Office"
+font_size = 40
+
+[node name="WeighAndWard" type="Label3D" parent="Signs" unique_id=1553259362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 5, 29.35)
+pixel_size = 0.016
+modulate = Color(0.93, 0.9, 0.85, 1)
+outline_modulate = Color(0.05, 0.05, 0.07, 0.9)
+text = "Weigh & Ward"
+font_size = 40
+
+[node name="TitheOfIce" type="Label3D" parent="Signs" unique_id=1750862783]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.9, 4.6, 46)
+pixel_size = 0.016
+modulate = Color(0.93, 0.9, 0.85, 1)
+outline_modulate = Color(0.05, 0.05, 0.07, 0.9)
+text = "CRV Tithe of Ice"
+font_size = 56
+
 [node name="Raid" type="Node3D" parent="." unique_id=1321422226]
 
 [node name="ExtractionZones" type="Node3D" parent="Raid" unique_id=1652862876]
 
-[node name="FreightLift" type="Area3D" parent="Raid/ExtractionZones" unique_id=1377611341 instance=ExtResource("3_bmiw6")]
+[node name="FreightLift" parent="Raid/ExtractionZones" unique_id=1377611341 instance=ExtResource("3_bmiw6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 0, 27)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("4_6pgeo")
 extract_time = 30.0
 radius = 4.0
 
-[node name="EscapePod" type="Area3D" parent="Raid/ExtractionZones" unique_id=1221929590 instance=ExtResource("3_bmiw6")]
+[node name="EscapePod" parent="Raid/ExtractionZones" unique_id=1221929590 instance=ExtResource("3_bmiw6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 6, 6)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("4_6pgeo")
 radius = 1.8
 enabled = false
 
-[node name="Airlock" type="Area3D" parent="Raid/ExtractionZones" unique_id=546581213 instance=ExtResource("3_bmiw6")]
+[node name="Airlock" parent="Raid/ExtractionZones" unique_id=546581213 instance=ExtResource("3_bmiw6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0, -26)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("4_6pgeo")
 radius = 1.8
 enabled = false
 
@@ -2068,16 +2597,16 @@ script = ExtResource("11_7f3cc")
 [node name="DockApron" type="Node3D" parent="Entries" unique_id=1874359466]
 
 [node name="Spawn1" type="Marker3D" parent="Entries/DockApron" unique_id=1997692014]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0.05, 42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.05, 41)
 
 [node name="Spawn2" type="Marker3D" parent="Entries/DockApron" unique_id=1091568821]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.05, 42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.05, 41)
 
 [node name="Spawn3" type="Marker3D" parent="Entries/DockApron" unique_id=1136299081]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0.05, 45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.05, 44)
 
 [node name="Spawn4" type="Marker3D" parent="Entries/DockApron" unique_id=1616030180]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.05, 45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.05, 44)
 
 [node name="WestDoor" type="Node3D" parent="Entries" unique_id=1724008330]
 
@@ -2109,113 +2638,41 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 56, 
 
 [node name="Targets" type="Node3D" parent="." unique_id=599848612]
 
-[node name="TargetDummy1" type="StaticBody3D" parent="Targets" unique_id=1925999626 node_paths=PackedStringArray("mesh", "collision", "health") instance=ExtResource("12_y6aa3")]
+[node name="TargetDummy1" parent="Targets" unique_id=1925999626 instance=ExtResource("12_y6aa3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 6)
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("13_h3ewd")
-mesh = NodePath("Mesh")
-collision = NodePath("Collision")
-health = NodePath("Health")
 
-[node name="TargetDummy2" type="StaticBody3D" parent="Targets" unique_id=1939061514 node_paths=PackedStringArray("mesh", "collision", "health") instance=ExtResource("12_y6aa3")]
+[node name="TargetDummy2" parent="Targets" unique_id=1939061514 instance=ExtResource("12_y6aa3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -8)
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("13_h3ewd")
-mesh = NodePath("Mesh")
-collision = NodePath("Collision")
-health = NodePath("Health")
 
-[node name="TargetDummy3" type="StaticBody3D" parent="Targets" unique_id=2071783737 node_paths=PackedStringArray("mesh", "collision", "health") instance=ExtResource("12_y6aa3")]
+[node name="TargetDummy3" parent="Targets" unique_id=2071783737 instance=ExtResource("12_y6aa3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -33)
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("13_h3ewd")
-mesh = NodePath("Mesh")
-collision = NodePath("Collision")
-health = NodePath("Health")
 
-[node name="TargetDummy4" type="StaticBody3D" parent="Targets" unique_id=1402410142 node_paths=PackedStringArray("mesh", "collision", "health") instance=ExtResource("12_y6aa3")]
+[node name="TargetDummy4" parent="Targets" unique_id=1402410142 instance=ExtResource("12_y6aa3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -24)
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("13_h3ewd")
-mesh = NodePath("Mesh")
-collision = NodePath("Collision")
-health = NodePath("Health")
 
-[node name="TargetDummy5" type="StaticBody3D" parent="Targets" unique_id=820344662 node_paths=PackedStringArray("mesh", "collision", "health") instance=ExtResource("12_y6aa3")]
+[node name="TargetDummy5" parent="Targets" unique_id=820344662 instance=ExtResource("12_y6aa3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 6, 4)
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("13_h3ewd")
-mesh = NodePath("Mesh")
-collision = NodePath("Collision")
-health = NodePath("Health")
 
-[node name="TargetDummy6" type="StaticBody3D" parent="Targets" unique_id=1219863444 node_paths=PackedStringArray("mesh", "collision", "health") instance=ExtResource("12_y6aa3")]
+[node name="TargetDummy6" parent="Targets" unique_id=1219863444 instance=ExtResource("12_y6aa3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 6, -10)
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("13_h3ewd")
-mesh = NodePath("Mesh")
-collision = NodePath("Collision")
-health = NodePath("Health")
 
-[node name="TargetDummy7" type="StaticBody3D" parent="Targets" unique_id=1401040111 node_paths=PackedStringArray("mesh", "collision", "health") instance=ExtResource("12_y6aa3")]
+[node name="TargetDummy7" parent="Targets" unique_id=1401040111 instance=ExtResource("12_y6aa3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 0)
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("13_h3ewd")
-mesh = NodePath("Mesh")
-collision = NodePath("Collision")
-health = NodePath("Health")
 
-[node name="TargetDummy8" type="StaticBody3D" parent="Targets" unique_id=1492434941 node_paths=PackedStringArray("mesh", "collision", "health") instance=ExtResource("12_y6aa3")]
+[node name="TargetDummy8" parent="Targets" unique_id=1492434941 instance=ExtResource("12_y6aa3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 5)
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("13_h3ewd")
-mesh = NodePath("Mesh")
-collision = NodePath("Collision")
-health = NodePath("Health")
 
-[node name="TargetDummy9" type="StaticBody3D" parent="Targets" unique_id=2058807320 node_paths=PackedStringArray("mesh", "collision", "health") instance=ExtResource("12_y6aa3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 23)
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("13_h3ewd")
-mesh = NodePath("Mesh")
-collision = NodePath("Collision")
-health = NodePath("Health")
+[node name="TargetDummy9" parent="Targets" unique_id=2058807320 instance=ExtResource("12_y6aa3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 29)
 
-[node name="TargetDummy10" type="StaticBody3D" parent="Targets" unique_id=169951570 node_paths=PackedStringArray("mesh", "collision", "health") instance=ExtResource("12_y6aa3")]
+[node name="TargetDummy10" parent="Targets" unique_id=169951570 instance=ExtResource("12_y6aa3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 6, -2)
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("13_h3ewd")
-mesh = NodePath("Mesh")
-collision = NodePath("Collision")
-health = NodePath("Health")
 
-[node name="TargetDummy11" type="StaticBody3D" parent="Targets" unique_id=1845131174 node_paths=PackedStringArray("mesh", "collision", "health") instance=ExtResource("12_y6aa3")]
+[node name="TargetDummy11" parent="Targets" unique_id=1845131174 instance=ExtResource("12_y6aa3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 6, 10)
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("13_h3ewd")
-mesh = NodePath("Mesh")
-collision = NodePath("Collision")
-health = NodePath("Health")
 
-[node name="TargetDummy12" type="StaticBody3D" parent="Targets" unique_id=492167170 node_paths=PackedStringArray("mesh", "collision", "health") instance=ExtResource("12_y6aa3")]
+[node name="TargetDummy12" parent="Targets" unique_id=492167170 instance=ExtResource("12_y6aa3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 6, -28.5)
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("13_h3ewd")
-mesh = NodePath("Mesh")
-collision = NodePath("Collision")
-health = NodePath("Health")
 
 [node name="OverviewCamera" type="Camera3D" parent="." unique_id=1388588022]
 transform = Transform3D(0.7384855, 0.19672199, -0.6449338, 0, 0.9564928, 0.29175577, 0.6742694, -0.21545741, 0.70635605, -17, 12.5, 17)
@@ -2230,3 +2687,124 @@ script = ExtResource("14_j7o2p")
 
 [node name="Shape" type="CollisionShape3D" parent="KillVolume" unique_id=367874850]
 shape = SubResource("BoxShape3D_h7xxd")
+
+[node name="DockApron" type="Node3D" parent="." unique_id=946732159]
+
+[node name="Freighter" type="Node3D" parent="DockApron" unique_id=1291782811]
+
+[node name="HullWest" type="StaticBody3D" parent="DockApron/Freighter" unique_id=1654009109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.8, 3, 44.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.4, 6.0000005, 16.800001)
+color = Color(0.44, 0.42, 0.5, 1)
+
+[node name="HullEast1" type="StaticBody3D" parent="DockApron/Freighter" unique_id=590896325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.2, 3, 38.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.4, 6.0000005, 4.8)
+color = Color(0.44, 0.42, 0.5, 1)
+
+[node name="HullEast2" type="StaticBody3D" parent="DockApron/Freighter" unique_id=257523940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.2, 4.5, 42.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.4, 3.0000002, 3.0000002)
+color = Color(0.44, 0.42, 0.5, 1)
+
+[node name="HullEast3" type="StaticBody3D" parent="DockApron/Freighter" unique_id=269064296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.2, 3, 48.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.4, 6.0000005, 9)
+color = Color(0.44, 0.42, 0.5, 1)
+
+[node name="Nose" type="StaticBody3D" parent="DockApron/Freighter" unique_id=344155758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 3, 54)
+script = ExtResource("2_hm8sw")
+size = Vector3(12.000001, 6.0000005, 2)
+color = Color(0.44, 0.42, 0.5, 1)
+
+[node name="Cockpit" type="StaticBody3D" parent="DockApron/Freighter" unique_id=1110823699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 6.7, 52)
+script = ExtResource("2_hm8sw")
+size = Vector3(6.0000005, 1.4000001, 4)
+color = Color(0.3, 0.29, 0.35, 1)
+
+[node name="Roof" type="StaticBody3D" parent="DockApron/Freighter" unique_id=1901112953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 6.25, 44.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(12.000001, 0.5, 16.800001)
+color = Color(0.44, 0.42, 0.5, 1)
+
+[node name="HoldFloor" type="StaticBody3D" parent="DockApron/Freighter" unique_id=1738178782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.005, 44.6)
+script = ExtResource("2_hm8sw")
+size = Vector3(11.200001, 0.010000001, 16.800001)
+color = Color(0.3, 0.29, 0.35, 1)
+solid = false
+
+[node name="NacelleWest" type="StaticBody3D" parent="DockApron/Freighter" unique_id=1911201386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 2.5, 48)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.5, 3.0000002, 8)
+color = Color(0.3, 0.29, 0.35, 1)
+
+[node name="NacelleEast" type="StaticBody3D" parent="DockApron/Freighter" unique_id=1575628775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.75, 2.5, 49)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.5, 3.0000002, 6.0000005)
+color = Color(0.3, 0.29, 0.35, 1)
+
+[node name="HoldLoad1" type="Node3D" parent="DockApron/Freighter" unique_id=968961845]
+
+[node name="Pallet" type="StaticBody3D" parent="DockApron/Freighter/HoldLoad1" unique_id=2141297906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.5, 0.075, 50.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 0.15, 3.0000002)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="Casks" type="StaticBody3D" parent="DockApron/Freighter/HoldLoad1" unique_id=2003184675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.5, 1.375, 50.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.8000002, 2.45, 2.8000002)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="HoldLoad2" type="Node3D" parent="DockApron/Freighter" unique_id=1046007519]
+
+[node name="Pallet" type="StaticBody3D" parent="DockApron/Freighter/HoldLoad2" unique_id=1436936303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.5, 0.075, 50.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 0.15, 3.0000002)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="Casks" type="StaticBody3D" parent="DockApron/Freighter/HoldLoad2" unique_id=1260482127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.5, 1.375, 50.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.8000002, 2.45, 2.8000002)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="HoldLoad3" type="Node3D" parent="DockApron/Freighter" unique_id=1547876524]
+
+[node name="Pallet" type="StaticBody3D" parent="DockApron/Freighter/HoldLoad3" unique_id=1268456590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.075, 47.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.4, 0.15, 1.2)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="Casks" type="StaticBody3D" parent="DockApron/Freighter/HoldLoad3" unique_id=1870286791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.625, 47.5)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.2, 0.95000005, 1)
+color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="HoldLoad4" type="Node3D" parent="DockApron/Freighter" unique_id=900270310]
+
+[node name="Pallet" type="StaticBody3D" parent="DockApron/Freighter/HoldLoad4" unique_id=242261678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.2, 0.075, 40)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.4, 0.15, 1.2)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="Casks" type="StaticBody3D" parent="DockApron/Freighter/HoldLoad4" unique_id=1878271824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.2, 0.625, 40)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.2, 0.95000005, 1)
+color = Color(0.3, 0.55, 0.55, 1)

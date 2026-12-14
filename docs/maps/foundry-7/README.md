@@ -83,6 +83,29 @@ centre and behind locks.
 | 9 | Shift Quarters & Canteen | ground | low | Bunks, mess and lockers for on-site rotations. | Quiet flank between Gate Lobby and spawn C. | Warm, domestic, half-eaten meals and lit phones on bunks. |
 | 10 | Executive Suite | upper | high | Glass boardroom over the furnace where the Choir was cut. | Dead end with valuable loot and the **E2** escape pod. | Plush, the board table still set, stars through the glass. |
 
+### Freight Receiving, room by room
+
+The first room most raids see. Everything in it follows the path seed crystal
+took: off the freighter, through a dock door, onto the scale and through the
+ward arch, into a staging lane, and up the grav-lift. That path runs east to
+west, so the props that tell the story also break up the 44 m sightline from
+the Gate Lobby door to the lift.
+
+| Area | What it was for | What it is for in a fight |
+|------|-----------------|---------------------------|
+| Freighter, on the apron (x −32..−20, z 36..55) | The *CRV Tithe of Ice*, berthed stern-first at the west dock door, half unloaded. | A walk-through hold: enter by the side hatch, leave by the stern into the west dock door. Loads near the bow, the stern end mostly empty. Spawn A stands east of it. |
+| Dock doors, levelers, bumpers, grav-sled | Where loads crossed into the building. | Two 8 m entries; a cask on a sled just outside the east door is cover for the push in. |
+| Weigh & Ward (x −15..−9) | Every cask was weighed and passed under a ward arch before it went further. | The first cover inside the east dock door: the cask on the scale (1.1 m) and the arch pillars. The scale plate itself is flat floor. |
+| Receiving Office (x −9..−4, z 20..25) | Clerks signed the manifests. | A small room with window bands at chest height, watching the Gate Lobby door and the weigh station. |
+| Staging lanes | Casks waited in painted lanes for the lift. | Half cover (1.1 m pallets) in rows, and a 2.6 m cask stack that blocks the middle of the room. |
+| Racking (north wall, x −27..−15) | Overflow storage. | Low bays and high casks along the wall; cover along the route from the Seedhouse door. |
+| Overhead crane (rails at 10 m) | Moved casks from the docks to the stack. | Story only: a cask hanging over the stack, out of reach. |
+| Grav-lift, E1 (x −46..−36) | Lifted the cargo into the plant. | A 30 s hold. Barriers on the north and south sides leave it open to the east; two waiting loads on the platform are the only cover on it. An alley runs behind the lift posts. |
+| Hard hats and phones on the floor | Blackout Night: the shift dropped everything. | Mood only; players walk through them. |
+
+Small props that players would snag on, and the floor markings, are
+`GreyboxBlock`s with `solid` off.
+
 ## Metrics
 
 Taken from the current player controller, so the map fits the game as it is.
@@ -178,7 +201,7 @@ A raid lasts 10 minutes.
 The host picks one of three entries per raid, and the whole party enters there
 (and respawns there after dying):
 
-- **A** on the dock apron, south of Receiving.
+- **A** on the dock apron, south of Receiving, beside the berthed freighter.
 - **B** outside the west door of the Scriptorium.
 - **C** outside the east door of the Quarters.
 
@@ -231,7 +254,8 @@ key").
 
 | Node | What it is |
 |------|------------|
-| `Shell`, `GroundWalls`, `Deck`, rooms by name | `GreyboxBlock`s: the building. |
+| `Shell`, `GroundWalls`, `Deck`, rooms by name | `GreyboxBlock`s: the building and its props. |
+| `DockApron/Freighter` | The freighter outside the dock doors. |
 | `Lights` | Room lights; the Toll dims everything in here. |
 | `Signs` | Room names (`Label3D`). |
 | `Entries` | A `SpawnLayout`: one child per entry, four spawn points each. |
