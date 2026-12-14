@@ -11,6 +11,8 @@ signal sensitivity_changed(value: float)
 const KEYBOARD_HINT := "WASD move · Space jump · Shift sprint · Ctrl/C crouch\nLeft click fire · R reload · Esc menu"
 const TOUCH_HINT := "Left thumb moves (push up fully to sprint)\nDrag on the right to look · Drag on FIRE to aim while firing"
 
+## Host, join and leave co-op sessions.
+@onready var network_panel: NetworkPanel = %NetworkPanel
 @onready var _play_button: Button = %PlayButton
 @onready var _quit_button: Button = %QuitButton
 @onready var _sensitivity: HSlider = %Sensitivity

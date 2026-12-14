@@ -39,9 +39,21 @@ func local_peer_id() -> int:
 	return multiplayer.get_unique_id()
 
 
-## True on the machine whose simulation is authoritative.
+## True on the machine that runs the match: the host, or offline.
 func is_authority() -> bool:
 	return multiplayer.is_server()
+
+
+## Every machine in the match, this one included.
+func peer_ids() -> PackedInt32Array:
+	var ids := multiplayer.get_peers()
+	ids.insert(0, local_peer_id())
+	return ids
+
+
+## Round-trip time to peer_id in milliseconds, or -1 when unknown.
+func round_trip_ms(_peer_id: int) -> int:
+	return -1
 
 
 ## A short human-readable description, for logs and the UI.

@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://src/world/greybox_block.gd" id="1_block"]
 [ext_resource type="PackedScene" path="res://src/world/target_dummy.tscn" id="2_dummy"]
 [ext_resource type="Script" path="res://src/world/kill_volume.gd" id="3_kill"]
+[ext_resource type="PackedScene" path="res://src/raid/extraction_zone.tscn" id="4_zone"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.32, 0.47, 0.68, 1)
@@ -222,6 +223,20 @@ rotation = Vector3(0, -0.7854, 0)
 [node name="Spawn3" type="Marker3D" parent="SpawnPoints"]
 position = Vector3(24, 0.05, 20)
 rotation = Vector3(0, 0.7854, 0)
+
+[node name="ExtractionZones" type="Node3D" parent="."]
+
+[node name="ExtractWest" parent="ExtractionZones" instance=ExtResource("4_zone")]
+position = Vector3(-12, 0, -25)
+
+[node name="ExtractPlatform" parent="ExtractionZones" instance=ExtResource("4_zone")]
+position = Vector3(20.5, 3, -20.5)
+
+[node name="OverviewCamera" type="Camera3D" parent="."]
+position = Vector3(0, 40, 38)
+rotation = Vector3(-0.8108, 0, 0)
+current = true
+fov = 60.0
 
 [node name="KillVolume" type="Area3D" parent="."]
 position = Vector3(0, -30, 0)

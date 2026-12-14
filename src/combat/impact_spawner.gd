@@ -1,9 +1,9 @@
 class_name ImpactSpawner
 extends Node3D
-## Leaves a small mark where the weapon's shots land, and removes the oldest
-## marks beyond a limit. Purely visual.
+## Leaves a small mark where a player's shots land, on every machine, and
+## removes the oldest marks beyond a limit. Purely visual.
 
-@export var weapon: HitscanWeapon
+@export var shots: ShotRelay
 @export var max_marks := 32
 @export var mark_size := 0.06
 @export var color := Color(0.1, 0.1, 0.1)
@@ -22,7 +22,7 @@ func _ready() -> void:
 	material.albedo_color = color
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_mesh.material = material
-	weapon.fired.connect(_on_fired)
+	shots.shown.connect(_on_fired)
 
 
 func _on_fired(_origin: Vector3, end: Vector3, normal: Vector3, hit: bool) -> void:

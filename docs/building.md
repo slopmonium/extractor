@@ -36,9 +36,7 @@ the actions by commit SHA (Dependabot updates them weekly).
   godot --headless --path . --script res://build/detect_classes.gd -- build/extractor.gdbuild
   ```
 
-  Use the Godot version in `build/versions.env`. Multiplayer replication
-  will need this (`MultiplayerSpawner`, `MultiplayerSynchronizer` are left out
-  today).
+  Use the Godot version in `build/versions.env`.
 
 - **Using a new engine feature** switched off in `build/custom.py`: switch it
   back on there. Nothing detects this automatically, so test the exported

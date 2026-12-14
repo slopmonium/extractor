@@ -26,6 +26,11 @@ extends Node
 @export var crouch_rate := 6.0
 
 var is_crouching := false
+## The body's current height, between crouch_height and stand_height.
+var height: float:
+	get:
+		return _height
+
 var _height := 0.0
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
 
@@ -81,9 +86,15 @@ func _has_headroom() -> bool:
 	return not body.test_move(body.global_transform, Vector3.UP * rise)
 
 
-func _set_height(height: float) -> void:
-	_height = height
+## Shows a height decided elsewhere, e.g. by a remote player's owner.
+func show_height(value: float) -> void:
+	if not is_equal_approx(_height, value):
+		_set_height(value)
+
+
+func _set_height(value: float) -> void:
+	_height = value
 	var capsule := collision.shape as CapsuleShape3D
-	capsule.height = height
-	collision.position.y = height * 0.5
-	head.position.y = height - eye_offset
+	capsule.height = value
+	collision.position.y = value * 0.5
+	head.position.y = value - eye_offset

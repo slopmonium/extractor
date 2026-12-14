@@ -1,7 +1,8 @@
 class_name TargetDummy
 extends StaticBody3D
 ## Something to shoot: flashes when hit, drops when killed and stands back up
-## after a while.
+## after a while. The host decides when it stands up; HealthSync shows that
+## everywhere.
 
 @export var mesh: MeshInstance3D
 @export var collision: CollisionShape3D
@@ -18,6 +19,7 @@ func _ready() -> void:
 	_material.albedo_color = base_color
 	mesh.material_override = _material
 	health.damaged.connect(func(_amount: float) -> void: _flash = 1.0)
+	health.changed.connect(func(current: float, _maximum: float) -> void: _set_standing(current > 0.0))
 	health.died.connect(_on_died)
 
 
@@ -27,10 +29,10 @@ func _process(delta: float) -> void:
 
 
 func _on_died() -> void:
-	_set_standing(false)
+	if not is_multiplayer_authority():
+		return
 	await get_tree().create_timer(respawn_delay, false).timeout
 	health.reset()
-	_set_standing(true)
 
 
 func _set_standing(standing: bool) -> void:

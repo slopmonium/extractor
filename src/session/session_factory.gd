@@ -1,7 +1,7 @@
 class_name SessionFactory
 extends RefCounted
-## Chooses how this instance plays, from the command-line arguments that come
-## after "--":
+## Creates the session this instance plays in: from the menu (host, join) or
+## from the command-line arguments that come after "--":
 ##
 ##     (none)                   offline
 ##     --host[=PORT]            host an ENet session (desktop only)
@@ -15,12 +15,25 @@ const ENET_SESSION_SCRIPT := "res://src/session/enet_session.gd"
 static func from_arguments(args: PackedStringArray) -> Session:
 	for arg in args:
 		if arg == "--host" or arg.begins_with("--host="):
-			return _enet_session(true, "", _port_after(arg, "="))
+			return host(_port_after(arg, "="))
 		if arg.begins_with("--join="):
-			var target := arg.trim_prefix("--join=")
-			var host := target.get_slice(":", 0)
-			return _enet_session(false, host, _port_after(target, ":"))
+			return join(arg.trim_prefix("--join="))
+	return offline()
+
+
+static func offline() -> Session:
 	return OfflineSession.new()
+
+
+## Hosts on port, or the default port when 0.
+static func host(port := 0) -> Session:
+	return _enet_session(true, "", port)
+
+
+## Joins "ADDRESS" or "ADDRESS:PORT".
+static func join(target: String) -> Session:
+	var address := target.get_slice(":", 0).strip_edges()
+	return _enet_session(false, address, _port_after(target, ":"))
 
 
 ## True when this build can play over ENet.
@@ -28,12 +41,12 @@ static func supports_enet() -> bool:
 	return not OS.has_feature("web") and ClassDB.class_exists(&"ENetMultiplayerPeer")
 
 
-static func _enet_session(host: bool, address: String, port: int) -> Session:
+static func _enet_session(hosting: bool, address: String, port: int) -> Session:
 	if not supports_enet():
 		push_warning("ENet is not available in this build; playing offline.")
-		return OfflineSession.new()
+		return offline()
 	var session: Session = load(ENET_SESSION_SCRIPT).new()
-	session.set(&"mode", 0 if host else 1)
+	session.set(&"mode", 0 if hosting else 1)
 	if not address.is_empty():
 		session.set(&"address", address)
 	if port > 0:

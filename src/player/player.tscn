@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://src/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://src/player/player_motor.gd" id="2_motor"]
@@ -8,6 +8,9 @@
 [ext_resource type="Script" path="res://src/combat/view_model.gd" id="6_view_model"]
 [ext_resource type="Script" path="res://src/combat/impact_spawner.gd" id="7_impacts"]
 [ext_resource type="Script" path="res://src/player/first_person_camera.gd" id="8_camera"]
+[ext_resource type="Script" path="res://src/net/player_state_sync.gd" id="9_state_sync"]
+[ext_resource type="Script" path="res://src/net/health_sync.gd" id="10_health_sync"]
+[ext_resource type="Script" path="res://src/net/shot_relay.gd" id="11_shot_relay"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 resource_local_to_scene = true
@@ -41,6 +44,15 @@ height = 0.08
 radial_segments = 8
 rings = 4
 
+[sub_resource type="BoxMesh" id="BoxMesh_world_gun"]
+material = SubResource("StandardMaterial3D_gun")
+size = Vector3(0.1, 0.14, 0.6)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_state"]
+properties/0/path = NodePath("StateSync:state")
+properties/0/spawn = false
+properties/0/replication_mode = 1
+
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
 collision_mask = 7
@@ -57,6 +69,10 @@ mesh = SubResource("CapsuleMesh_body")
 
 [node name="Head" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+
+[node name="WorldGun" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.3, -0.35)
+mesh = SubResource("BoxMesh_world_gun")
 
 [node name="Camera3D" type="Camera3D" parent="Head" node_paths=PackedStringArray("eye")]
 physics_interpolation_mode = 2
@@ -106,8 +122,25 @@ script = ExtResource("4_health")
 script = ExtResource("5_weapon")
 aim = NodePath("../Head")
 shooter = NodePath("..")
+hit_mask = 5
 
-[node name="ImpactSpawner" type="Node3D" parent="." node_paths=PackedStringArray("weapon")]
+[node name="HealthSync" type="Node" parent="." node_paths=PackedStringArray("health")]
+script = ExtResource("10_health_sync")
+health = NodePath("../Health")
+
+[node name="ShotRelay" type="Node" parent="." node_paths=PackedStringArray("weapon")]
+script = ExtResource("11_shot_relay")
+weapon = NodePath("../Weapon")
+
+[node name="ImpactSpawner" type="Node3D" parent="." node_paths=PackedStringArray("shots")]
 physics_interpolation_mode = 2
 script = ExtResource("7_impacts")
-weapon = NodePath("../Weapon")
+shots = NodePath("../ShotRelay")
+
+[node name="StateSync" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("9_state_sync")
+player = NodePath("..")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_interval = 0.033
+replication_config = SubResource("SceneReplicationConfig_state")

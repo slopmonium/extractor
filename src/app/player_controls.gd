@@ -38,10 +38,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-## Controls this player from now on.
+## Controls this player from now on, until it leaves the world.
 func attach(player: Player) -> void:
 	_player = player
 	_source = null
+	player.tree_exiting.connect(_on_player_removed.bind(player), CONNECT_ONE_SHOT)
 	_install_source()
 
 
@@ -66,6 +67,12 @@ func stop() -> void:
 		_set_playing(false)
 	else:
 		mouse.release()  # Stops play through _on_mouse_released.
+
+
+func _on_player_removed(player: Player) -> void:
+	if _player == player:
+		_player = null
+		_source = null  # Freed with the player.
 
 
 func _install_source() -> void:

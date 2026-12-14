@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/world/target_dummy.gd" id="1_dummy"]
 [ext_resource type="Script" path="res://src/combat/health.gd" id="2_health"]
+[ext_resource type="Script" path="res://src/net/health_sync.gd" id="3_health_sync"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dummy"]
 radius = 0.4
@@ -29,3 +30,7 @@ mesh = SubResource("CapsuleMesh_dummy")
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("2_health")
+
+[node name="HealthSync" type="Node" parent="." node_paths=PackedStringArray("health")]
+script = ExtResource("3_health_sync")
+health = NodePath("../Health")

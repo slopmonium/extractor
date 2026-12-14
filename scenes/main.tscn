@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://src/app/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://src/world/test_map.tscn" id="2_map"]
@@ -12,6 +12,10 @@
 [ext_resource type="Script" path="res://src/ui/touch_controls.gd" id="10_touch"]
 [ext_resource type="PackedScene" path="res://src/ui/orientation_guard.tscn" id="11_guard"]
 [ext_resource type="Script" path="res://src/app/mobile_rendering.gd" id="12_mobile"]
+[ext_resource type="Script" path="res://src/raid/raid.gd" id="13_raid"]
+[ext_resource type="Script" path="res://src/raid/raid_roster.gd" id="14_roster"]
+[ext_resource type="PackedScene" path="res://src/ui/raid_hud.tscn" id="15_raid_hud"]
+[ext_resource type="Script" path="res://src/ui/net_debug_overlay.gd" id="16_net_debug"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -20,11 +24,19 @@ script = ExtResource("1_main")
 
 [node name="Players" type="Node3D" parent="."]
 
-[node name="PlayerSpawner" type="Node" parent="." node_paths=PackedStringArray("players_root", "spawn_points")]
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="." node_paths=PackedStringArray("spawn_points")]
+spawn_path = NodePath("../Players")
 script = ExtResource("3_spawner")
 player_scene = ExtResource("4_player")
-players_root = NodePath("../Players")
 spawn_points = NodePath("../TestMap/SpawnPoints")
+
+[node name="Raid" type="Node" parent="."]
+script = ExtResource("13_raid")
+
+[node name="RaidRoster" type="Node" parent="." node_paths=PackedStringArray("raid", "spawner")]
+script = ExtResource("14_roster")
+raid = NodePath("../Raid")
+spawner = NodePath("../PlayerSpawner")
 
 [node name="InputModeTracker" type="Node" parent="."]
 script = ExtResource("8_tracker")
@@ -44,6 +56,18 @@ script = ExtResource("12_mobile")
 [node name="UI" type="CanvasLayer" parent="."]
 
 [node name="Hud" parent="UI" instance=ExtResource("6_hud")]
+
+[node name="RaidHud" parent="UI" instance=ExtResource("15_raid_hud")]
+
+[node name="NetDebugOverlay" type="Label" parent="UI"]
+offset_left = 24.0
+offset_top = 44.0
+offset_right = 424.0
+offset_bottom = 160.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+script = ExtResource("16_net_debug")
 
 [node name="TouchControls" type="Control" parent="UI"]
 layout_mode = 3

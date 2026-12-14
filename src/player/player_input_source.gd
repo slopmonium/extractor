@@ -4,7 +4,8 @@ extends Node
 ## it never moves and keeps looking where it was told to.
 ##
 ## Subclasses: LocalInputSource (this machine's keyboard, mouse or touch
-## screen). A remote source, fed by the network, goes here next.
+## screen). Copies of remote players keep this idle source: their owner's
+## machine simulates them (see PlayerStateSync).
 
 ## How far the view can tilt up or down.
 const PITCH_LIMIT := deg_to_rad(89.0)

@@ -45,6 +45,17 @@ func describe() -> String:
 	return "joined %s:%d" % [address, port]
 
 
+func round_trip_ms(peer_id: int) -> int:
+	# Clients connect only to the host; others are reached through it.
+	var enet := _peer as ENetMultiplayerPeer
+	if enet == null or (mode == Mode.CLIENT and peer_id != 1) or not peer_id in multiplayer.get_peers():
+		return -1
+	var connection := enet.get_peer(peer_id)
+	if connection == null:
+		return -1
+	return int(connection.get_statistic(ENetPacketPeer.PEER_ROUND_TRIP_TIME))
+
+
 func _mode_name() -> String:
 	return "host" if mode == Mode.HOST else "join"
 

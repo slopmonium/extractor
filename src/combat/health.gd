@@ -2,10 +2,16 @@ class_name Health
 extends Node
 ## Hit points for whatever it is a child of. Anything with a Health child can
 ## be damaged: weapons and hazards look for it with Health.find_on().
+##
+## Only the multiplayer authority changes the hit points. Damage dealt on any
+## other machine is reported with damage_requested (HealthSync sends it on),
+## and the authority's value arrives through set_current().
 
 signal changed(current: float, maximum: float)
 signal damaged(amount: float)
 signal died
+## Damage was dealt on a machine that doesn't own these hit points.
+signal damage_requested(amount: float)
 
 @export var max_health := 100.0
 
@@ -29,17 +35,32 @@ func _ready() -> void:
 	reset()
 
 
-## Removes hit points. Returns true if this damage killed it.
+## Removes hit points. Returns true if this damage killed it (on machines
+## that don't own the hit points, a guess).
 func take_damage(amount: float) -> bool:
 	if is_dead or amount <= 0.0:
 		return false
-	current = maxf(current - amount, 0.0)
-	damaged.emit(amount)
+	if not is_multiplayer_authority():
+		damage_requested.emit(amount)
+		return amount >= current
+	set_current(current - amount)
+	return is_dead
+
+
+## Sets the hit points, emitting what changed. Used by the authority, and on
+## other machines to follow it.
+func set_current(value: float) -> void:
+	value = clampf(value, 0.0, max_health)
+	if value == current:
+		return
+	var was_dead := is_dead
+	var lost := current - value
+	current = value
+	if lost > 0.0:
+		damaged.emit(lost)
 	changed.emit(current, max_health)
-	if is_dead:
+	if is_dead and not was_dead:
 		died.emit()
-		return true
-	return false
 
 
 ## Back to full health.
