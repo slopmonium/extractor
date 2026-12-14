@@ -202,6 +202,11 @@ key, and an airlock that opens when the Bell tolls) and how the scene is laid
 out. The old greybox test range is kept for automated tests: pass `--map=test_range`
 after `--` to play it.
 
+## Loot and gear (planned)
+
+The plan for stashes, loadouts, containers and losing gear on death, and how
+loot is spread through Foundry 7: [docs/loot-and-gear.md](docs/loot-and-gear.md).
+
 ## Building and releasing
 
 GitHub Actions builds everything: see [docs/building.md](docs/building.md).
