@@ -57,18 +57,22 @@
 <line x1="0" y1="700" x2="784" y2="700" stroke="#ece6da" stroke-opacity="0.07"/>
 <rect x="56" y="56" width="672" height="504" fill="none" fill-opacity="1" stroke="#ece6da" stroke-width="3"/>
 <rect x="56" y="56" width="672" height="112" fill="none" fill-opacity="1" stroke="#2a2633" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="392" y="73.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">Scriptorium below (open to +12 m)</text>
+<text x="392" y="70" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">Scriptorium below (open to the roof)</text>
 <rect x="56" y="448" width="308" height="112" fill="none" fill-opacity="1" stroke="#2a2633" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="210" y="504" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">Receiving below (open to +10 m)</text>
-<rect x="70" y="98" width="644" height="21" fill="#72a9f2" fill-opacity="0.1" stroke="#72a9f2" stroke-width="1.5"/>
-<rect x="70" y="98" width="644" height="21" fill="none" fill-opacity="1" stroke="#72a9f2" stroke-width="1.5"/>
+<text x="210" y="504" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">Receiving below (open to the roof)</text>
+<rect x="175" y="98" width="434" height="21" fill="#72a9f2" fill-opacity="0.1" stroke="#72a9f2" stroke-width="1.5"/>
+<rect x="175" y="98" width="434" height="21" fill="none" fill-opacity="1" stroke="#72a9f2" stroke-width="1.5"/>
+<rect x="147" y="56" width="28" height="63" fill="#72a9f2" fill-opacity="0.1" stroke="#72a9f2" stroke-width="1.5"/>
+<rect x="147" y="56" width="28" height="63" fill="none" fill-opacity="1" stroke="#72a9f2" stroke-width="1.5"/>
+<rect x="609" y="56" width="28" height="63" fill="#72a9f2" fill-opacity="0.1" stroke="#72a9f2" stroke-width="1.5"/>
+<rect x="609" y="56" width="28" height="63" fill="none" fill-opacity="1" stroke="#72a9f2" stroke-width="1.5"/>
 <rect x="378" y="119" width="28" height="49" fill="#72a9f2" fill-opacity="0.1" stroke="#72a9f2" stroke-width="1.5"/>
 <rect x="378" y="119" width="28" height="49" fill="none" fill-opacity="1" stroke="#72a9f2" stroke-width="1.5"/>
-<text x="224" y="92.39999999999999" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#72a9f2" text-anchor="middle">Gantry · 92×3 m catwalk, 6 m over the conveyor</text>
-<rect x="59.5" y="59.5" width="24.5" height="31.5" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
-<text x="71.75" y="78.75" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">T-W</text>
-<rect x="700" y="59.5" width="24.5" height="31.5" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
-<text x="712.25" y="78.75" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">T-E</text>
+<text x="273" y="92.39999999999999" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#72a9f2" text-anchor="middle">Gantry · 70 m catwalk, 6 m over the conveyor</text>
+<rect x="70" y="58.79999999999999" width="77" height="22.400000000000027" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
+<text x="108.5" y="73.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">T-W ↑E</text>
+<rect x="637" y="58.79999999999999" width="77" height="22.400000000000027" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
+<text x="675.5" y="73.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">T-E ↑W</text>
 <rect x="252" y="168" width="280" height="280" fill="#72a9f2" fill-opacity="0.1" stroke="#72a9f2" stroke-width="1.5"/>
 <rect x="252" y="168" width="280" height="280" fill="none" fill-opacity="1" stroke="#72a9f2" stroke-width="1.5"/>
 <rect x="294" y="210" width="196" height="196" fill="#0e0d12" fill-opacity="1" stroke="#e8a33d" stroke-width="1.5" stroke-dasharray="6 4"/>
@@ -85,17 +89,17 @@
 <rect x="546" y="182" width="84" height="84" fill="none" fill-opacity="1" stroke="#e8a33d" stroke-width="1.5"/>
 <text x="588.0" y="219.79999999999998" font-family="Geist, Inter, sans-serif" font-size="14" font-weight="600" fill="#ece6da" text-anchor="middle">8 · Bond Vault</text>
 <text x="588.0" y="238.0" font-family="Geist Mono, monospace" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">12×12 m · ceiling 4 m</text>
-<text x="588.0" y="253.40000000000003" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">keycard door</text>
+<text x="588.0" y="253.40000000000003" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">open for now</text>
 <rect x="546" y="280" width="154" height="140" fill="#e8a33d" fill-opacity="0.1" stroke="#e8a33d" stroke-width="1.5"/>
 <rect x="546" y="280" width="154" height="140" fill="none" fill-opacity="1" stroke="#e8a33d" stroke-width="1.5"/>
 <text x="623.0" y="345.8" font-family="Geist, Inter, sans-serif" font-size="14" font-weight="600" fill="#ece6da" text-anchor="middle">10 · Executive Suite</text>
 <text x="623.0" y="364.0" font-family="Geist Mono, monospace" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">22×20 m · ceiling 4 m</text>
 <text x="623.0" y="379.40000000000003" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">glass wall to the atrium</text>
 <text x="623" y="403.2" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">pod bay on the east wall</text>
-<rect x="448" y="448" width="280" height="112" fill="#9c95a8" fill-opacity="0.1" stroke="#9c95a8" stroke-width="1.5"/>
-<rect x="448" y="448" width="280" height="112" fill="none" fill-opacity="1" stroke="#9c95a8" stroke-width="1.5"/>
-<text x="588" y="497" font-family="Geist, Inter, sans-serif" font-size="12" font-weight="600" fill="#9c95a8" text-anchor="middle">Quarters roof / service walkway</text>
-<text x="588" y="514.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">(+6 m, between ST4, ST5 and the suite)</text>
+<text x="147" y="189" font-family="Geist, Inter, sans-serif" font-size="12" font-weight="600" fill="#9c95a8" text-anchor="middle">Open deck</text>
+<text x="147" y="420" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">over the Seedhouse</text>
+<text x="637" y="438.2" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#9c95a8" text-anchor="middle">Open deck over the Ringing Room and Quarters</text>
+<text x="560" y="511" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">the rest of the +6 deck is walkable</text>
 <rect x="378.0" y="165.20000000000002" width="28.0" height="5.599999999999966" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="249.20000000000002" y="294.0" width="5.599999999999966" height="28.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="235.20000000000002" y="294.0" width="5.599999999999966" height="28.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
@@ -103,20 +107,22 @@
 <rect x="543.1999999999999" y="185.5" width="5.600000000000136" height="21.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="529.1999999999999" y="336.0" width="5.600000000000136" height="28.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="543.1999999999999" y="336.0" width="5.600000000000136" height="28.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
-<rect x="371.0" y="445.2" width="42.0" height="5.60000000000008" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
-<rect x="168.0" y="389.2" width="28.0" height="5.600000000000023" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
+<rect x="385.0" y="445.2" width="42.0" height="5.60000000000008" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
+<rect x="210.0" y="389.2" width="28.0" height="5.600000000000023" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="616.0" y="417.2" width="28.0" height="5.600000000000023" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
-<rect x="697.1999999999999" y="336.0" width="5.600000000000136" height="28.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
+<rect x="697.1999999999999" y="339.5" width="5.600000000000136" height="21.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="210" y="364" width="28" height="77" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
 <text x="224.0" y="406.0" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST1</text>
-<rect x="301" y="217" width="28" height="70" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
-<text x="315.0" y="255.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST2 ↑</text>
-<rect x="455" y="329" width="28" height="70" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
-<text x="469.0" y="367.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST3 ↑</text>
-<rect x="378" y="483" width="56" height="63" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
+<rect x="301" y="210" width="28" height="77" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
+<text x="315.0" y="252.0" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST2</text>
+<rect x="455" y="329" width="28" height="77" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
+<text x="469.0" y="371.0" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST3</text>
+<rect x="392" y="476" width="28" height="77" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
 <text x="406.0" y="518.0" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST4</text>
-<rect x="700" y="451.5" width="24.5" height="73.5" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
-<text x="712.25" y="491.75" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST5</text>
+<rect x="672" y="455" width="28" height="77" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
+<text x="686.0" y="497.0" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST5</text>
+<text x="112" y="359.8" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#d6ae5c" text-anchor="middle">◂ breaker</text>
+<text x="658" y="331.8" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#d6ae5c" text-anchor="middle">console ▸</text>
 <rect x="700" y="322" width="28" height="56" fill="#4cc38a" fill-opacity="0.2" stroke="#4cc38a" stroke-width="2" stroke-dasharray="5 3"/>
 <text x="714" y="312.2" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="700" fill="#4cc38a" text-anchor="middle">E2 pod</text>
 <text x="14" y="21" font-family="Cinzel, Georgia, serif" font-size="20" font-weight="700" fill="#ece6da" text-anchor="start">Foundry 7 · Upper deck</text>

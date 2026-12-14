@@ -16,3 +16,4 @@ var sprint := false
 var crouch := false
 var fire := false
 var reload := false
+var interact := false

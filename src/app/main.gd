@@ -9,13 +9,13 @@ const SENSITIVITY_SCALE := 0.001
 @export var sensitivity := 2.5
 
 var _session: Session
+var _map: GameMap
 
 @onready var _spawner: PlayerSpawner = $PlayerSpawner
 @onready var _raid: Raid = $Raid
 @onready var _roster: RaidRoster = $RaidRoster
 @onready var _lobby: Lobby = $Lobby
 @onready var _steam: SteamPlatform = $SteamPlatform
-@onready var _overview_camera: Camera3D = $TestMap/OverviewCamera
 @onready var _controls: PlayerControls = $PlayerControls
 @onready var _mode_tracker: InputModeTracker = $InputModeTracker
 @onready var _router: ScreenRouter = $ScreenRouter
@@ -30,6 +30,7 @@ var _session: Session
 
 
 func _ready() -> void:
+	_load_map(MapCatalog.from_arguments(OS.get_cmdline_user_args()))
 	_connect_menus()
 	_connect_raid()
 	_settings.set_sensitivity(sensitivity)
@@ -48,6 +49,18 @@ func _ready() -> void:
 		_enter(session)
 
 
+## Every machine loads the same map, under the same name, so the map's
+## networked parts find each other.
+func _load_map(id: StringName) -> void:
+	_map = MapCatalog.instantiate(id)
+	_map.name = "Map"
+	add_child(_map)
+	move_child(_map, 0)
+	_spawner.spawn_layout = _map.spawn_layout
+	_map.attach(_raid)
+	_map.announced.connect(_raid_hud.announce)
+
+
 func _connect_menus() -> void:
 	_main_menu.host_requested.connect(_host_party)
 	_main_menu.direct_host_requested.connect(func() -> void: _enter(SessionFactory.host()))
@@ -56,6 +69,7 @@ func _connect_menus() -> void:
 	_main_menu.settings_requested.connect(_settings.show)
 	_main_menu.quit_requested.connect(get_tree().quit)
 	_lobby_screen.bind(_lobby, _raid)
+	_lobby_screen.show_map(_map.title, _map.blurb)
 	_lobby_screen.begin_requested.connect(_begin_raid)
 	_lobby_screen.ready_changed.connect(_lobby.set_ready)
 	_lobby_screen.invite_requested.connect(func() -> void: _session.invite())
@@ -147,7 +161,7 @@ func _on_player_spawned(player: Player, is_local: bool) -> void:
 	if not is_local:
 		return
 	_controls.attach(player)
-	_hud.bind(player.health, player.weapon)
+	_hud.bind(player.health, player.weapon, player.interactor)
 	player.tree_exiting.connect(_on_local_player_left, CONNECT_ONE_SHOT)
 	_router.in_raid = true
 	_controls.play()
@@ -157,11 +171,12 @@ func _on_player_spawned(player: Player, is_local: bool) -> void:
 func _on_local_player_left() -> void:
 	_router.in_raid = false
 	_controls.stop()
-	_overview_camera.make_current()
+	_map.overview_camera.make_current()
 
 
 func _show_controls_hint(mode: InputModeTracker.Mode) -> void:
 	var hint := ControlsHint.for_mode(mode)
+	_hud.use_key = ControlsHint.use_key(mode)
 	_main_menu.show_controls_hint(hint)
 	_pause_menu.show_controls_hint(hint)
 

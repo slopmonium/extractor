@@ -19,6 +19,7 @@ var _rows: Array[LobbyMemberRow] = []
 @onready var _lead: Label = %Lead
 @onready var _count: Badge = %Count
 @onready var _members: VBoxContainer = %Members
+@onready var _raid_title: Label = %Title
 @onready var _raid_facts: Label = %RaidFacts
 @onready var _status: Label = %Status
 @onready var _main_button: Button = %MainButton
@@ -41,7 +42,15 @@ func bind(lobby: Lobby, raid: Raid) -> void:
 	_raid = raid
 	lobby.changed.connect(_refresh)
 	raid.state_changed.connect(_refresh)
-	_raid_facts.text = "%s on the clock. Reach an extraction zone before it runs out." % _clock(raid.duration)
+	show_map("", "")
+
+
+## Names the map the next raid is played on, with a line about it.
+func show_map(title: String, blurb: String) -> void:
+	if not title.is_empty():
+		_raid_title.text = title
+	var facts := "%s on the clock. Reach an extraction zone before it runs out." % _clock(_raid.duration)
+	_raid_facts.text = facts if blurb.is_empty() else "%s %s" % [blurb, facts]
 
 
 ## Describes the session the party is in, and whether friends can be

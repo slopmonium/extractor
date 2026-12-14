@@ -30,6 +30,7 @@ func _is_host() -> bool:
 
 func _on_raid_started() -> void:
 	if _is_host():
+		spawner.choose_entry()
 		for peer_id in raid.participants():
 			spawner.spawn_player(peer_id)
 

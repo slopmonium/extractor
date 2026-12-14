@@ -1,7 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/app/main.gd" id="1_main"]
-[ext_resource type="PackedScene" path="res://src/world/test_map.tscn" id="2_map"]
 [ext_resource type="Script" path="res://src/player/player_spawner.gd" id="3_spawner"]
 [ext_resource type="PackedScene" path="res://src/player/player.tscn" id="4_player"]
 [ext_resource type="Script" path="res://src/ui/mouse_capture.gd" id="5_mouse"]
@@ -29,15 +28,12 @@ script = ExtResource("1_main")
 [node name="SteamPlatform" type="Node" parent="."]
 script = ExtResource("22_steam")
 
-[node name="TestMap" parent="." instance=ExtResource("2_map")]
-
 [node name="Players" type="Node3D" parent="."]
 
-[node name="PlayerSpawner" type="MultiplayerSpawner" parent="." node_paths=PackedStringArray("spawn_points")]
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("../Players")
 script = ExtResource("3_spawner")
 player_scene = ExtResource("4_player")
-spawn_points = NodePath("../TestMap/SpawnPoints")
 
 [node name="Raid" type="Node" parent="."]
 script = ExtResource("13_raid")

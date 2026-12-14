@@ -1,9 +1,11 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/world/greybox_block.gd" id="1_block"]
 [ext_resource type="PackedScene" path="res://src/world/target_dummy.tscn" id="2_dummy"]
 [ext_resource type="Script" path="res://src/world/kill_volume.gd" id="3_kill"]
 [ext_resource type="PackedScene" path="res://src/raid/extraction_zone.tscn" id="4_zone"]
+[ext_resource type="Script" path="res://src/maps/game_map.gd" id="5_map"]
+[ext_resource type="Script" path="res://src/maps/spawn_layout.gd" id="6_spawns"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.32, 0.47, 0.68, 1)
@@ -23,7 +25,11 @@ tonemap_mode = 2
 [sub_resource type="BoxShape3D" id="BoxShape3D_kill"]
 size = Vector3(400, 10, 400)
 
-[node name="TestMap" type="Node3D"]
+[node name="TestRange" type="Node3D" node_paths=PackedStringArray("spawn_layout", "overview_camera")]
+script = ExtResource("5_map")
+title = "The proving range"
+spawn_layout = NodePath("SpawnPoints")
+overview_camera = NodePath("OverviewCamera")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_world")
@@ -212,6 +218,7 @@ position = Vector3(10, 0, 12)
 position = Vector3(-24, 0, -14)
 
 [node name="SpawnPoints" type="Node3D" parent="."]
+script = ExtResource("6_spawns")
 
 [node name="Spawn1" type="Marker3D" parent="SpawnPoints"]
 position = Vector3(0, 0.05, 24)

@@ -59,7 +59,7 @@
 <rect x="56" y="56" width="672" height="112" fill="#72a9f2" fill-opacity="0.1" stroke="#72a9f2" stroke-width="1.5"/>
 <rect x="56" y="56" width="672" height="112" fill="none" fill-opacity="1" stroke="#72a9f2" stroke-width="1.5"/>
 <text x="392" y="135.79999999999998" font-family="Geist, Inter, sans-serif" font-size="14" font-weight="600" fill="#ece6da" text-anchor="middle">3 · Scriptorium Line</text>
-<text x="392" y="152.6" font-family="Geist Mono, monospace" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">96×16 m · ceiling 12 m · the long sightline</text>
+<text x="392" y="152.6" font-family="Geist Mono, monospace" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">96×16 m · open to the roof (16 m) · the long sightline</text>
 <rect x="56" y="168" width="182" height="280" fill="#6fcb8e" fill-opacity="0.1" stroke="#6fcb8e" stroke-width="1.5"/>
 <rect x="56" y="168" width="182" height="280" fill="none" fill-opacity="1" stroke="#6fcb8e" stroke-width="1.5"/>
 <text x="147.0" y="303.8" font-family="Geist, Inter, sans-serif" font-size="14" font-weight="600" fill="#ece6da" text-anchor="middle">2 · Seedhouse</text>
@@ -79,27 +79,31 @@
 <rect x="546" y="168" width="182" height="280" fill="#72a9f2" fill-opacity="0.1" stroke="#72a9f2" stroke-width="1.5"/>
 <rect x="546" y="168" width="182" height="280" fill="none" fill-opacity="1" stroke="#72a9f2" stroke-width="1.5"/>
 <text x="637.0" y="303.8" font-family="Geist, Inter, sans-serif" font-size="14" font-weight="600" fill="#ece6da" text-anchor="middle">6 · Ringing Room</text>
-<text x="637.0" y="322.0" font-family="Geist Mono, monospace" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">26×40 m · ceiling 5 m</text>
-<text x="637.0" y="337.40000000000003" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">call-test booths · 2 m grid</text>
+<text x="637.0" y="322.0" font-family="Geist Mono, monospace" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">26×40 m · ceiling 6 m</text>
+<text x="637.0" y="337.40000000000003" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">rows of call-test booths</text>
 <rect x="56" y="448" width="308" height="112" fill="#6fcb8e" fill-opacity="0.1" stroke="#6fcb8e" stroke-width="1.5"/>
 <rect x="56" y="448" width="308" height="112" fill="none" fill-opacity="1" stroke="#6fcb8e" stroke-width="1.5"/>
 <text x="252" y="492.80000000000007" font-family="Geist, Inter, sans-serif" font-size="14" font-weight="600" fill="#ece6da" text-anchor="middle">1 · Freight Receiving</text>
-<text x="252" y="511" font-family="Geist Mono, monospace" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">44×16 m · ceiling 10 m</text>
+<text x="252" y="511" font-family="Geist Mono, monospace" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">44×16 m · open to the roof</text>
 <rect x="364" y="448" width="84" height="112" fill="#9c95a8" fill-opacity="0.1" stroke="#9c95a8" stroke-width="1.5"/>
 <rect x="364" y="448" width="84" height="112" fill="none" fill-opacity="1" stroke="#9c95a8" stroke-width="1.5"/>
 <text x="406" y="467.59999999999997" font-family="Geist, Inter, sans-serif" font-size="12" font-weight="600" fill="#ece6da" text-anchor="middle">Gate Lobby</text>
 <rect x="448" y="448" width="280" height="112" fill="#6fcb8e" fill-opacity="0.1" stroke="#6fcb8e" stroke-width="1.5"/>
 <rect x="448" y="448" width="280" height="112" fill="none" fill-opacity="1" stroke="#6fcb8e" stroke-width="1.5"/>
 <text x="588.0" y="499.80000000000007" font-family="Geist, Inter, sans-serif" font-size="14" font-weight="600" fill="#ece6da" text-anchor="middle">9 · Quarters &amp; Canteen</text>
-<text x="588.0" y="518.0" font-family="Geist Mono, monospace" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">40×16 m · ceiling 4 m</text>
+<text x="588.0" y="518.0" font-family="Geist Mono, monospace" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">40×16 m · ceiling 6 m</text>
 <text x="588.0" y="533.4" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">canteen west · bunks east</text>
 <circle cx="392" cy="308" r="35" fill="none" stroke="#e8a33d" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="392" y="354.2" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#e8a33d" text-anchor="middle">ward cage r 5 m</text>
-<rect x="84" y="105" width="616" height="14" fill="#2a2633" fill-opacity="1" stroke="#332e3d" stroke-width="1.5"/>
+<rect x="84" y="105" width="161" height="14" fill="#2a2633" fill-opacity="1" stroke="#332e3d" stroke-width="1.5"/>
+<rect x="259" y="105" width="126" height="14" fill="#2a2633" fill-opacity="1" stroke="#332e3d" stroke-width="1.5"/>
+<rect x="399" y="105" width="126" height="14" fill="#2a2633" fill-opacity="1" stroke="#332e3d" stroke-width="1.5"/>
+<rect x="539" y="105" width="161" height="14" fill="#2a2633" fill-opacity="1" stroke="#332e3d" stroke-width="1.5"/>
 <text x="392" y="88.20000000000002" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">conveyor (waist-high cover) · gantry overhead at +6 m</text>
 <rect x="133.0" y="165.20000000000002" width="28.0" height="5.599999999999966" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="371.0" y="165.20000000000002" width="42.0" height="5.599999999999966" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="623.0" y="165.20000000000002" width="28.0" height="5.599999999999966" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
+<rect x="235.20000000000002" y="213.5" width="5.599999999999966" height="21.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="235.20000000000002" y="294.0" width="5.599999999999966" height="28.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="291.2" y="294.0" width="5.600000000000023" height="28.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="371.0" y="207.20000000000002" width="42.0" height="5.599999999999966" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
@@ -107,36 +111,37 @@
 <rect x="543.1999999999999" y="266.0" width="5.600000000000136" height="28.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="543.1999999999999" y="350.0" width="5.600000000000136" height="28.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="371.0" y="403.2" width="42.0" height="5.600000000000023" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
-<rect x="291.2" y="423.5" width="5.600000000000023" height="21.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="168.0" y="445.2" width="28.0" height="5.60000000000008" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
+<rect x="294.0" y="445.2" width="28.0" height="5.60000000000008" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="361.2" y="490.0" width="5.600000000000023" height="28.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="445.2" y="490.0" width="5.60000000000008" height="28.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
-<rect x="504.0" y="445.2" width="28.0" height="5.60000000000008" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="385.0" y="445.2" width="42.0" height="5.60000000000008" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
+<rect x="504.0" y="445.2" width="28.0" height="5.60000000000008" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
+<rect x="623.0" y="445.2" width="28.0" height="5.60000000000008" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="53.20000000000001" y="87.5" width="5.59999999999998" height="21.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="725.1999999999999" y="493.5" width="5.600000000000136" height="21.0" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="182.0" y="557.1999999999999" width="56.0" height="5.600000000000136" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="280.0" y="557.1999999999999" width="56.0" height="5.600000000000136" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="385.0" y="557.1999999999999" width="42.0" height="5.600000000000136" fill="#d6ae5c" fill-opacity="1" stroke="#d6ae5c" stroke-width="0"/>
 <rect x="210" y="364" width="28" height="77" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
-<text x="224.0" y="406.0" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST1</text>
-<rect x="301" y="217" width="28" height="70" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
-<text x="315.0" y="255.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST2</text>
-<rect x="455" y="329" width="28" height="70" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
-<text x="469.0" y="367.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST3</text>
-<rect x="378" y="483" width="56" height="63" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
-<text x="406.0" y="518.0" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST4</text>
-<rect x="700" y="451.5" width="24.5" height="73.5" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
-<text x="712.25" y="491.75" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST5</text>
-<rect x="59.5" y="59.5" width="24.5" height="31.5" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
-<text x="71.75" y="78.75" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">T-W</text>
-<rect x="700" y="59.5" width="24.5" height="31.5" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
-<text x="712.25" y="78.75" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">T-E</text>
+<text x="224.0" y="406.0" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST1 ↑N</text>
+<rect x="301" y="210" width="28" height="77" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
+<text x="315.0" y="252.0" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST2 ↑N</text>
+<rect x="455" y="329" width="28" height="77" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
+<text x="469.0" y="371.0" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST3 ↑S</text>
+<rect x="392" y="476" width="28" height="77" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
+<text x="406.0" y="518.0" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST4 ↑N</text>
+<rect x="672" y="455" width="28" height="77" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
+<text x="686.0" y="497.0" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">ST5 ↑N</text>
+<rect x="70" y="58.79999999999999" width="77" height="22.400000000000027" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
+<text x="108.5" y="73.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">T-W ↑E</text>
+<rect x="637" y="58.79999999999999" width="77" height="22.400000000000027" fill="#b39af7" fill-opacity="0.25" stroke="#b39af7" stroke-width="1.2"/>
+<text x="675.5" y="73.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#b39af7" text-anchor="middle">T-E ↑W</text>
 <rect x="70" y="462" width="70" height="70" fill="#4cc38a" fill-opacity="0.15" stroke="#4cc38a" stroke-width="2"/>
 <text x="105" y="494.19999999999993" font-family="Geist, Inter, sans-serif" font-size="12" font-weight="700" fill="#4cc38a" text-anchor="middle">E1</text>
 <text x="105" y="509.59999999999997" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="600" fill="#4cc38a" text-anchor="middle">freight lift</text>
-<rect x="700" y="56" width="28" height="28" fill="#4cc38a" fill-opacity="0.15" stroke="#4cc38a" stroke-width="2" stroke-dasharray="5 3"/>
-<text x="665" y="73.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="700" fill="#4cc38a" text-anchor="middle">E3 airlock</text>
+<rect x="700" y="112" width="28" height="28" fill="#4cc38a" fill-opacity="0.15" stroke="#4cc38a" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="665" y="128.79999999999998" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="700" fill="#4cc38a" text-anchor="middle">E3 airlock</text>
 <circle cx="259" cy="595" r="11.200000000000001" fill="#e5484d" fill-opacity="0.18" stroke="#e5484d" stroke-width="2"/>
 <text x="259" y="598.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="700" fill="#e5484d" text-anchor="middle">A</text>
 <text x="259" y="626.5" font-family="Geist, Inter, sans-serif" font-size="11" font-weight="400" fill="#9c95a8" text-anchor="middle">spawn A · dock apron (outside)</text>

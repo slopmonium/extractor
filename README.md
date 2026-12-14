@@ -12,16 +12,18 @@ every workflow run as artifacts.
 
 ## Status
 
-Co-op raids on a greybox test map, for parties of up to four:
+Co-op raids on Foundry 7 (a greybox for now), for parties of up to four:
 
 1. **Main menu.** Host a co-op party, play solo, or connect directly by
    address.
 2. **Lobby.** The party gathers between raids: everyone readies up and the
    host begins the raid. Friends who join while a raid is running wait here
    for the next one.
-3. **Raid.** Ten minutes to get out: stand in a green extraction zone for 5
-   seconds. Whoever is still inside when time runs out is left behind. There
-   are target dummies to shoot; enemies come next.
+3. **Raid.** Ten minutes to get out through an extraction: the freight lift
+   (hold it for 30 seconds), the escape pod (restore its power and bring it
+   the pod key first) or the airlock (open once the Bell tolls at 5:00).
+   Whoever is still inside when time runs out is left behind. There are
+   target dummies to shoot; enemies come next.
 4. **Back to the lobby**, where each raider's outcome (extracted or left
    behind) is shown until the next raid.
 
@@ -41,6 +43,7 @@ browsers have neither Steam nor the UDP connections direct connect needs.
 | Jump | Space | JUMP |
 | Crouch | Ctrl or C (hold) | CROUCH (toggle) |
 | Reload | R | RELOAD |
+| Use | E | USE |
 | Pause | Esc or Tab | II |
 | Network info | F3 | |
 
@@ -114,9 +117,14 @@ src/
               the world), ExtractionZone
   player/     Player (CharacterBody3D) and its parts: PlayerMotor (movement),
               PlayerLook (simulated view), FirstPersonCamera (what you see),
-              PlayerSpawner, and the input sources
+              Interactor (what you can use), PlayerSpawner, input sources
+  interaction/ Interactable (something a player uses with E / USE)
+  maps/       GameMap (a map's root), MapCatalog (which map: --map=ID),
+              SpawnLayout (entries the party spawns at), test_range/,
+              foundry_7/ (the scene, plus Toll, TollGate, TollLights,
+              PodKey and EscapePod)
   combat/     Health, HitscanWeapon, ViewModel, ImpactSpawner
-  world/      TestMap, GreyboxBlock (+ grid shader), TargetDummy, KillVolume
+  world/      GreyboxBlock (+ grid shader), TargetDummy, KillVolume
   ui/         screens/ (MainMenuScreen, LobbyScreen, PauseMenu,
               SettingsDialog), ScreenRouter (which screen shows), Hud,
               RaidHud, Crosshair, NetDebugOverlay, TouchControls,
@@ -187,10 +195,12 @@ see `assets/fonts` and `assets/icons`.
 
 ## Maps
 
-The playable map today is a greybox test range (`src/world/test_map.tscn`).
-The first real map, Foundry 7, is being designed in
-[docs/maps/foundry-7](docs/maps/foundry-7/README.md): its story, rooms, floor
-plans and the decisions still open.
+Raids are played on **Foundry 7**, Corvane's abandoned sigil foundry: see
+[docs/maps/foundry-7](docs/maps/foundry-7/README.md) for its story, plans,
+extractions (a 30 s freight lift, an escape pod that needs power and a carried
+key, and an airlock that opens when the Bell tolls) and how the scene is laid
+out. The old greybox test range is kept for automated tests: pass `--map=test_range`
+after `--` to play it.
 
 ## Building and releasing
 

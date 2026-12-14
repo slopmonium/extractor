@@ -24,6 +24,7 @@ func sample() -> PlayerInputFrame:
 	frame.sprint = Input.is_action_pressed(&"sprint")
 	frame.crouch = Input.is_action_pressed(&"crouch")
 	frame.reload = Input.is_action_pressed(&"reload")
+	frame.interact = Input.is_action_pressed(&"interact")
 	var fire_held := Input.is_action_pressed(&"fire")
 	if not fire_held:
 		_fire_armed = true

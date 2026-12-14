@@ -95,48 +95,50 @@ legend = [(TIER["low"], "low loot"), (TIER["mid"], "mid loot"), (TIER["high"], "
 g = []
 g += room("", "", -48, -36, 48, -20, "mid")
 g.append(text(0, -24.6, "3 · Scriptorium Line", 14, FG, 600))
-g.append(text(0, -22.2, "96×16 m · ceiling 12 m · the long sightline", 11, MUTED, family="Geist Mono, monospace"))
+g.append(text(0, -22.2, "96×16 m · open to the roof (16 m) · the long sightline", 11, MUTED, family="Geist Mono, monospace"))
 g += room("2", "Seedhouse", -48, -20, -22, 20, "low", "vat maze · 3 m vats on a 6 m grid", "6 m")
 g += room("", "", -22, -20, -14, 20, "none", "", "")
 g.append(vtext(-18, -8, "Pipe Gallery · 8×40 m"))
 g += room("5", "Lantern Furnace", -14, -14, 14, 14, "high", "open to the roof", "16 m")
 g += room("", "", 14, -20, 22, 20, "none")
 g.append(vtext(18, -4, "Loading Spine · 8×40 m"))
-g += room("6", "Ringing Room", 22, -20, 48, 20, "mid", "call-test booths · 2 m grid", "5 m")
+g += room("6", "Ringing Room", 22, -20, 48, 20, "mid", "rows of call-test booths", "6 m")
 g += room("", "", -48, 20, -4, 36, "low")
 g.append(text(-20, 26.4, "1 · Freight Receiving", 14, FG, 600))
-g.append(text(-20, 29, "44×16 m · ceiling 10 m", 11, MUTED, family="Geist Mono, monospace"))
+g.append(text(-20, 29, "44×16 m · open to the roof", 11, MUTED, family="Geist Mono, monospace"))
 g += room("", "", -4, 20, 8, 36, "none")
 g.append(text(2, 22.8, "Gate Lobby", 12, FG, 600))
-g += room("9", "Quarters &amp; Canteen", 8, 20, 48, 36, "low", "canteen west · bunks east", "4 m")
+g += room("9", "Quarters &amp; Canteen", 8, 20, 48, 36, "low", "canteen west · bunks east", "6 m")
 # furnace cage
 a, b = px(0, 0)
 g.append(f'<circle cx="{a}" cy="{b}" r="{5*S}" fill="none" stroke="{TIER["high"]}" stroke-width="2" stroke-dasharray="6 4"/>')
 g.append(text(0, 6.6, "ward cage r 5 m", 11, TIER["high"]))
 # conveyor
-g.append(rect(-44, -29, 44, -27, fill="#2a2633", stroke="#332e3d"))
+for c0, c1 in [(-44, -21), (-19, -1), (1, 19), (21, 44)]:
+    g.append(rect(c0, -29, c1, -27, fill="#2a2633", stroke="#332e3d"))
 g.append(text(0, -31.4, "conveyor (waist-high cover) · gantry overhead at +6 m", 11, MUTED))
 # doors (ground)
 g += [door(-35, -20, 4), door(0, -20, 6), door(35, -20, 4),        # into scriptorium
-      door(-22, 0, 4, True), door(-14, 0, 4, True),               # seedhouse - gallery - furnace
+      door(-22, -12, 3, True), door(-22, 0, 4, True), door(-14, 0, 4, True),  # seedhouse - ring - furnace
       door(0, -14, 6), door(14, 0, 4, True), door(22, -4, 4, True), door(22, 8, 4, True),
-      door(0, 14, 6), door(-14, 18, 3, True),
-      door(-30, 20, 4), door(-4, 28, 4, True), door(8, 28, 4, True), door(18, 20, 4), door(2, 20, 6),
+      door(0, 14, 6),
+      door(-30, 20, 4), door(-12, 20, 4), door(-4, 28, 4, True), door(8, 28, 4, True),
+      door(2, 20, 6), door(18, 20, 4), door(35, 20, 4),
       door(-48, -30, 3, True), door(48, 28, 3, True), door(-26, 36, 8), door(-12, 36, 8), door(2, 36, 6)]
 # stairs
-g += stair(-26, 8, -22, 19, "ST1")
-g += stair(-13, -13, -9, -3, "ST2")
-g += stair(9, 3, 13, 13, "ST3")
-g += stair(-2, 25, 6, 34, "ST4")
-g += stair(44, 20.5, 47.5, 31, "ST5")
-g += stair(-47.5, -35.5, -44, -31, "T-W")
-g += stair(44, -35.5, 47.5, -31, "T-E")
+g += stair(-26, 8, -22, 19, "ST1 ↑N")
+g += stair(-13, -14, -9, -3, "ST2 ↑N")
+g += stair(9, 3, 13, 14, "ST3 ↑S")
+g += stair(0, 24, 4, 35, "ST4 ↑N")
+g += stair(40, 21, 44, 32, "ST5 ↑N")
+g += stair(-46, -35.6, -35, -32.4, "T-W ↑E")
+g += stair(35, -35.6, 46, -32.4, "T-E ↑W")
 # extraction & spawns
 g += [rect(-46, 22, -36, 32, fill="#4cc38a", stroke="#4cc38a", sw=2, op=0.15)]
 g.append(text(-41, 26.6, "E1", 12, "#4cc38a", 700))
 g.append(text(-41, 28.8, "freight lift", 11, "#4cc38a", 600))
-g += [rect(44, -36, 48, -32, fill="#4cc38a", stroke="#4cc38a", sw=2, op=0.15, dash="5 3")]
-g.append(text(39, -33.5, "E3 airlock", 11, "#4cc38a", 700))
+g += [rect(44, -28, 48, -24, fill="#4cc38a", stroke="#4cc38a", sw=2, op=0.15, dash="5 3")]
+g.append(text(39, -25.6, "E3 airlock", 11, "#4cc38a", 700))
 g += marker(-19, 41, "A", "#e5484d")
 g.append(text(-19, 45.5, "spawn A · dock apron (outside)", 11, MUTED))
 g += marker(-52, -30, "B", "#e5484d")
@@ -149,15 +151,17 @@ open(f"{out}/ground.svg", "w").write(frame("Foundry 7 · Ground floor", "y = 0 m
 u = []
 # voids
 u.append(rect(-48, -36, 48, -20, fill="none", stroke=BORDER, dash="6 4"))
-u.append(text(0, -33.5, "Scriptorium below (open to +12 m)", 11, MUTED))
+u.append(text(0, -34, "Scriptorium below (open to the roof)", 11, MUTED))
 u.append(rect(-48, 20, -4, 36, fill="none", stroke=BORDER, dash="6 4"))
-u.append(text(-26, 28, "Receiving below (open to +10 m)", 11, MUTED))
+u.append(text(-26, 28, "Receiving below (open to the roof)", 11, MUTED))
 # gantry
-u += room("", "", -46, -30, 46, -27, "mid")
+u += room("", "", -31, -30, 31, -27, "mid")
+u += room("", "", -35, -36, -31, -27, "mid")
+u += room("", "", 31, -36, 35, -27, "mid")
 u += room("", "", -2, -27, 2, -20, "mid")
-u.append(text(-24, -30.8, "Gantry · 92×3 m catwalk, 6 m over the conveyor", 11, TIER["mid"], 600))
-u += stair(-47.5, -35.5, -44, -31, "T-W")
-u += stair(44, -35.5, 47.5, -31, "T-E")
+u.append(text(-17, -30.8, "Gantry · 70 m catwalk, 6 m over the conveyor", 11, TIER["mid"], 600))
+u += stair(-46, -35.6, -35, -32.4, "T-W ↑E")
+u += stair(35, -35.6, 46, -32.4, "T-E ↑W")
 # choir loft ring
 u.append(rect(-20, -20, 20, 20, fill=TIER["mid"], stroke=TIER["mid"], sw=1.5, op=0.10))
 u.append(rect(-20, -20, 20, 20, fill="none", stroke=TIER["mid"], sw=1.5))
@@ -167,20 +171,23 @@ u.append(text(0, 2, "railing · the loft looks down 6 m", 11, MUTED))
 u.append(text(0, -16.4, "4 · Choir Loft", 14, FG, 600))
 u.append(text(0, 17.6, "6 m ring gallery around the void", 11, MUTED))
 u += room("7", "Server Chapel", -44, -14, -22, 12, "mid", "racks as pews · uplink altar", "10 m")
-u += room("8", "Bond Vault", 22, -18, 34, -6, "high", "keycard door", "4 m")
+u += room("8", "Bond Vault", 22, -18, 34, -6, "high", "open for now", "4 m")
 u += room("10", "Executive Suite", 22, -4, 44, 16, "high", "glass wall to the atrium", "4 m")
 u.append(text(33, 13.6, "pod bay on the east wall", 11, MUTED))
-u += room("", "", 8, 20, 48, 36, "none", "")
-u.append(text(28, 27, "Quarters roof / service walkway", 12, MUTED, 600))
-u.append(text(28, 29.5, "(+6 m, between ST4, ST5 and the suite)", 11, MUTED))
+u.append(text(-35, -17, "Open deck", 12, MUTED, 600))
+u.append(text(-35, 16, "over the Seedhouse", 11, MUTED))
+u.append(text(35, 18.6, "Open deck over the Ringing Room and Quarters", 11, MUTED, 600))
+u.append(text(24, 29, "the rest of the +6 deck is walkable", 11, MUTED))
 u += [door(0, -20, 4), door(-20, 0, 4, True), door(-22, 0, 4, True),
       door(20, -16, 3, True), door(22, -16, 3, True), door(20, 6, 4, True), door(22, 6, 4, True),
-      door(0, 20, 6), door(-30, 12, 4), door(34, 16, 4), door(44, 6, 4, True)]
+      door(2, 20, 6), door(-24, 12, 4), door(34, 16, 4), door(44, 6, 3, True)]
 u += stair(-26, 8, -22, 19, "ST1")
-u += stair(-13, -13, -9, -3, "ST2 ↑")
-u += stair(9, 3, 13, 13, "ST3 ↑")
-u += stair(-2, 25, 6, 34, "ST4")
-u += stair(44, 20.5, 47.5, 31, "ST5")
+u += stair(-13, -14, -9, -3, "ST2")
+u += stair(9, 3, 13, 14, "ST3")
+u += stair(0, 24, 4, 35, "ST4")
+u += stair(40, 21, 44, 32, "ST5")
+u.append(text(-40, 7.4, "◂ breaker", 11, GOLD, 600))
+u.append(text(38, 3.4, "console ▸", 11, GOLD, 600))
 u += [rect(44, 2, 48, 10, fill="#4cc38a", stroke="#4cc38a", sw=2, op=0.2, dash="5 3")]
 u.append(text(46, 0.6, "E2 pod", 11, "#4cc38a", 700))
 open(f"{out}/upper.svg", "w").write(frame("Foundry 7 · Upper deck", "y = +6 m · loft, chapel, vault, suite, gantry", u, legend))

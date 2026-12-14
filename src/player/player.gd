@@ -22,6 +22,7 @@ var _collision_layer := 0
 @onready var look: PlayerLook = $Look
 @onready var health: Health = $Health
 @onready var weapon: HitscanWeapon = $Weapon
+@onready var interactor: Interactor = $Interactor
 @onready var camera: FirstPersonCamera = $Head/Camera3D
 @onready var view_model: Node3D = $Head/Camera3D/ViewModel
 @onready var _third_person: Array[GeometryInstance3D] = [$BodyMesh, $Head/WorldGun]
@@ -55,6 +56,7 @@ func respawn(at: Transform3D) -> void:
 	look.apply(input_source.view_angles())
 	motor.reset()
 	weapon.reset()
+	interactor.clear()
 	health.reset()
 	# A teleport: don't smooth the jump from the old position.
 	reset_physics_interpolation()
@@ -94,6 +96,10 @@ func _physics_process(delta: float) -> void:
 	look.apply(Vector2(frame.yaw, frame.pitch))
 	motor.step(frame, delta)
 	weapon.tick(frame, delta)
+	if health.is_dead:
+		interactor.clear()
+	else:
+		interactor.tick(frame)
 
 
 func _on_health_changed(current: float, _maximum: float) -> void:

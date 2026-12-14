@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://src/player/player_motor.gd" id="2_motor"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://src/net/player_state_sync.gd" id="9_state_sync"]
 [ext_resource type="Script" path="res://src/net/health_sync.gd" id="10_health_sync"]
 [ext_resource type="Script" path="res://src/net/shot_relay.gd" id="11_shot_relay"]
+[ext_resource type="Script" path="res://src/player/interactor.gd" id="12_interactor"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 resource_local_to_scene = true
@@ -123,6 +124,11 @@ script = ExtResource("5_weapon")
 aim = NodePath("../Head")
 shooter = NodePath("..")
 hit_mask = 5
+
+[node name="Interactor" type="Node" parent="." node_paths=PackedStringArray("aim", "player")]
+script = ExtResource("12_interactor")
+aim = NodePath("../Head")
+player = NodePath("..")
 
 [node name="HealthSync" type="Node" parent="." node_paths=PackedStringArray("health")]
 script = ExtResource("10_health_sync")

@@ -23,6 +23,7 @@ func sample() -> PlayerInputFrame:
 	frame.crouch = _controls.crouch
 	frame.fire = _controls.fire
 	frame.reload = _controls.reload
+	frame.interact = _controls.use
 	return frame
 
 
