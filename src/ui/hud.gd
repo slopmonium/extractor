@@ -5,10 +5,11 @@ extends Control
 ## player leaves the world.
 
 @onready var _crosshair: Crosshair = %Crosshair
-@onready var _health_label: Label = %HealthLabel
+@onready var _health_chip: Control = %HealthChip
+@onready var _health_bar: StatBar = %HealthBar
+@onready var _ammo_chip: Control = %AmmoChip
 @onready var _ammo_label: Label = %AmmoLabel
 @onready var _status_label: Label = %StatusLabel
-@onready var _session_label: Label = %SessionLabel
 
 var _health: Health
 var _weapon: HitscanWeapon
@@ -29,23 +30,18 @@ func bind(health: Health, weapon: HitscanWeapon) -> void:
 	_on_ammo_changed(weapon.ammo, weapon.magazine_size)
 
 
-## Shows how this instance is playing (offline, hosting...).
-func set_session_text(text: String) -> void:
-	_session_label.text = text
-
-
 func _ready() -> void:
 	_set_player_shown(false)
 
 
 func _set_player_shown(shown: bool) -> void:
-	for control: Control in [_crosshair, _health_label, _ammo_label, _status_label]:
+	for control: Control in [_crosshair, _health_chip, _ammo_chip, _status_label]:
 		control.visible = shown
 
 
 func _on_health_changed(current: float, maximum: float) -> void:
-	_health_label.text = "HP %d / %d" % [ceili(current), ceili(maximum)]
-	if current > 0.0 and _status_label.text == "DEAD":
+	_health_bar.show_value(current, maximum)
+	if current > 0.0 and _status_label.text == "Dead":
 		_clear_status()
 
 
@@ -54,11 +50,11 @@ func _on_ammo_changed(in_magazine: int, magazine_size: int) -> void:
 
 
 func _on_reload_started(_duration: float) -> void:
-	_status_label.text = "RELOADING"
+	_status_label.text = "Reloading"
 
 
 func _on_died() -> void:
-	_status_label.text = "DEAD"
+	_status_label.text = "Dead"
 
 
 func _clear_status() -> void:

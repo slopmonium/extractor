@@ -14,8 +14,15 @@
 #
 # Supply chain: only GitHub-owned actions, each pinned to a full commit SHA
 # (Dependabot keeps them current). Godot's source is fetched by commit id, the
-# Godot editor, SCons and Emscripten are checked against pinned hashes
-# (build/versions.env, build/requirements.txt), and nothing else is downloaded.
+# Godot editor, the GodotSteam extension, SCons and Emscripten are checked
+# against pinned hashes (build/versions.env, build/requirements.txt), and
+# nothing else is downloaded.
+#
+# GodotSteam (Steam lobbies for the desktop builds) is a GDExtension added to
+# the project at build time (build/get-godotsteam.sh). The first import of a
+# project with a new GDExtension can crash as the editor exits, after the
+# import itself has finished, so the project is imported twice and only the
+# second has to succeed.
 #
 # Template cache: templates are cached under a hash of every file that goes
 # into them (the pinned Godot commit, build options, build profile and build
@@ -70,8 +77,12 @@ jobs:
           godot=$(bash build/get-godot-editor.sh "$RUNNER_TEMP/godot")
           echo "GODOT=$godot" >> "$GITHUB_ENV"
 
+      - name: Get GodotSteam
+        run: bash build/get-godotsteam.sh
+
       - name: Regenerate build/extractor.gdbuild
         run: |
+          "$GODOT" --headless --path . --import || true
           "$GODOT" --headless --path . --import
           "$GODOT" --headless --path . --script res://build/detect_classes.gd -- build/extractor.gdbuild
 
@@ -185,10 +196,14 @@ jobs:
           godot=$(bash build/get-godot-editor.sh "$RUNNER_TEMP/godot")
           echo "GODOT=$godot" >> "$GITHUB_ENV"
 
+      - name: Get GodotSteam
+        run: bash build/get-godotsteam.sh
+
       - name: Export
         run: |
           chmod +x build/templates/godot.linuxbsd.template_release.x86_64
           mkdir -p dist/linux dist/windows dist/web
+          "$GODOT" --headless --path . --import || true
           "$GODOT" --headless --path . --import
           export_preset() {
             local status=0
@@ -216,6 +231,12 @@ jobs:
             echo "::error::The Linux build logged errors on startup."
             exit 1
           fi
+          # There is no Steam client here, so Steam can't start, but the
+          # extension must have loaded to say so.
+          if ! grep -q "Steam unavailable" smoke.log; then
+            echo "::error::GodotSteam did not load in the Linux build."
+            exit 1
+          fi
 
       - name: Smoke test (web)
         run: |
@@ -227,8 +248,9 @@ jobs:
       - name: Package
         run: |
           mkdir -p packages
-          tar -C dist/linux -czf packages/extractor-linux-x86_64.tar.gz extractor.x86_64
-          (cd dist/windows && zip -q -X ../../packages/extractor-windows-x86_64.zip extractor.exe)
+          # The game and, next to it, the GodotSteam and Steam API libraries.
+          (cd dist/linux && tar -czf ../../packages/extractor-linux-x86_64.tar.gz -- *)
+          (cd dist/windows && zip -q -X ../../packages/extractor-windows-x86_64.zip -- *)
           (cd dist/web && zip -q -X -r ../../packages/extractor-web.zip .)
           if [ -f dist/macos/extractor-macos.zip ]; then
             cp dist/macos/extractor-macos.zip packages/extractor-macos-universal.zip

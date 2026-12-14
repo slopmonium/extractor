@@ -1,34 +1,42 @@
 class_name Raid
 extends Node
-## One round of the game: players have until the timer runs out to reach an
-## extraction zone. Then a short break, and the next raid begins.
+## One raid: its participants have until the timer runs out to reach an
+## extraction zone. Then everyone is back in the lobby, with each
+## participant's outcome kept until the next raid.
 ##
 ## The host runs the raid and tells everyone what happens; other machines
-## follow along, counting the time down themselves. The signals are emitted
-## on the host only, where the raid's consequences are decided; who has a
-## player in the world is RaidRoster's business.
+## follow along, counting the time down themselves. started,
+## player_extracted and ended are emitted on the host only, where the raid's
+## consequences are decided; state_changed on every machine, for the UI.
+## Who has a player in the world is RaidRoster's business.
 
 signal started
 signal player_extracted(peer_id: int)
 signal ended
+## The phase, participants or outcomes changed, on any machine.
+signal state_changed
 
 enum Phase {
-	## Waiting for the host to say what is going on.
-	WAITING,
+	## No raid is running: the party is in the lobby.
+	LOBBY,
 	RUNNING,
-	## Between raids.
-	OVER,
+}
+
+enum Outcome {
+	## Not in the last raid, or it is still running.
+	NONE,
+	EXTRACTED,
+	LEFT_BEHIND,
 }
 
 ## Length of a raid, in seconds.
 @export var duration := 600.0
-## Break between raids, in seconds.
-@export var break_time := 8.0
 
-var phase := Phase.WAITING
-## Seconds until the raid ends or, when over, until the next one.
+var phase := Phase.LOBBY
+## Seconds until the raid ends.
 var time_left := 0.0
 
+var _participants := PackedInt32Array()
 var _extracted: Dictionary[int, bool] = {}
 
 
@@ -40,27 +48,44 @@ func is_running() -> bool:
 	return phase == Phase.RUNNING
 
 
+## The peers in the current raid or, in the lobby, in the last one.
+func participants() -> PackedInt32Array:
+	return _participants
+
+
+func is_participant(peer_id: int) -> bool:
+	return peer_id in _participants
+
+
 func has_extracted(peer_id: int) -> bool:
 	return _extracted.has(peer_id)
 
 
-## Host only: starts a new raid on every machine.
-func start() -> void:
-	_set_state.rpc(Phase.RUNNING, duration, PackedInt32Array())
-	started.emit()
+## How the last raid went for peer_id; NONE while a raid runs.
+func outcome_of(peer_id: int) -> Outcome:
+	if is_running() or not is_participant(peer_id):
+		return Outcome.NONE
+	return Outcome.EXTRACTED if has_extracted(peer_id) else Outcome.LEFT_BEHIND
+
+
+## Host only: starts a raid for these peers, on every machine.
+func start(peer_ids: PackedInt32Array) -> void:
+	if not is_running():
+		_set_state.rpc(Phase.RUNNING, duration, peer_ids, PackedInt32Array())
+		started.emit()
 
 
 ## Host only: ends the raid on every machine; whoever hasn't extracted is
 ## left behind.
 func finish() -> void:
 	if is_running():
-		_set_state.rpc(Phase.OVER, break_time, _extracted_ids())
+		_set_state.rpc(Phase.LOBBY, 0.0, _participants, _extracted_ids())
 		ended.emit()
 
 
 ## Forgets the raid on this machine only, e.g. when leaving a session.
 func reset() -> void:
-	_apply_state(Phase.WAITING, 0.0, PackedInt32Array())
+	_apply_state(Phase.LOBBY, 0.0, PackedInt32Array(), PackedInt32Array())
 
 
 ## Asks the host to extract this machine's player.
@@ -69,26 +94,22 @@ func request_extraction() -> void:
 
 
 func _process(delta: float) -> void:
-	if phase == Phase.WAITING:
+	if not is_running():
 		return
 	time_left = maxf(time_left - delta, 0.0)
-	if time_left > 0.0 or not is_multiplayer_authority():
-		return
-	if is_running():
+	if time_left <= 0.0 and is_multiplayer_authority():
 		finish()
-	else:
-		start()
 
 
 func _on_peer_connected(peer_id: int) -> void:
-	if is_multiplayer_authority() and phase != Phase.WAITING:
-		_set_state.rpc_id(peer_id, phase, time_left, _extracted_ids())
+	if is_multiplayer_authority() and not _participants.is_empty():
+		_set_state.rpc_id(peer_id, phase, time_left, _participants, _extracted_ids())
 
 
 @rpc("any_peer", "call_local", "reliable")
 func _extract() -> void:
 	var peer_id := multiplayer.get_remote_sender_id()
-	if is_multiplayer_authority() and is_running() and not has_extracted(peer_id):
+	if is_multiplayer_authority() and is_running() and is_participant(peer_id) and not has_extracted(peer_id):
 		_extracted_one.rpc(peer_id)
 		player_extracted.emit(peer_id)
 
@@ -96,19 +117,22 @@ func _extract() -> void:
 @rpc("authority", "call_local", "reliable")
 func _extracted_one(peer_id: int) -> void:
 	_extracted[peer_id] = true
+	state_changed.emit()
 
 
 @rpc("authority", "call_local", "reliable")
-func _set_state(new_phase: Phase, seconds_left: float, extracted: PackedInt32Array) -> void:
-	_apply_state(new_phase, seconds_left, extracted)
+func _set_state(new_phase: Phase, seconds_left: float, peer_ids: PackedInt32Array, extracted: PackedInt32Array) -> void:
+	_apply_state(new_phase, seconds_left, peer_ids, extracted)
 
 
-func _apply_state(new_phase: Phase, seconds_left: float, extracted: PackedInt32Array) -> void:
+func _apply_state(new_phase: Phase, seconds_left: float, peer_ids: PackedInt32Array, extracted: PackedInt32Array) -> void:
 	phase = new_phase
 	time_left = seconds_left
+	_participants = peer_ids
 	_extracted.clear()
 	for peer_id in extracted:
 		_extracted[peer_id] = true
+	state_changed.emit()
 
 
 func _extracted_ids() -> PackedInt32Array:

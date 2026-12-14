@@ -12,13 +12,23 @@ every workflow run as artifacts.
 
 ## Status
 
-Co-op raids on a greybox test map: each raid lasts 10 minutes, and you get out
-by standing in a green extraction zone for 5 seconds. Whoever is still inside
-when time runs out is left behind. A new raid starts 8 seconds after the last
-one ends. There are target dummies to shoot; enemies come next.
+Co-op raids on a greybox test map, for parties of up to four:
 
-Desktop players can host or join a session from the menu (Co-op). The browser
-version plays alone: browsers can't open the UDP connections ENet needs.
+1. **Main menu.** Host a co-op party, play solo, or connect directly by
+   address.
+2. **Lobby.** The party gathers between raids: everyone readies up and the
+   host begins the raid. Friends who join while a raid is running wait here
+   for the next one.
+3. **Raid.** Ten minutes to get out: stand in a green extraction zone for 5
+   seconds. Whoever is still inside when time runs out is left behind. There
+   are target dummies to shoot; enemies come next.
+4. **Back to the lobby**, where each raider's outcome (extracted or left
+   behind) is shown until the next raid.
+
+On desktop, co-op goes through **Steam** (friends-only lobbies, invites from
+the Steam overlay, "Join game" from the friends list) when Steam is running,
+and **direct connect** by address otherwise. The browser version plays solo:
+browsers have neither Steam nor the UDP connections direct connect needs.
 
 ## Controls
 
@@ -31,19 +41,39 @@ version plays alone: browsers can't open the UDP connections ENet needs.
 | Jump | Space | JUMP |
 | Crouch | Ctrl or C (hold) | CROUCH (toggle) |
 | Reload | R | RELOAD |
-| Menu | Esc or Tab | II |
+| Pause | Esc or Tab | II |
 | Network info | F3 | |
 
 The game switches between the two sets by itself, from whatever you touched
-last before pressing Play. Mouse sensitivity is in the menu.
+last. Look sensitivity is under Settings.
 
 ## Running it
 
-Open the folder in Godot 4.8 and press Play. To play together, one player
-clicks **Host** in the menu and the others type the host's address and click
-**Join** (UDP port 24565 must be reachable on the host, e.g. forwarded on the
-router or over a VPN such as Tailscale). Command-line options (after `--`) do
-the same:
+Open the folder in Godot 4.8 and press Play. For Steam, first add the
+[GodotSteam](https://codeberg.org/godotsteam/godotsteam) extension (pinned and
+hash-checked; it isn't committed). Without it the game runs the same, minus
+Steam:
+
+```bash
+bash build/get-godotsteam.sh    # into addons/godotsteam/
+```
+
+The first time Godot opens the project with the extension, it may crash as it
+closes; open it again.
+
+### Playing together
+
+- **Steam.** With Steam running, **Host co-op** creates a friends-only lobby.
+  Invite friends with **Invite friends** in the lobby (the Steam overlay,
+  Shift+Tab), or they pick **Join game** on you in their friends list. No
+  ports to open: traffic goes through Steam's relay network.
+- **Direct connect.** One player clicks **Host** in the Direct connect card
+  and the others enter the host's address and click **Join**. UDP port 24565
+  must be reachable on the host (forwarded on the router, or over a VPN such
+  as Tailscale). Without Steam, **Host co-op** does the same.
+
+Command-line options (after `--`) skip the menu and go straight to a direct
+connect lobby:
 
 ```bash
 godot --path . -- --host            # host on the default port (24565)
@@ -51,11 +81,19 @@ godot --path . -- --host=7000       # host on another port
 godot --path . -- --join=10.0.0.5   # join a host (add :port if needed)
 ```
 
-Without options, and always in the browser, it plays offline. If the
-connection fails or the host leaves, the game falls back to offline.
-
 To test locally, run several instances: one with `--host`, the others with
-`--join=127.0.0.1`.
+`--join=127.0.0.1`. If the connection fails or the host leaves, the game goes
+back to the main menu and says why.
+
+### Steam App ID
+
+The game uses Valve's public test app, **480** ("Spacewar"), so Steam shows you
+as playing Spacewar. That's fine for development: friends can invite and join
+each other while running the game outside Steam. For a real release, register
+the game on Steamworks and set its App ID in **Project Settings >
+Extractor > Steam > App Id** (`extractor/steam/app_id` in `project.godot`).
+Testing Steam needs two machines (or a machine and a VM) signed in to two
+Steam accounts that are friends.
 
 ## Architecture
 
@@ -64,21 +102,28 @@ Small components, each doing one job, wired together by `src/app/main.gd`
 
 ```
 src/
-  app/        main.gd (wiring), player_controls.gd (keyboard/mouse vs touch,
-              play/stop), mobile_rendering.gd
-  session/    Session (interface), OfflineSession, ENet session, SessionFactory
+  app/        main.gd (wiring, and menu > lobby > raid), player_controls.gd
+              (keyboard/mouse vs touch, play/stop), mobile_rendering.gd
+  session/    Session (interface), OfflineSession (solo), ENet session (direct
+              connect), SteamSession (Steam lobbies), SessionFactory
+  platform/   SteamPlatform (starts Steam, reports join requests)
+  lobby/      Lobby (the party: names and ready flags, kept by the host)
   net/        PlayerStateSync + SnapshotBuffer (remote player movement),
               HealthSync, ShotRelay
-  raid/       Raid (timer and outcome), RaidRoster (who is in the world),
-              ExtractionZone
+  raid/       Raid (timer, participants and outcomes), RaidRoster (who is in
+              the world), ExtractionZone
   player/     Player (CharacterBody3D) and its parts: PlayerMotor (movement),
               PlayerLook (simulated view), FirstPersonCamera (what you see),
               PlayerSpawner, and the input sources
   combat/     Health, HitscanWeapon, ViewModel, ImpactSpawner
   world/      TestMap, GreyboxBlock (+ grid shader), TargetDummy, KillVolume
-  ui/         Hud, RaidHud, Crosshair, GameMenu, NetworkPanel,
-              NetDebugOverlay, TouchControls, MouseCapture, InputModeTracker,
-              OrientationGuard
+  ui/         screens/ (MainMenuScreen, LobbyScreen, PauseMenu,
+              SettingsDialog), ScreenRouter (which screen shows), Hud,
+              RaidHud, Crosshair, NetDebugOverlay, TouchControls,
+              MouseCapture, InputModeTracker, OrientationGuard
+    theme/    ArcanePalette (design tokens) and arcane_theme.tres
+    arcane/   Arcane components: Ornament, CornerFrame, StarfieldBackdrop,
+              StatBar, Badge, Avatar
 ```
 
 ### Networking
@@ -106,14 +151,39 @@ Other seams:
   one `PlayerInputFrame` (move, view angles, buttons) from its
   `PlayerInputSource` and hands it to the motor and the weapon, so keyboard
   and mouse, touch and scripted tests are interchangeable.
-- **Sessions.** Gameplay asks the `Session` who is playing (`peer_joined`,
-  `peer_left`) and never touches the transport, so offline and ENet (and any
-  later transport, e.g. WebRTC for browsers) are interchangeable.
+- **Sessions.** Gameplay asks the `Session` who is playing (`started`,
+  `peer_joined`, `peer_left`) and never touches the transport, so solo, direct
+  connect (ENet) and Steam (and any later transport, e.g. WebRTC for
+  browsers) are interchangeable. Steam is only reached through
+  `Engine.get_singleton`, so the code runs unchanged without the extension.
+- **Lobby and raid.** The host keeps the party list (`Lobby`) and runs the raid
+  (`Raid`), and sends both to everyone; the others ask the host for changes
+  (ready up, extract). The screens only read them and report what was
+  clicked.
 - **Simulation vs presentation.** Movement and shooting run on physics ticks
   from input frames; the camera, view model, impacts and HUD only react.
   Physics interpolation smooths movement between ticks at any refresh rate;
   the camera follows the interpolated eye but takes the newest view angles
   directly, so looking around never lags the mouse.
+
+## UI theme
+
+The UI follows [Arcane UI](https://github.com/slopmonium/arcane-ui): Obsidian
+surfaces, parchment text, a gilded accent for the one main action of each
+screen, Cinzel for titles, Geist for text and Geist Mono for numbers.
+`src/ui/theme/arcane_palette.gd` holds its tokens, and `build/build_theme.gd`
+turns them into `src/ui/theme/arcane_theme.tres`, the project's theme, with
+type variations named after Arcane's: `PrimaryButton`, `SecondaryButton`,
+`GhostButton`, `DestructiveButton`, `FeaturedPanel`, `InsetPanel`,
+`TitleLabel`, `EyebrowLabel`, `HealthBar` and so on (the full list is at the
+top of the script). After changing either, regenerate it:
+
+```bash
+godot --headless --path . --script res://build/build_theme.gd
+```
+
+Fonts are under the SIL Open Font License and icons are from Lucide (ISC):
+see `assets/fonts` and `assets/icons`.
 
 ## Building and releasing
 

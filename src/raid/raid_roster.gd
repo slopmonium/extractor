@@ -1,8 +1,9 @@
 class_name RaidRoster
 extends Node
-## Decides who has a player in the world: on the host, every connected peer
-## while a raid runs, except those who have extracted. Ends the raid once
-## nobody is left in it. Other machines receive the players through the
+## Decides who has a player in the world: on the host, the raid's
+## participants while it runs, except those who have extracted or left.
+## Whoever joins mid-raid waits in the lobby for the next one. Ends the raid
+## once nobody is left in it. Other machines receive the players through the
 ## PlayerSpawner, so this does nothing there.
 
 @export var raid: Raid
@@ -20,7 +21,6 @@ func _ready() -> void:
 ## Follows the peers of session from now on.
 func follow(session: Session) -> void:
 	_session = session
-	session.peer_joined.connect(_on_peer_joined)
 	session.peer_left.connect(_on_peer_left)
 
 
@@ -30,13 +30,8 @@ func _is_host() -> bool:
 
 func _on_raid_started() -> void:
 	if _is_host():
-		for peer_id in _session.peer_ids():
+		for peer_id in raid.participants():
 			spawner.spawn_player(peer_id)
-
-
-func _on_peer_joined(peer_id: int) -> void:
-	if _is_host() and raid.is_running() and not raid.has_extracted(peer_id):
-		spawner.spawn_player(peer_id)
 
 
 func _on_peer_left(peer_id: int) -> void:

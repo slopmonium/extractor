@@ -1,0 +1,172 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/screens/lobby_screen.gd" id="1_lobby"]
+[ext_resource type="Script" path="res://src/ui/arcane/badge.gd" id="2_badge"]
+[ext_resource type="Script" path="res://src/ui/arcane/corner_frame.gd" id="3_frame"]
+[ext_resource type="Texture2D" path="res://assets/icons/settings.svg" id="5_settings"]
+[ext_resource type="Texture2D" path="res://assets/icons/log-out.svg" id="6_leave"]
+
+[node name="LobbyScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lobby")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.054902, 0.0509804, 0.0705882, 0.9)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 72
+theme_override_constants/margin_bottom = 48
+
+[node name="Rows" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Header" type="VBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Eyebrow" type="Label" parent="Margin/Rows/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"EyebrowLabel"
+text = "Lobby"
+uppercase = true
+
+[node name="Title" type="Label" parent="Margin/Rows/Header"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Gather the party"
+
+[node name="Lead" type="Label" parent="Margin/Rows/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 15
+
+[node name="Columns" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="PartyCard" type="PanelContainer" parent="Margin/Rows/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="Rows" type="VBoxContainer" parent="Margin/Rows/Columns/PartyCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleRow" type="HBoxContainer" parent="Margin/Rows/Columns/PartyCard/Rows"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Rows/Columns/PartyCard/Rows/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitleLabel"
+text = "Raiders"
+
+[node name="Count" type="PanelContainer" parent="Margin/Rows/Columns/PartyCard/Rows/TitleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_badge")
+
+[node name="Members" type="VBoxContainer" parent="Margin/Rows/Columns/PartyCard/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Side" type="VBoxContainer" parent="Margin/Rows/Columns"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="RaidCard" type="PanelContainer" parent="Margin/Rows/Columns/Side"]
+layout_mode = 2
+theme_type_variation = &"FeaturedPanel"
+
+[node name="Frame" type="Node" parent="Margin/Rows/Columns/Side/RaidCard"]
+script = ExtResource("3_frame")
+
+[node name="Rows" type="VBoxContainer" parent="Margin/Rows/Columns/Side/RaidCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Eyebrow" type="Label" parent="Margin/Rows/Columns/Side/RaidCard/Rows"]
+layout_mode = 2
+theme_type_variation = &"EyebrowLabel"
+text = "Next raid"
+uppercase = true
+
+[node name="Title" type="Label" parent="Margin/Rows/Columns/Side/RaidCard/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardTitleLabel"
+text = "The proving range"
+
+[node name="RaidFacts" type="Label" parent="Margin/Rows/Columns/Side/RaidCard/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="Separator" type="HSeparator" parent="Margin/Rows/Columns/Side/RaidCard/Rows"]
+layout_mode = 2
+
+[node name="Status" type="Label" parent="Margin/Rows/Columns/Side/RaidCard/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="MainButton" type="Button" parent="Margin/Rows/Columns/Side/RaidCard/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Begin raid"
+
+[node name="InviteButton" type="Button" parent="Margin/Rows/Columns/Side"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Invite friends"
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/Rows/Columns/Side"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="SettingsButton" type="Button" parent="Margin/Rows/Columns/Side/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"GhostButton"
+text = "Settings"
+icon = ExtResource("5_settings")
+
+[node name="LeaveButton" type="Button" parent="Margin/Rows/Columns/Side/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"GhostButton"
+text = "Leave"
+icon = ExtResource("6_leave")

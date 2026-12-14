@@ -7,3 +7,6 @@ export_credentials.cfg
 /dist/*
 # Keeps Godot from importing exported builds into the project.
 !/dist/.gdignore
+
+# GodotSteam, fetched by build/get-godotsteam.sh
+/addons/godotsteam/

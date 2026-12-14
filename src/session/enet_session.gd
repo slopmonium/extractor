@@ -1,6 +1,6 @@
 extends Session
-## A match over ENet (UDP), for desktop builds. One machine hosts and plays;
-## the others join it.
+## A match over ENet (UDP) by address: direct connect, for desktop builds.
+## One machine hosts and plays; the others join it.
 ##
 ## Deliberately has no class_name and is loaded by path (SessionFactory): web
 ## builds leave the ENet module out, and this script must never be compiled
@@ -9,7 +9,8 @@ extends Session
 enum Mode { HOST, CLIENT }
 
 const DEFAULT_PORT := 24565
-const MAX_CLIENTS := 15
+## The host plus three: a party is at most four (Lobby.MAX_MEMBERS).
+const MAX_CLIENTS := 3
 
 var mode := Mode.HOST
 var address := "127.0.0.1"
@@ -24,18 +25,11 @@ func start() -> Error:
 	else:
 		error = peer.create_client(address, port)
 	if error != OK:
-		failed.emit("ENet %s failed: %s" % [_mode_name(), error_string(error)])
+		failed.emit("Direct connect %s failed: %s" % [_mode_name(), error_string(error)])
 		return error
-
-	multiplayer.peer_connected.connect(_on_peer_connected)
-	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
-	multiplayer.connected_to_server.connect(_on_connected_to_server)
-	multiplayer.connection_failed.connect(_on_connection_failed)
-	multiplayer.server_disconnected.connect(_on_server_disconnected)
 	_use_peer(peer)
-
 	if mode == Mode.HOST:
-		peer_joined.emit(local_peer_id())
+		_enter()
 	return OK
 
 
@@ -56,25 +50,9 @@ func round_trip_ms(peer_id: int) -> int:
 	return int(connection.get_statistic(ENetPacketPeer.PEER_ROUND_TRIP_TIME))
 
 
+func _connection_failed_reason() -> String:
+	return "Could not connect to %s:%d" % [address, port]
+
+
 func _mode_name() -> String:
 	return "host" if mode == Mode.HOST else "join"
-
-
-func _on_peer_connected(peer_id: int) -> void:
-	peer_joined.emit(peer_id)
-
-
-func _on_peer_disconnected(peer_id: int) -> void:
-	peer_left.emit(peer_id)
-
-
-func _on_connected_to_server() -> void:
-	peer_joined.emit(local_peer_id())
-
-
-func _on_connection_failed() -> void:
-	failed.emit("Could not connect to %s:%d" % [address, port])
-
-
-func _on_server_disconnected() -> void:
-	failed.emit("The host closed the session")

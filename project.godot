@@ -25,6 +25,14 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
 
+[extractor]
+
+steam/app_id=480
+
+[gui]
+
+theme/custom="res://src/ui/theme/arcane_theme.tres"
+
 [input]
 
 move_forward={

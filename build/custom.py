@@ -8,7 +8,7 @@ production = "yes"  # Static C++ runtime, no debug symbols.
 optimize = "size_extra"  # -Os / /O1, no forced inlining. ("size" on versions without size_extra)
 # lto=full, d3d12=no and metal=no are passed on the command line by build-template.sh: a profile
 # file can't set them reliably (see the playbook's gotchas).
-deprecated = "no"  # No compatibility shims for removed APIs.
+deprecated = "yes"  # GodotSteam (GDExtension, built with godot-cpp for 4.4) calls interface functions only kept as deprecated shims.
 
 opengl3 = "yes"  # Compatibility renderer (OpenGL)
 vulkan = "no"  # Compatibility renderer only

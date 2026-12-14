@@ -1,0 +1,215 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/screens/main_menu_screen.gd" id="1_menu"]
+[ext_resource type="Script" path="res://src/ui/arcane/starfield_backdrop.gd" id="2_stars"]
+[ext_resource type="Script" path="res://src/ui/arcane/ornament.gd" id="3_ornament"]
+[ext_resource type="Script" path="res://src/ui/arcane/badge.gd" id="4_badge"]
+[ext_resource type="Texture2D" path="res://assets/icons/users.svg" id="5_users"]
+[ext_resource type="Texture2D" path="res://assets/icons/play.svg" id="6_play"]
+[ext_resource type="Texture2D" path="res://assets/icons/settings.svg" id="7_settings"]
+[ext_resource type="Texture2D" path="res://assets/icons/log-out.svg" id="8_quit"]
+
+[node name="MainMenuScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Backdrop" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_stars")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 72
+theme_override_constants/margin_bottom = 48
+
+[node name="Columns" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 56
+
+[node name="Hero" type="VBoxContainer" parent="Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Eyebrow" type="Label" parent="Margin/Columns/Hero"]
+layout_mode = 2
+theme_type_variation = &"EyebrowLabel"
+text = "Co-op extraction"
+uppercase = true
+
+[node name="Title" type="Label" parent="Margin/Columns/Hero"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Extractor"
+
+[node name="Lead" type="Label" parent="Margin/Columns/Hero"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 16
+text = "Drop in with your friends, clear the range, and reach an extraction zone before the clock runs out."
+autowrap_mode = 3
+
+[node name="Ornament" type="Control" parent="Margin/Columns/Hero"]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+script = ExtResource("3_ornament")
+
+[node name="Actions" type="VBoxContainer" parent="Margin/Columns/Hero"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="HostButton" type="Button" parent="Margin/Columns/Hero/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+alignment = 0
+text = "Host co-op"
+icon = ExtResource("5_users")
+
+[node name="SoloButton" type="Button" parent="Margin/Columns/Hero/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+alignment = 0
+text = "Play solo"
+icon = ExtResource("6_play")
+
+[node name="Secondary" type="HBoxContainer" parent="Margin/Columns/Hero/Actions"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SettingsButton" type="Button" parent="Margin/Columns/Hero/Actions/Secondary"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"GhostButton"
+text = "Settings"
+icon = ExtResource("7_settings")
+
+[node name="QuitButton" type="Button" parent="Margin/Columns/Hero/Actions/Secondary"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"GhostButton"
+text = "Quit"
+icon = ExtResource("8_quit")
+
+[node name="Platform" type="HBoxContainer" parent="Margin/Columns/Hero"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PlatformBadge" type="PanelContainer" parent="Margin/Columns/Hero/Platform"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("4_badge")
+text = "Steam"
+
+[node name="PlatformStatus" type="Label" parent="Margin/Columns/Hero/Platform"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 13
+
+[node name="Side" type="VBoxContainer" parent="Margin/Columns"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="DirectCard" type="PanelContainer" parent="Margin/Columns/Side"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Margin/Columns/Side/DirectCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Margin/Columns/Side/DirectCard/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardTitleLabel"
+text = "Direct connect"
+
+[node name="Lead" type="Label" parent="Margin/Columns/Side/DirectCard/Rows"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Join a friend by address, or host for them yourself. Over the internet, the host forwards UDP port 24565."
+autowrap_mode = 3
+
+[node name="AddressCaption" type="Label" parent="Margin/Columns/Side/DirectCard/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Host address"
+
+[node name="Address" type="LineEdit" parent="Margin/Columns/Side/DirectCard/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "127.0.0.1:24565"
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/Columns/Side/DirectCard/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="JoinButton" type="Button" parent="Margin/Columns/Side/DirectCard/Rows/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SecondaryButton"
+text = "Join"
+
+[node name="DirectHostButton" type="Button" parent="Margin/Columns/Side/DirectCard/Rows/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Host"
+
+[node name="ControlsCard" type="PanelContainer" parent="Margin/Columns/Side"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Margin/Columns/Side/ControlsCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Margin/Columns/Side/ControlsCard/Rows"]
+layout_mode = 2
+theme_type_variation = &"CardTitleLabel"
+text = "Controls"
+
+[node name="ControlsHint" type="Label" parent="Margin/Columns/Side/ControlsCard/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="Message" type="Label" parent="Margin/Columns/Side"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3

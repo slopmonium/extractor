@@ -25,9 +25,9 @@ const LABELS: Dictionary[int, String] = {
 ## Pushing the stick this far forward (0 to 1) sprints.
 @export_range(0.0, 1.0) var sprint_threshold := 0.9
 ## Outline and label colour; fills are dark so the controls read on any background.
-@export var color := Color(1.0, 1.0, 1.0, 0.7)
-@export var fill_color := Color(0.0, 0.0, 0.0, 0.3)
-@export var pressed_color := Color(1.0, 0.72, 0.3, 0.9)
+@export var color := Color(ArcanePalette.FOREGROUND, 0.7)
+@export var fill_color := Color(ArcanePalette.BACKGROUND, 0.35)
+@export var pressed_color := Color(ArcanePalette.PRIMARY, 0.9)
 
 var move := Vector2.ZERO
 var sprint := false
@@ -158,8 +158,8 @@ func _button_at(at: Vector2) -> int:
 
 
 func _draw() -> void:
-	var font := get_theme_default_font()
-	var font_size := 18
+	var font := get_theme_font(&"font", &"MonoLabel")
+	var font_size := 16
 	var buttons := _buttons()
 	var held := _touches.values()
 	for role in buttons:

@@ -14,7 +14,9 @@ explains what it does and how to do it locally.
    a hash of every input, so most runs only restore them.
 3. **Export** with the official Godot editor, then smoke tests: the Linux
    build runs headless for 240 frames, the web build is opened in headless
-   Chrome; both fail on any engine or script error.
+   Chrome; both fail on any engine or script error, and the Linux one also if
+   GodotSteam didn't load. The desktop packages hold the game with the
+   GodotSteam and Steam API libraries next to it.
 4. **Pages** (pushes to `main`): the web build, an installable PWA, goes to
    https://slopmonium.github.io/extractor/.
 5. **Release** (`v*` tags): Linux, Windows and web packages with SHA-256 sums
@@ -22,21 +24,46 @@ explains what it does and how to do it locally.
    (`gh attestation verify <file> --repo slopmonium/extractor`).
 
 Everything downloaded is pinned: Godot's source by commit and the editor,
-SCons and Emscripten by hash (`build/versions.env`, `build/requirements.txt`);
-the actions by commit SHA (Dependabot updates them weekly).
+GodotSteam, SCons and Emscripten by hash (`build/versions.env`,
+`build/requirements.txt`); the actions by commit SHA (Dependabot updates them
+weekly).
+
+## GodotSteam
+
+Steam comes from the [GodotSteam](https://codeberg.org/godotsteam/godotsteam)
+GDExtension, which isn't committed: `build/get-godotsteam.sh` downloads the
+version pinned in `build/versions.env`, checks its SHA-256 and puts the Linux
+and Windows x86_64 libraries in `addons/godotsteam/` (gitignored). CI runs it
+before importing the project; run it once locally too. Notes:
+
+- The first import of the project with the extension can crash as the editor
+  exits, after the import has finished; CI imports twice and requires only
+  the second to succeed.
+- The extension is built against Godot 4.4's interface and calls functions
+  Godot keeps only as deprecated shims, so `build/custom.py` keeps
+  `deprecated` on: without it, the custom templates can't load the extension.
+- The web preset leaves `addons/godotsteam/` out (`exclude_filter`).
+- To update it, change `GODOTSTEAM_VERSION` and `GODOTSTEAM_SHA256` (the
+  SHA-256 of the release's `godotsteam-<version>-gdextension-plugin-4.4.zip`),
+  run the script and test with Steam running.
 
 ## When you change the game
 
 - **Using a new engine class** (a node or resource type the game didn't use
   before): regenerate the build profile and commit it, or CI fails at the
-  first job:
+  first job. GodotSteam must be installed, as in CI:
 
   ```bash
+  bash build/get-godotsteam.sh
   godot --headless --path . --import
   godot --headless --path . --script res://build/detect_classes.gd -- build/extractor.gdbuild
   ```
 
   Use the Godot version in `build/versions.env`.
+
+- **Changing the UI theme's tokens or the theme builder:** regenerate
+  `src/ui/theme/arcane_theme.tres` with
+  `godot --headless --path . --script res://build/build_theme.gd`.
 
 - **Using a new engine feature** switched off in `build/custom.py`: switch it
   back on there. Nothing detects this automatically, so test the exported
@@ -47,7 +74,7 @@ the actions by commit SHA (Dependabot updates them weekly).
 
 The web template is built without threads (GitHub Pages can't send the
 cross-origin isolation headers threads need) and without ENet (browsers have
-no UDP); the web build always plays offline.
+no UDP); the web build always plays solo.
 
 ## Building templates locally (Linux)
 

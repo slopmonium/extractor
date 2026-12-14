@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/ui/hud.gd" id="1_hud"]
 [ext_resource type="Script" path="res://src/ui/crosshair.gd" id="2_crosshair"]
+[ext_resource type="Script" path="res://src/ui/arcane/stat_bar.gd" id="3_stat_bar"]
 
 [node name="Hud" type="Control"]
 layout_mode = 3
@@ -24,28 +25,33 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_crosshair")
 
-[node name="HealthLabel" type="Label" parent="."]
+[node name="HealthChip" type="PanelContainer" parent="."]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -320.0
-offset_top = -64.0
+offset_left = -264.0
+offset_top = -84.0
 offset_right = -24.0
 offset_bottom = -24.0
-grow_horizontal = 2
+grow_horizontal = 0
 grow_vertical = 0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 28
-text = "HP 100 / 100"
-horizontal_alignment = 2
-vertical_alignment = 2
+mouse_filter = 2
+theme_type_variation = &"ChipPanel"
 
-[node name="AmmoLabel" type="Label" parent="."]
+[node name="HealthBar" type="VBoxContainer" parent="HealthChip"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_stat_bar")
+caption = "Health"
+bar_style = &"HealthBar"
+
+[node name="AmmoChip" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 7
@@ -54,16 +60,30 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = 24.0
-offset_top = -64.0
-offset_right = 320.0
+offset_top = -84.0
+offset_right = 160.0
 offset_bottom = -24.0
-grow_horizontal = 2
+grow_horizontal = 1
 grow_vertical = 0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 28
+mouse_filter = 2
+theme_type_variation = &"ChipPanel"
+
+[node name="AmmoRows" type="VBoxContainer" parent="AmmoChip"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="AmmoCaption" type="Label" parent="AmmoChip/AmmoRows"]
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "Ammo"
+
+[node name="AmmoLabel" type="Label" parent="AmmoChip/AmmoRows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MonoLabel"
+theme_override_font_sizes/font_size = 24
 text = "30 / 30"
-vertical_alignment = 2
 
 [node name="StatusLabel" type="Label" parent="."]
 unique_name_in_owner = true
@@ -78,19 +98,9 @@ offset_top = 40.0
 offset_right = 200.0
 offset_bottom = 72.0
 grow_horizontal = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"EyebrowLabel"
+theme_override_colors/font_outline_color = Color(0.054902, 0.0509804, 0.0705882, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
 horizontal_alignment = 1
-
-[node name="SessionLabel" type="Label" parent="."]
-unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.7)
-layout_mode = 0
-offset_left = 24.0
-offset_top = 16.0
-offset_right = 424.0
-offset_bottom = 40.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 16
+uppercase = true

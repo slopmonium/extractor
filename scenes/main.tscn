@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/app/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://src/world/test_map.tscn" id="2_map"]
@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://src/player/player.tscn" id="4_player"]
 [ext_resource type="Script" path="res://src/ui/mouse_capture.gd" id="5_mouse"]
 [ext_resource type="PackedScene" path="res://src/ui/hud.tscn" id="6_hud"]
-[ext_resource type="PackedScene" path="res://src/ui/game_menu.tscn" id="7_menu"]
+[ext_resource type="PackedScene" path="res://src/ui/screens/main_menu_screen.tscn" id="7_menu"]
 [ext_resource type="Script" path="res://src/ui/input_mode_tracker.gd" id="8_tracker"]
 [ext_resource type="Script" path="res://src/app/player_controls.gd" id="9_controls"]
 [ext_resource type="Script" path="res://src/ui/touch_controls.gd" id="10_touch"]
@@ -16,9 +16,18 @@
 [ext_resource type="Script" path="res://src/raid/raid_roster.gd" id="14_roster"]
 [ext_resource type="PackedScene" path="res://src/ui/raid_hud.tscn" id="15_raid_hud"]
 [ext_resource type="Script" path="res://src/ui/net_debug_overlay.gd" id="16_net_debug"]
+[ext_resource type="Script" path="res://src/lobby/lobby.gd" id="17_lobby"]
+[ext_resource type="Script" path="res://src/platform/steam_platform.gd" id="22_steam"]
+[ext_resource type="Script" path="res://src/ui/screen_router.gd" id="18_router"]
+[ext_resource type="PackedScene" path="res://src/ui/screens/lobby_screen.tscn" id="19_lobby_screen"]
+[ext_resource type="PackedScene" path="res://src/ui/screens/pause_menu.tscn" id="20_pause"]
+[ext_resource type="PackedScene" path="res://src/ui/screens/settings_dialog.tscn" id="21_settings"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
+
+[node name="SteamPlatform" type="Node" parent="."]
+script = ExtResource("22_steam")
 
 [node name="TestMap" parent="." instance=ExtResource("2_map")]
 
@@ -38,6 +47,9 @@ script = ExtResource("14_roster")
 raid = NodePath("../Raid")
 spawner = NodePath("../PlayerSpawner")
 
+[node name="Lobby" type="Node" parent="."]
+script = ExtResource("17_lobby")
+
 [node name="InputModeTracker" type="Node" parent="."]
 script = ExtResource("8_tracker")
 
@@ -53,21 +65,18 @@ touch_controls = NodePath("../UI/TouchControls")
 [node name="MobileRendering" type="Node" parent="."]
 script = ExtResource("12_mobile")
 
+[node name="ScreenRouter" type="Node" parent="." node_paths=PackedStringArray("main_menu", "lobby", "pause_menu", "raid_views")]
+script = ExtResource("18_router")
+main_menu = NodePath("../UI/MainMenuScreen")
+lobby = NodePath("../UI/LobbyScreen")
+pause_menu = NodePath("../UI/PauseMenu")
+raid_views = [NodePath("../UI/Hud"), NodePath("../UI/RaidHud")]
+
 [node name="UI" type="CanvasLayer" parent="."]
 
 [node name="Hud" parent="UI" instance=ExtResource("6_hud")]
 
 [node name="RaidHud" parent="UI" instance=ExtResource("15_raid_hud")]
-
-[node name="NetDebugOverlay" type="Label" parent="UI"]
-offset_left = 24.0
-offset_top = 44.0
-offset_right = 424.0
-offset_bottom = 160.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 14
-script = ExtResource("16_net_debug")
 
 [node name="TouchControls" type="Control" parent="UI"]
 layout_mode = 3
@@ -79,7 +88,21 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("10_touch")
 
-[node name="GameMenu" parent="UI" instance=ExtResource("7_menu")]
+[node name="LobbyScreen" parent="UI" instance=ExtResource("19_lobby_screen")]
+
+[node name="PauseMenu" parent="UI" instance=ExtResource("20_pause")]
+
+[node name="MainMenuScreen" parent="UI" instance=ExtResource("7_menu")]
+
+[node name="SettingsDialog" parent="UI" instance=ExtResource("21_settings")]
+
+[node name="NetDebugOverlay" type="Label" parent="UI"]
+theme_type_variation = &"ReadoutLabel"
+offset_left = 24.0
+offset_top = 44.0
+offset_right = 224.0
+offset_bottom = 60.0
+script = ExtResource("16_net_debug")
 
 [node name="OrientationGuard" parent="UI" node_paths=PackedStringArray("mode_tracker") instance=ExtResource("11_guard")]
 mode_tracker = NodePath("../../InputModeTracker")

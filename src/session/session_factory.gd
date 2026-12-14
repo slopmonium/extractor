@@ -1,9 +1,9 @@
 class_name SessionFactory
 extends RefCounted
-## Creates the session this instance plays in: from the menu (host, join) or
-## from the command-line arguments that come after "--":
+## Creates the session this instance plays in: from the menu (solo, Steam,
+## direct connect) or from the command-line arguments that come after "--":
 ##
-##     (none)                   offline
+##     (none)                   none: start at the main menu
 ##     --host[=PORT]            host an ENet session (desktop only)
 ##     --join=ADDRESS[:PORT]    join an ENet session (desktop only)
 ##
@@ -18,9 +18,10 @@ static func from_arguments(args: PackedStringArray) -> Session:
 			return host(_port_after(arg, "="))
 		if arg.begins_with("--join="):
 			return join(arg.trim_prefix("--join="))
-	return offline()
+	return null
 
 
+## Solo play: a session with only this machine in it.
 static func offline() -> Session:
 	return OfflineSession.new()
 
@@ -34,6 +35,16 @@ static func host(port := 0) -> Session:
 static func join(target: String) -> Session:
 	var address := target.get_slice(":", 0).strip_edges()
 	return _enet_session(false, address, _port_after(target, ":"))
+
+
+## Hosts a friends-only Steam lobby.
+static func steam_host(platform: SteamPlatform) -> Session:
+	return SteamSession.new(platform, true)
+
+
+## Joins a friend's Steam lobby.
+static func steam_join(platform: SteamPlatform, lobby_id: int) -> Session:
+	return SteamSession.new(platform, false, lobby_id)
 
 
 ## True when this build can play over ENet.

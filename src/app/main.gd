@@ -1,8 +1,9 @@
 extends Node
-## Composition root: picks the session, connects the game's parts to each
-## other and starts the raid. Holds no gameplay rules of its own.
+## Composition root: connects the game's parts to each other and moves this
+## machine between the main menu (no session), a party's lobby and its
+## raids. Holds no gameplay rules of its own.
 
-## The menu's sensitivity slider is in thousandths of a radian per pixel.
+## The settings' sensitivity slider is in thousandths of a radian per pixel.
 const SENSITIVITY_SCALE := 0.001
 
 @export var sensitivity := 2.5
@@ -12,72 +13,157 @@ var _session: Session
 @onready var _spawner: PlayerSpawner = $PlayerSpawner
 @onready var _raid: Raid = $Raid
 @onready var _roster: RaidRoster = $RaidRoster
+@onready var _lobby: Lobby = $Lobby
+@onready var _steam: SteamPlatform = $SteamPlatform
 @onready var _overview_camera: Camera3D = $TestMap/OverviewCamera
 @onready var _controls: PlayerControls = $PlayerControls
 @onready var _mode_tracker: InputModeTracker = $InputModeTracker
+@onready var _router: ScreenRouter = $ScreenRouter
 @onready var _hud: Hud = $UI/Hud
 @onready var _raid_hud: RaidHud = $UI/RaidHud
 @onready var _net_debug: NetDebugOverlay = $UI/NetDebugOverlay
-@onready var _menu: GameMenu = $UI/GameMenu
+@onready var _main_menu: MainMenuScreen = $UI/MainMenuScreen
+@onready var _lobby_screen: LobbyScreen = $UI/LobbyScreen
+@onready var _pause_menu: PauseMenu = $UI/PauseMenu
+@onready var _settings: SettingsDialog = $UI/SettingsDialog
 @onready var _orientation_guard: OrientationGuard = $UI/OrientationGuard
 
 
 func _ready() -> void:
-	_menu.set_sensitivity(sensitivity)
+	_connect_menus()
+	_connect_raid()
+	_settings.set_sensitivity(sensitivity)
 	_set_sensitivity(sensitivity)
-	_menu.show_controls_for(_mode_tracker.mode)
-	_mode_tracker.mode_changed.connect(_menu.show_controls_for)
-	_menu.play_requested.connect(_controls.play)
-	_menu.quit_requested.connect(get_tree().quit)
-	_menu.sensitivity_changed.connect(_set_sensitivity)
-	_menu.network_panel.host_requested.connect(func() -> void: _switch_session(SessionFactory.host()))
-	_menu.network_panel.join_requested.connect(func(target: String) -> void: _switch_session(SessionFactory.join(target)))
-	_menu.network_panel.leave_requested.connect(func() -> void: _switch_session(SessionFactory.offline()))
-	_controls.play_started.connect(_menu.close)
-	_controls.play_stopped.connect(_menu.open)
+	_show_controls_hint(_mode_tracker.mode)
+	_mode_tracker.mode_changed.connect(_show_controls_hint)
+	var direct := SessionFactory.supports_enet()
+	_main_menu.set_online_options(_steam.available or direct, direct)
+	if direct:  # A desktop build: say whether Steam can be used.
+		_main_menu.show_platform("Steam", _steam.available, _steam.status)
+	else:
+		_main_menu.show_platform("", false, "")
+	_steam.join_requested.connect(func(lobby_id: int) -> void: _enter(SessionFactory.steam_join(_steam, lobby_id)))
+	var session := SessionFactory.from_arguments(OS.get_cmdline_user_args())
+	if session != null:
+		_enter(session)
+
+
+func _connect_menus() -> void:
+	_main_menu.host_requested.connect(_host_party)
+	_main_menu.direct_host_requested.connect(func() -> void: _enter(SessionFactory.host()))
+	_main_menu.join_requested.connect(func(target: String) -> void: _enter(SessionFactory.join(target)))
+	_main_menu.solo_requested.connect(func() -> void: _enter(SessionFactory.offline()))
+	_main_menu.settings_requested.connect(_settings.show)
+	_main_menu.quit_requested.connect(get_tree().quit)
+	_lobby_screen.bind(_lobby, _raid)
+	_lobby_screen.begin_requested.connect(_begin_raid)
+	_lobby_screen.ready_changed.connect(_lobby.set_ready)
+	_lobby_screen.invite_requested.connect(func() -> void: _session.invite())
+	_lobby_screen.leave_requested.connect(_leave)
+	_lobby_screen.settings_requested.connect(_settings.show)
+	_pause_menu.resume_requested.connect(_controls.play)
+	_pause_menu.settings_requested.connect(_settings.show)
+	_pause_menu.leave_requested.connect(_leave)
+	_settings.sensitivity_changed.connect(_set_sensitivity)
+	_controls.play_started.connect(func() -> void: _router.playing = true)
+	_controls.play_stopped.connect(func() -> void: _router.playing = false)
 	_orientation_guard.blocked_changed.connect(_on_orientation_blocked)
+
+
+func _connect_raid() -> void:
 	_spawner.player_spawned.connect(_on_player_spawned)
+	_raid.ended.connect(_lobby.reset_ready)
 	_raid_hud.raid = _raid
 	for zone: ExtractionZone in get_tree().get_nodes_in_group(&"extraction_zones"):
 		zone.completed.connect(func(_player: Player) -> void: _raid.request_extraction())
 		zone.progress_changed.connect(_raid_hud.show_extraction_progress)
-	_start_session(SessionFactory.from_arguments(OS.get_cmdline_user_args()))
 
 
-func _start_session(session: Session) -> void:
+## Leaves any session for this one; the lobby shows once it has started.
+func _enter(session: Session) -> void:
+	_leave()
 	_session = session
 	add_child(session)
-	session.failed.connect(_on_session_failed)
+	session.started.connect(_on_session_started)
+	session.failed.connect(_on_session_failed.bind(session))
 	_roster.follow(session)
-	if session.start() != OK:
-		return  # failed has been emitted; _on_session_failed falls back.
-	var online := not session is OfflineSession
-	_hud.set_session_text(session.describe())
-	_menu.network_panel.show_session(session.describe(), online)
+	_lobby.follow(session)
 	_net_debug.session = session
-	if session.is_authority():
-		_raid.start()
-	print("Extractor ready (%s)" % session.describe())
+	_main_menu.set_busy(true)
+	_main_menu.show_message("Connecting…")
+	session.start()
 
 
-## Leaves the current session, and everything in it, for another.
-func _switch_session(session: Session) -> void:
+## Leaves the session, and everything in it, for the main menu.
+func _leave() -> void:
+	if _session == null:
+		return
 	var old := _session
 	_session = null
+	_controls.stop()
 	old.stop()
 	remove_child(old)
 	old.queue_free()
 	_spawner.despawn_all()
 	_raid.reset()
-	_start_session(session)
+	_lobby.clear()
+	_net_debug.session = null
+	_router.in_party = false
+	_main_menu.set_busy(false)
+
+
+func _on_session_started() -> void:
+	var description := _session.describe()
+	_main_menu.set_busy(false)
+	_main_menu.show_message("")
+	_lobby_screen.show_session(description.left(1).to_upper() + description.substr(1), _session.can_invite())
+	_router.in_party = true
+	print("Extractor ready (%s)" % description)
+	if _session is OfflineSession:
+		_raid.start(PackedInt32Array([_session.local_peer_id()]))  # Solo: straight in.
+
+
+func _on_session_failed(reason: String, session: Session) -> void:
+	push_warning(reason)
+	# Deferred: a session can fail inside start(), still being set up.
+	(func() -> void:
+		if _session == session:
+			_leave()
+			_main_menu.show_message(reason, true)
+	).call_deferred()
+
+
+## Hosts over Steam where it can, else by address.
+func _host_party() -> void:
+	_enter(SessionFactory.steam_host(_steam) if _steam.available else SessionFactory.host())
+
+
+func _begin_raid() -> void:
+	if _session != null and _session.is_authority() and _lobby.is_everyone_ready():
+		_raid.start(_lobby.member_ids())
 
 
 func _on_player_spawned(player: Player, is_local: bool) -> void:
-	if is_local:
-		_controls.attach(player)
-		_hud.bind(player.health, player.weapon)
-		# Watch the map while not in the raid.
-		player.tree_exiting.connect(_overview_camera.make_current, CONNECT_ONE_SHOT)
+	if not is_local:
+		return
+	_controls.attach(player)
+	_hud.bind(player.health, player.weapon)
+	player.tree_exiting.connect(_on_local_player_left, CONNECT_ONE_SHOT)
+	_router.in_raid = true
+	_controls.play()
+
+
+## Back to the lobby (extracted, or the raid is over): watch the map.
+func _on_local_player_left() -> void:
+	_router.in_raid = false
+	_controls.stop()
+	_overview_camera.make_current()
+
+
+func _show_controls_hint(mode: InputModeTracker.Mode) -> void:
+	var hint := ControlsHint.for_mode(mode)
+	_main_menu.show_controls_hint(hint)
+	_pause_menu.show_controls_hint(hint)
 
 
 func _set_sensitivity(value: float) -> void:
@@ -88,8 +174,3 @@ func _set_sensitivity(value: float) -> void:
 func _on_orientation_blocked(blocked: bool) -> void:
 	if blocked:
 		_controls.stop()
-
-
-func _on_session_failed(reason: String) -> void:
-	push_warning("%s. Playing offline instead." % reason)
-	_switch_session.call_deferred(SessionFactory.offline())

@@ -224,6 +224,9 @@ rotation = Vector3(0, -0.7854, 0)
 position = Vector3(24, 0.05, 20)
 rotation = Vector3(0, 0.7854, 0)
 
+[node name="Spawn4" type="Marker3D" parent="SpawnPoints"]
+position = Vector3(-10, 0.05, 25)
+
 [node name="ExtractionZones" type="Node3D" parent="."]
 
 [node name="ExtractWest" parent="ExtractionZones" instance=ExtResource("4_zone")]
