@@ -73,7 +73,7 @@ centre and behind locks.
 | # | Room | Level | Loot | Original purpose | Role in a raid | Mood |
 |---|------|-------|------|------------------|----------------|------|
 | 1 | Freight Receiving | ground | low | Seed crystal arrived by orbital freight and was lifted in. | Main way in and the reliable way out: the **E1** freight lift. | Cold floodlights, a half-unloaded freighter, dropped hard hats and phones. |
-| 2 | Seedhouse | ground | low | Glass vats grew crystal in "singing brine". | Humid close-quarters maze, 3 m vats on a 6 m grid. | Teal vat glow, mist, crystals grown into odd shapes. |
+| 2 | Seedhouse | ground | low | Glass vats grew crystal in "singing brine". | Close-quarters vat maze, with a dosing walk over the middle worth fighting for. Route up to the breaker (ST1). | Teal vat glow, crystal that outgrew its vats and broke into the aisles. |
 | 3 | Scriptorium Line | ground | mid | Stylus arms etched glyphs onto wafers on a 96 m conveyor. | The long sightline and main fight lane, with the gantry overhead. | Strip lights, arms frozen mid-stroke, some still twitching. |
 | 4 | Choir Loft | upper | mid | The gallery where the Choir sang, later packed with choir boxes. | High ground ringing the furnace atrium, a 6 m drop. | Candle-gold, rows of phone racks, the singers' lockers. |
 | 5 | Lantern Furnace | ground, open to roof | high | A spherical ward cage around the Lantern's cradle. | The centre: the best loot, the most exposure and the heart of the Toll. | The empty cradle hums and light bends around it. |
@@ -105,6 +105,31 @@ the Gate Lobby door to the lift.
 
 Small props that players would snag on, and the floor markings, are
 `GreyboxBlock`s with `solid` off.
+
+### Seedhouse, room by room
+
+Seed came in from Receiving through the south door, was set in cradles,
+grew in vats of singing brine with the Choir piped in, and was drained, cut
+and crated at the north end for the Scriptorium. So the room reads south to
+north, seeding to harvest.
+
+The vats sit on a 3 m grid (3 m vats, 3 m aisles), but five of the eighteen
+are moved out of line and three crystal bursts fill aisle crossings, so no
+aisle runs door to door. The longest clear line is about 15 m (it was 40 m),
+and every pair of doors still has at least two separate routes. Full vats
+are 4 m tall: with the deck underside at 5.7 m nobody can stand on one.
+
+| Area | What it was for | What it is for in a fight |
+|------|-----------------|---------------------------|
+| Seeding floor (south door) | Seed set in cradles on the bench and racks. | Half cover at the bench; tall racks flank the dosing walk's ramp. |
+| Vat maze | Eighteen vats; cantor horns on some heads sang to the brine. | Corners every 6–12 m. The north door, both east doors and the south door each look at a vat, a burst or a rack within about 15 m. |
+| Crystal bursts (3) | Crystal outgrew its vat when the singing stopped and broke into the aisle. | Blocks that close aisle crossings: they are what keeps the east doors from seeing across the room. |
+| Dosing walk (x −38.5..−35.5, z −10.5..10.5, 3.2 m up) | Seed and brine were dosed by hand from a walk across the lids of the middle column. | The only height in the room, reached only by its ramp from the seeding floor. You see over the vat heads, but not into the aisles. 1 m parapets the ceiling won't let you jump; leave by a gate (west at z −6, east at z 6), the ramp, or the open north end down the harvest crates. Three underpasses cross beneath it. |
+| Harvest bay (north door) | Vats drained and the crystal cut and crated. | The open end of the room: a drained vat (1.1 m) and a cutting table for half cover; crates under the walk's north end are a way down, not up. |
+| Brine plant | Tanks on the west wall, pumps in the north-east corner, a manifold by the south-east door, mains under the deck. | The tanks make nooks along the west wall; the pumps and manifold shape the east doors' entries. |
+
+The Pipe Gallery's pipe run used to lie across the Seedhouse's north-east
+door; it now stops either side of it.
 
 ## Metrics
 

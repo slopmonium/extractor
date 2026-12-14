@@ -60,10 +60,10 @@ transform = Transform3D(0.81915206, 0.48642042, -0.3039492, 0, 0.52991927, 0.848
 light_energy = 0.55
 
 [node name="Seedhouse" type="OmniLight3D" parent="Lights" unique_id=249135128]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 4.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 5.3, 0)
 light_color = Color(0.35, 0.95, 0.85, 1)
-light_energy = 1.4
-omni_range = 18.0
+light_energy = 1.6
+omni_range = 24.0
 omni_attenuation = 0.8
 
 [node name="ScriptoriumWest" type="OmniLight3D" parent="Lights" unique_id=1101336359]
@@ -753,126 +753,900 @@ color = Color(0.56, 0.34, 0.2, 1)
 
 [node name="Seedhouse" type="Node3D" parent="." unique_id=1062989464]
 
-[node name="Vat1" type="StaticBody3D" parent="Seedhouse" unique_id=1247110991]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 1.5, -15)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat2" type="StaticBody3D" parent="Seedhouse" unique_id=1545297417]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 1.5, -9)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat3" type="StaticBody3D" parent="Seedhouse" unique_id=1958475812]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 1.5, -3)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat4" type="StaticBody3D" parent="Seedhouse" unique_id=2140705501]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 1.5, 3)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat5" type="StaticBody3D" parent="Seedhouse" unique_id=602340159]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 1.5, 9)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat6" type="StaticBody3D" parent="Seedhouse" unique_id=1116116660]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 1.5, 15)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat7" type="StaticBody3D" parent="Seedhouse" unique_id=997965407]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.5, -15)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat8" type="StaticBody3D" parent="Seedhouse" unique_id=930562921]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.5, -9)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat9" type="StaticBody3D" parent="Seedhouse" unique_id=594935788]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.5, -3)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat10" type="StaticBody3D" parent="Seedhouse" unique_id=739901093]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.5, 3)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat11" type="StaticBody3D" parent="Seedhouse" unique_id=2053788698]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.5, 9)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat12" type="StaticBody3D" parent="Seedhouse" unique_id=640746335]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.5, 15)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat13" type="StaticBody3D" parent="Seedhouse" unique_id=1192484437]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 1.5, -15)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat14" type="StaticBody3D" parent="Seedhouse" unique_id=1160083777]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 1.5, -9)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat15" type="StaticBody3D" parent="Seedhouse" unique_id=1352125358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 1.5, -3)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat16" type="StaticBody3D" parent="Seedhouse" unique_id=579318065]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 1.5, 3)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat17" type="StaticBody3D" parent="Seedhouse" unique_id=168379939]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 1.5, 9)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
-[node name="Vat18" type="StaticBody3D" parent="Seedhouse" unique_id=528975351]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 1.5, 15)
-script = ExtResource("2_hm8sw")
-size = Vector3(3.0000002, 3.0000002, 3.0000002)
-color = Color(0.24, 0.48, 0.48, 1)
-
 [node name="ST1" type="StaticBody3D" parent="Seedhouse" unique_id=1979849248]
 transform = Transform3D(1, 0, 0, 0, 0.8778956, -0.47885215, 0, 0.47885215, 0.8778956, -24.1, 2.8683157, 13.428172)
 script = ExtResource("2_hm8sw")
 size = Vector3(3.8, 0.3, 12.529964)
 color = Color(0.62, 0.5, 0.3, 1)
 
+[node name="Vats" type="Node3D" parent="Seedhouse" unique_id=1858233131]
+
+[node name="Vat1" type="Node3D" parent="Seedhouse/Vats" unique_id=682322098]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/Vats/Vat1" unique_id=580666657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 1.5, -15)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/Vats/Vat1" unique_id=99960036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0.15, -15)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Head" type="StaticBody3D" parent="Seedhouse/Vats/Vat1" unique_id=1278459612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 3.5, -15)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 1, 3.0000002)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Feed" type="StaticBody3D" parent="Seedhouse/Vats/Vat1" unique_id=1728930009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 4.85, -15)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 1.7, 0.3)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="Horn" type="StaticBody3D" parent="Seedhouse/Vats/Vat1" unique_id=123731704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.1, 4.25, -15)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 0.5, 0.6)
+color = Color(0.7, 0.58, 0.32, 1)
+solid = false
+
+[node name="Vat2" type="Node3D" parent="Seedhouse/Vats" unique_id=1573791755]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/Vats/Vat2" unique_id=1439885895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 1.5, -3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/Vats/Vat2" unique_id=1062390978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0.15, -3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Head" type="StaticBody3D" parent="Seedhouse/Vats/Vat2" unique_id=1327079514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 3.5, -3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 1, 3.0000002)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Feed" type="StaticBody3D" parent="Seedhouse/Vats/Vat2" unique_id=660936710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 4.85, -3)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 1.7, 0.3)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="Vat3" type="Node3D" parent="Seedhouse/Vats" unique_id=1944936689]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/Vats/Vat3" unique_id=1786244695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 1.5, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/Vats/Vat3" unique_id=2126650190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0.15, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Head" type="StaticBody3D" parent="Seedhouse/Vats/Vat3" unique_id=514124438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 3.5, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 1, 3.0000002)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Feed" type="StaticBody3D" parent="Seedhouse/Vats/Vat3" unique_id=893220149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 4.85, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 1.7, 0.3)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="Horn" type="StaticBody3D" parent="Seedhouse/Vats/Vat3" unique_id=2075752939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.1, 4.25, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 0.5, 0.6)
+color = Color(0.7, 0.58, 0.32, 1)
+solid = false
+
+[node name="Vat4" type="Node3D" parent="Seedhouse/Vats" unique_id=1779048082]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/Vats/Vat4" unique_id=674323193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 1.5, 15)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/Vats/Vat4" unique_id=1501313178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0.15, 15)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Head" type="StaticBody3D" parent="Seedhouse/Vats/Vat4" unique_id=1379547173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 3.5, 15)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 1, 3.0000002)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Feed" type="StaticBody3D" parent="Seedhouse/Vats/Vat4" unique_id=20474800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 4.85, 15)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 1.7, 0.3)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="Vat5" type="Node3D" parent="Seedhouse/Vats" unique_id=190501516]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/Vats/Vat5" unique_id=1483279548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 1.5, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/Vats/Vat5" unique_id=127573230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0.15, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Head" type="StaticBody3D" parent="Seedhouse/Vats/Vat5" unique_id=115985931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 3.5, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 1, 3.0000002)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Feed" type="StaticBody3D" parent="Seedhouse/Vats/Vat5" unique_id=2015350589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 4.85, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 1.7, 0.3)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="Vat6" type="Node3D" parent="Seedhouse/Vats" unique_id=937511589]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/Vats/Vat6" unique_id=381459575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 1.5, -3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.36, 0.56, 0.56, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/Vats/Vat6" unique_id=2114033185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0.15, -3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Head" type="StaticBody3D" parent="Seedhouse/Vats/Vat6" unique_id=1454431463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 3.5, -3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 1, 3.0000002)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Feed" type="StaticBody3D" parent="Seedhouse/Vats/Vat6" unique_id=702580669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 4.85, -3)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 1.7, 0.3)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="Through1" type="StaticBody3D" parent="Seedhouse/Vats/Vat6" unique_id=1423507416]
+transform = Transform3D(0.9702957, 0.24192192, 0, -0.23824657, 0.9555547, -0.1736482, -0.042009305, 0.1684901, 0.9848077, -31.24275, 4.3211107, -2.6904814)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 1.3, 0.6)
+color = Color(0.72, 0.9, 0.92, 1)
+
+[node name="Through2" type="StaticBody3D" parent="Seedhouse/Vats/Vat6" unique_id=286146674]
+transform = Transform3D(0.84312946, -0.22347161, 0.4890738, 0.13613184, 0.96862835, 0.2079117, -0.5201931, -0.108717956, 0.8471007, -30.611736, 4.1843143, -3.554359)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.5, 1, 0.5)
+color = Color(0.5, 0.74, 0.78, 1)
+
+[node name="Vat7" type="Node3D" parent="Seedhouse/Vats" unique_id=750502613]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/Vats/Vat7" unique_id=825595035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 1.5, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.36, 0.56, 0.56, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/Vats/Vat7" unique_id=836350022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0.15, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Head" type="StaticBody3D" parent="Seedhouse/Vats/Vat7" unique_id=1299649980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 3.5, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 1, 3.0000002)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Feed" type="StaticBody3D" parent="Seedhouse/Vats/Vat7" unique_id=767816066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 4.85, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 1.7, 0.3)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="Horn" type="StaticBody3D" parent="Seedhouse/Vats/Vat7" unique_id=2051874461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.099998, 4.25, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 0.5, 0.6)
+color = Color(0.7, 0.58, 0.32, 1)
+solid = false
+
+[node name="Through1" type="StaticBody3D" parent="Seedhouse/Vats/Vat7" unique_id=352372199]
+transform = Transform3D(0.9702957, 0.24192192, 0, -0.23824657, 0.9555547, -0.1736482, -0.042009305, 0.1684901, 0.9848077, -31.24275, 4.3211107, 3.3095186)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 1.3, 0.6)
+color = Color(0.72, 0.9, 0.92, 1)
+
+[node name="Through2" type="StaticBody3D" parent="Seedhouse/Vats/Vat7" unique_id=1002466134]
+transform = Transform3D(0.84312946, -0.22347161, 0.4890738, 0.13613184, 0.96862835, 0.2079117, -0.5201931, -0.108717956, 0.8471007, -30.611736, 4.1843143, 2.445641)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.5, 1, 0.5)
+color = Color(0.5, 0.74, 0.78, 1)
+
+[node name="Vat8" type="Node3D" parent="Seedhouse/Vats" unique_id=2062596691]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/Vats/Vat8" unique_id=1425501060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 1.5, 9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/Vats/Vat8" unique_id=495653636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0.15, 9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Head" type="StaticBody3D" parent="Seedhouse/Vats/Vat8" unique_id=1176402556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 3.5, 9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 1, 3.0000002)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Feed" type="StaticBody3D" parent="Seedhouse/Vats/Vat8" unique_id=980688343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 4.85, 9)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 1.7, 0.3)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="Vat9" type="Node3D" parent="Seedhouse/Vats" unique_id=966663705]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/Vats/Vat9" unique_id=1733093649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 1.5, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/Vats/Vat9" unique_id=1426291323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0.15, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Head" type="StaticBody3D" parent="Seedhouse/Vats/Vat9" unique_id=990822039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 3.5, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 1, 3.0000002)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Feed" type="StaticBody3D" parent="Seedhouse/Vats/Vat9" unique_id=1078758068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 4.85, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 1.7, 0.3)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="Horn" type="StaticBody3D" parent="Seedhouse/Vats/Vat9" unique_id=889413428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.1, 4.25, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 0.5, 0.6)
+color = Color(0.7, 0.58, 0.32, 1)
+solid = false
+
+[node name="Vat10" type="Node3D" parent="Seedhouse/Vats" unique_id=222405743]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/Vats/Vat10" unique_id=955608943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 1.5, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/Vats/Vat10" unique_id=897161425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0.15, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Head" type="StaticBody3D" parent="Seedhouse/Vats/Vat10" unique_id=1170238755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 3.5, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 1, 3.0000002)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Feed" type="StaticBody3D" parent="Seedhouse/Vats/Vat10" unique_id=808387567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 4.85, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 1.7, 0.3)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="Vat11" type="Node3D" parent="Seedhouse/Vats" unique_id=334566041]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/Vats/Vat11" unique_id=1159149956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 1.5, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/Vats/Vat11" unique_id=1443300594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.15, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Head" type="StaticBody3D" parent="Seedhouse/Vats/Vat11" unique_id=1224559378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 3.5, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 1, 3.0000002)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Feed" type="StaticBody3D" parent="Seedhouse/Vats/Vat11" unique_id=1141613903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 4.85, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 1.7, 0.3)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="Vat12" type="Node3D" parent="Seedhouse/Vats" unique_id=351773869]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/Vats/Vat12" unique_id=145779457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 1.5, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/Vats/Vat12" unique_id=320363173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.15, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Head" type="StaticBody3D" parent="Seedhouse/Vats/Vat12" unique_id=72584850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 3.5, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 1, 3.0000002)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Feed" type="StaticBody3D" parent="Seedhouse/Vats/Vat12" unique_id=655247914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 4.85, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 1.7, 0.3)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="Horn" type="StaticBody3D" parent="Seedhouse/Vats/Vat12" unique_id=438123482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.099998, 4.25, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 0.5, 0.6)
+color = Color(0.7, 0.58, 0.32, 1)
+solid = false
+
+[node name="Vat13" type="Node3D" parent="Seedhouse/Vats" unique_id=1163309704]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/Vats/Vat13" unique_id=1992881211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 1.5, 9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/Vats/Vat13" unique_id=818314849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0.15, 9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Head" type="StaticBody3D" parent="Seedhouse/Vats/Vat13" unique_id=1405484617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 3.5, 9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 1, 3.0000002)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Feed" type="StaticBody3D" parent="Seedhouse/Vats/Vat13" unique_id=499001874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 4.85, 9)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.3, 1.7, 0.3)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="DosingWalk" type="Node3D" parent="Seedhouse" unique_id=1064284448]
+
+[node name="Vat14" type="Node3D" parent="Seedhouse/DosingWalk" unique_id=588401512]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/DosingWalk/Vat14" unique_id=921671741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.5, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/DosingWalk/Vat14" unique_id=1159151429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 0.15, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Vat15" type="Node3D" parent="Seedhouse/DosingWalk" unique_id=1685134685]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/DosingWalk/Vat15" unique_id=1651243297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.5, -3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/DosingWalk/Vat15" unique_id=20747552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 0.15, -3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Vat16" type="Node3D" parent="Seedhouse/DosingWalk" unique_id=444023397]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/DosingWalk/Vat16" unique_id=1520372665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.5, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/DosingWalk/Vat16" unique_id=1591806141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 0.15, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Vat17" type="Node3D" parent="Seedhouse/DosingWalk" unique_id=330026160]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/DosingWalk/Vat17" unique_id=1841052643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.5, 9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 3.0000002, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Plinth" type="StaticBody3D" parent="Seedhouse/DosingWalk/Vat17" unique_id=1246930416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 0.15, 9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0400002, 0.3, 3.0400002)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Deck" type="StaticBody3D" parent="Seedhouse/DosingWalk" unique_id=1529496238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 3.1, 0)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 0.2, 21.000002)
+color = Color(0.62, 0.5, 0.3, 1)
+
+[node name="ParapetW1" type="StaticBody3D" parent="Seedhouse/DosingWalk" unique_id=1131613301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.45, 3.6999998, -8.625)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.1, 1, 3.7500002)
+color = Color(0.86, 0.68, 0.2, 1)
+
+[node name="ParapetW2" type="StaticBody3D" parent="Seedhouse/DosingWalk" unique_id=35474995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.45, 3.6999998, 2.625)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.1, 1, 15.750001)
+color = Color(0.86, 0.68, 0.2, 1)
+
+[node name="ParapetE1" type="StaticBody3D" parent="Seedhouse/DosingWalk" unique_id=1074231335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.55, 3.6999998, -2.625)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.1, 1, 15.750001)
+color = Color(0.86, 0.68, 0.2, 1)
+
+[node name="ParapetE2" type="StaticBody3D" parent="Seedhouse/DosingWalk" unique_id=1893331445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.55, 3.6999998, 8.625)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.1, 1, 3.7500002)
+color = Color(0.86, 0.68, 0.2, 1)
+
+[node name="Hopper1" type="StaticBody3D" parent="Seedhouse/DosingWalk" unique_id=2034440353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 5.375, -9)
+script = ExtResource("2_hm8sw")
+size = Vector3(1, 0.45000002, 1)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Hopper2" type="StaticBody3D" parent="Seedhouse/DosingWalk" unique_id=1972189316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 5.375, -3)
+script = ExtResource("2_hm8sw")
+size = Vector3(1, 0.45000002, 1)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Hopper3" type="StaticBody3D" parent="Seedhouse/DosingWalk" unique_id=132556131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 5.375, 3)
+script = ExtResource("2_hm8sw")
+size = Vector3(1, 0.45000002, 1)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Hopper4" type="StaticBody3D" parent="Seedhouse/DosingWalk" unique_id=1590699130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 5.375, 9)
+script = ExtResource("2_hm8sw")
+size = Vector3(1, 0.45000002, 1)
+color = Color(0.36, 0.38, 0.43, 1)
+solid = false
+
+[node name="Ramp" type="StaticBody3D" parent="Seedhouse/DosingWalk" unique_id=1474431940]
+transform = Transform3D(1, 0, 0, 0, 0.877983, -0.47869185, 0, 0.47869185, 0.877983, -37, 0.28302562, 12.71657)
+script = ExtResource("2_hm8sw")
+size = Vector3(3, 3, 6.684885)
+color = Color(0.62, 0.5, 0.3, 1)
+
+[node name="Overgrowth" type="Node3D" parent="Seedhouse" unique_id=1637273410]
+
+[node name="Burst1" type="Node3D" parent="Seedhouse/Overgrowth" unique_id=422667448]
+
+[node name="Mass" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst1" unique_id=771928456]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -31, 1.1, -6)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.2, 2.2, 2.2)
+color = Color(0.5, 0.74, 0.78, 1)
+
+[node name="Shard1" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst1" unique_id=1413967567]
+transform = Transform3D(0.920651, 0.20119789, 0.3345462, -0.13613184, 0.96862835, -0.2079117, -0.3658823, 0.14587173, 0.9191581, -31.398802, 2.5686283, -6.2541285)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.9, 2, 0.9)
+color = Color(0.72, 0.9, 0.92, 1)
+
+[node name="Shard2" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst1" unique_id=1787692414]
+transform = Transform3D(0.4487667, -0.26687765, 0.85286856, 0.23824657, 0.9555547, 0.1736482, -0.8613055, 0.1252655, 0.49240384, -30.793566, 2.4511104, -5.362208)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.8, 2.2, 0.7)
+color = Color(0.72, 0.9, 0.92, 1)
+
+[node name="Shard3" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst1" unique_id=1452117069]
+transform = Transform3D(0.83119047, -0.07160833, 0.55135715, -0.10047921, 0.9559958, 0.27563736, -0.54683304, -0.28450707, 0.78741944, -30.750126, 2.469197, -6.8991547)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 1.4, 0.6)
+color = Color(0.5, 0.74, 0.78, 1)
+
+[node name="Spill" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst1" unique_id=2068725151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.150002, 0.005, -5.9)
+script = ExtResource("2_hm8sw")
+size = Vector3(4.1000004, 0.010000001, 4)
+color = Color(0.3, 0.62, 0.6, 1)
+solid = false
+
+[node name="Burst2" type="Node3D" parent="Seedhouse/Overgrowth" unique_id=895231241]
+
+[node name="Mass" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst2" unique_id=259053729]
+transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90630776, -34, 1.1, 0)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.2, 2.2, 2.2)
+color = Color(0.5, 0.74, 0.78, 1)
+
+[node name="Shard1" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst2" unique_id=994236238]
+transform = Transform3D(0.9097164, 0.0391215, -0.41338307, -0.13613184, 0.96862835, -0.2079117, 0.3922807, 0.24541527, 0.8865028, -34.56088, 2.5686283, -0.15458474)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.9, 2, 0.9)
+color = Color(0.72, 0.9, 0.92, 1)
+
+[node name="Shard2" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst2" unique_id=1088328664]
+transform = Transform3D(0.9263609, -0.27728707, 0.25488698, 0.23824657, 0.9555547, 0.1736482, -0.29170886, -0.10013493, 0.9512512, -33.805016, 2.4511104, 0.38985157)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.8, 2.2, 0.7)
+color = Color(0.72, 0.9, 0.92, 1)
+
+[node name="Shard3" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst2" unique_id=679139589]
+transform = Transform3D(0.9744097, 0.15054217, -0.16692136, -0.10047921, 0.9559958, 0.27563736, 0.20107116, -0.25181162, 0.94665796, -33.59462, 2.469197, -0.87626815)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 1.4, 0.6)
+color = Color(0.5, 0.74, 0.78, 1)
+
+[node name="Spill" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst2" unique_id=595661596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.15, 0.005, 0.099999964)
+script = ExtResource("2_hm8sw")
+size = Vector3(4.1000004, 0.010000001, 4)
+color = Color(0.3, 0.62, 0.6, 1)
+solid = false
+
+[node name="Burst3" type="Node3D" parent="Seedhouse/Overgrowth" unique_id=1806971018]
+
+[node name="Mass" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst3" unique_id=1300703245]
+transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, -31, 1.1, 6)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.2, 2.2, 2.2)
+color = Color(0.5, 0.74, 0.78, 1)
+
+[node name="Shard1" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst3" unique_id=1910153119]
+transform = Transform3D(0.7945832, 0.23209663, 0.5610425, -0.13613184, 0.96862835, -0.2079117, -0.5916972, 0.08882741, 0.8012516, -31.367905, 2.5686283, 5.6888275)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.9, 2, 0.9)
+color = Color(0.72, 0.9, 0.92, 1)
+
+[node name="Shard2" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst3" unique_id=1778550789]
+transform = Transform3D(0.21055306, -0.22536293, 0.95125127, 0.23824657, 0.9555547, 0.1736482, -0.9481065, 0.19007021, 0.2548869, -30.7479, 2.4511104, 6.7090774)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.8, 2.2, 0.7)
+color = Color(0.72, 0.9, 0.92, 1)
+
+[node name="Shard3" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst3" unique_id=1429582877]
+transform = Transform3D(0.6613376, -0.14280416, 0.7363692, -0.10047921, 0.9559958, 0.27563736, -0.74332803, -0.25627914, 0.61788714, -30.799963, 2.469197, 5.120605)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 1.4, 0.6)
+color = Color(0.5, 0.74, 0.78, 1)
+
+[node name="Spill" type="StaticBody3D" parent="Seedhouse/Overgrowth/Burst3" unique_id=448325744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.150002, 0.005, 6.1000004)
+script = ExtResource("2_hm8sw")
+size = Vector3(4.1000004, 0.010000001, 4)
+color = Color(0.3, 0.62, 0.6, 1)
+solid = false
+
+[node name="HarvestBay" type="Node3D" parent="Seedhouse" unique_id=1473797247]
+
+[node name="DrainedVat" type="Node3D" parent="Seedhouse/HarvestBay" unique_id=133122826]
+
+[node name="Tank" type="StaticBody3D" parent="Seedhouse/HarvestBay/DrainedVat" unique_id=156816691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 0.55, -15)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 1.1, 3.0000002)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Glass1" type="StaticBody3D" parent="Seedhouse/HarvestBay/DrainedVat" unique_id=1586502010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.425, 1.6500001, -15.85)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.15, 1.1, 1.3000001)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Glass2" type="StaticBody3D" parent="Seedhouse/HarvestBay/DrainedVat" unique_id=1274792757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.575, 1.45, -14.2)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.15, 0.70000005, 1.4000001)
+color = Color(0.24, 0.48, 0.48, 1)
+
+[node name="Stump" type="StaticBody3D" parent="Seedhouse/HarvestBay/DrainedVat" unique_id=955312498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.35, -15)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.8, 0.5, 0.8)
+color = Color(0.5, 0.74, 0.78, 1)
+solid = false
+
+[node name="Puddle" type="StaticBody3D" parent="Seedhouse/HarvestBay" unique_id=2072995887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.3, 0.005, -15.1)
+script = ExtResource("2_hm8sw")
+size = Vector3(4.6000004, 0.010000001, 4.6000004)
+color = Color(0.3, 0.62, 0.6, 1)
+solid = false
+
+[node name="Crates" type="Node3D" parent="Seedhouse/HarvestBay" unique_id=2110112683]
+
+[node name="Lower" type="StaticBody3D" parent="Seedhouse/HarvestBay/Crates" unique_id=1473421830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 0.65, -12)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.6000001, 1.3000001, 2.6000001)
+color = Color(0.5, 0.45, 0.38, 1)
+
+[node name="Upper" type="StaticBody3D" parent="Seedhouse/HarvestBay/Crates" unique_id=1428493493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.9499999, -11.95)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.4, 1.3000001, 2.5)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="CuttingTable" type="Node3D" parent="Seedhouse/HarvestBay" unique_id=328618456]
+
+[node name="Top" type="StaticBody3D" parent="Seedhouse/HarvestBay/CuttingTable" unique_id=955193289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0.5, -15)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.6000001, 1, 1.6)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Cut1" type="StaticBody3D" parent="Seedhouse/HarvestBay/CuttingTable" unique_id=1192100935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.5, 1.175, -15.15)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.6, 0.35000002, 0.5)
+color = Color(0.72, 0.9, 0.92, 1)
+solid = false
+
+[node name="Cut2" type="StaticBody3D" parent="Seedhouse/HarvestBay/CuttingTable" unique_id=1028598697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.400002, 1.125, -14.9)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.4, 0.25, 0.6)
+color = Color(0.72, 0.9, 0.92, 1)
+solid = false
+
+[node name="Cart" type="Node3D" parent="Seedhouse/HarvestBay" unique_id=1712743307]
+
+[node name="Bed" type="StaticBody3D" parent="Seedhouse/HarvestBay/Cart" unique_id=1108098448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.7, 0.55, -18.599998)
+script = ExtResource("2_hm8sw")
+size = Vector3(1.8000001, 1.1, 1.6)
+color = Color(0.5, 0.45, 0.38, 1)
+
+[node name="Racks" type="Node3D" parent="Seedhouse/HarvestBay" unique_id=1355941324]
+
+[node name="Frame" type="StaticBody3D" parent="Seedhouse/HarvestBay/Racks" unique_id=1143941233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 1.5, -18.7)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.8000002, 3.0000002, 2.2)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Shelf1" type="StaticBody3D" parent="Seedhouse/HarvestBay/Racks" unique_id=1663372927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0.5, -17.65)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.4, 0.6, 0.2)
+color = Color(0.72, 0.9, 0.92, 1)
+solid = false
+
+[node name="Shelf2" type="StaticBody3D" parent="Seedhouse/HarvestBay/Racks" unique_id=811555412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 1.5, -17.65)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.4, 0.6, 0.2)
+color = Color(0.72, 0.9, 0.92, 1)
+solid = false
+
+[node name="Shelf3" type="StaticBody3D" parent="Seedhouse/HarvestBay/Racks" unique_id=1502848995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 2.5, -17.65)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.4, 0.6, 0.2)
+color = Color(0.72, 0.9, 0.92, 1)
+solid = false
+
+[node name="Seeding" type="Node3D" parent="Seedhouse" unique_id=1903050251]
+
+[node name="SeedStore" type="StaticBody3D" parent="Seedhouse/Seeding" unique_id=1738784160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 1.7, 16.7)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.8000002, 3.4, 6.2000003)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="CradleRack" type="StaticBody3D" parent="Seedhouse/Seeding" unique_id=1426129641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 1.7, 15)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.8000002, 3.4, 2.8000002)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Cradles1" type="StaticBody3D" parent="Seedhouse/Seeding" unique_id=1538133636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0.5, 16.45)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.8000002, 0.4, 0.1)
+color = Color(0.5, 0.74, 0.78, 1)
+solid = false
+
+[node name="Cradles2" type="StaticBody3D" parent="Seedhouse/Seeding" unique_id=22761780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 1.5, 16.45)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.8000002, 0.4, 0.1)
+color = Color(0.5, 0.74, 0.78, 1)
+solid = false
+
+[node name="Cradles3" type="StaticBody3D" parent="Seedhouse/Seeding" unique_id=1444040377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 2.5, 16.45)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.8000002, 0.4, 0.1)
+color = Color(0.5, 0.74, 0.78, 1)
+solid = false
+
+[node name="Bench" type="Node3D" parent="Seedhouse/Seeding" unique_id=160029068]
+
+[node name="Top" type="StaticBody3D" parent="Seedhouse/Seeding/Bench" unique_id=1447357080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0.5, 15)
+script = ExtResource("2_hm8sw")
+size = Vector3(2.4, 1, 1.4000001)
+color = Color(0.45, 0.36, 0.3, 1)
+
+[node name="Trays" type="StaticBody3D" parent="Seedhouse/Seeding/Bench" unique_id=834316660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 1.04, 15)
+script = ExtResource("2_hm8sw")
+size = Vector3(2, 0.080000006, 1)
+color = Color(0.72, 0.9, 0.92, 1)
+solid = false
+
+[node name="Brine" type="Node3D" parent="Seedhouse" unique_id=180314669]
+
+[node name="TankNorth" type="Node3D" parent="Seedhouse/Brine" unique_id=1095940340]
+
+[node name="Body" type="StaticBody3D" parent="Seedhouse/Brine/TankNorth" unique_id=1541271796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.3, 2.6, -6)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 5.2000003, 2.8000002)
+color = Color(0.28, 0.4, 0.44, 1)
+
+[node name="Riser" type="StaticBody3D" parent="Seedhouse/Brine/TankNorth" unique_id=170292881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.3, 5.45, -6)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.4, 0.5, 0.4)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="TankSouth" type="Node3D" parent="Seedhouse/Brine" unique_id=581039872]
+
+[node name="Body" type="StaticBody3D" parent="Seedhouse/Brine/TankSouth" unique_id=1548830734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.3, 2.6, 6)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.0000002, 5.2000003, 2.8000002)
+color = Color(0.28, 0.4, 0.44, 1)
+
+[node name="Riser" type="StaticBody3D" parent="Seedhouse/Brine/TankSouth" unique_id=1166693437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.3, 5.45, 6)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.4, 0.5, 0.4)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="Pumps" type="StaticBody3D" parent="Seedhouse/Brine" unique_id=98081763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.099998, 1.3, -16.9)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.4, 2.6000001, 5.4)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="PumpRisers" type="StaticBody3D" parent="Seedhouse/Brine" unique_id=421546837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 4.1499996, -18.2)
+script = ExtResource("2_hm8sw")
+size = Vector3(1.8000001, 3.1000001, 0.8)
+color = Color(0.3, 0.32, 0.37, 1)
+
+[node name="Manifold" type="StaticBody3D" parent="Seedhouse/Brine" unique_id=1191956820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.099998, 1.3, -3.7)
+script = ExtResource("2_hm8sw")
+size = Vector3(3.4, 2.6000001, 2.6000001)
+color = Color(0.36, 0.38, 0.43, 1)
+
+[node name="Valves" type="StaticBody3D" parent="Seedhouse/Brine" unique_id=42387750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.9, 1.5, -3.7)
+script = ExtResource("2_hm8sw")
+size = Vector3(0.2, 0.6, 1.4000001)
+color = Color(0.7, 0.58, 0.32, 1)
+solid = false
+
+[node name="MainNorth" type="StaticBody3D" parent="Seedhouse/Brine" unique_id=1740624753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 5.35, -6)
+script = ExtResource("2_hm8sw")
+size = Vector3(24.1, 0.3, 0.4)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
+[node name="MainSouth" type="StaticBody3D" parent="Seedhouse/Brine" unique_id=1718495962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.25, 5.35, 6)
+script = ExtResource("2_hm8sw")
+size = Vector3(20.1, 0.3, 0.4)
+color = Color(0.3, 0.32, 0.37, 1)
+solid = false
+
 [node name="Ring" type="Node3D" parent="." unique_id=323129226]
 
 [node name="PipesWest1" type="StaticBody3D" parent="Ring" unique_id=2005957915]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0.55, -11.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0.55, -16.25)
 script = ExtResource("2_hm8sw")
-size = Vector3(1.2, 1.1, 13.000001)
+size = Vector3(1.2, 1.1, 3.5)
 color = Color(0.42, 0.45, 0.5, 1)
 
 [node name="PipesWest2" type="StaticBody3D" parent="Ring" unique_id=1450040767]
@@ -898,6 +1672,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.1, 16)
 script = ExtResource("2_hm8sw")
 size = Vector3(2, 2.2, 2)
 color = Color(0.47, 0.44, 0.4, 1)
+
+[node name="PipesWest3" type="StaticBody3D" parent="Ring" unique_id=740426911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0.55, -7.25)
+script = ExtResource("2_hm8sw")
+size = Vector3(1.2, 1.1, 4.5)
+color = Color(0.3, 0.32, 0.37, 1)
 
 [node name="Furnace" type="Node3D" parent="." unique_id=1312257377]
 
@@ -2457,6 +3237,22 @@ modulate = Color(0.93, 0.9, 0.85, 1)
 outline_modulate = Color(0.05, 0.05, 0.07, 0.9)
 text = "CRV Tithe of Ice"
 font_size = 56
+
+[node name="HarvestBay" type="Label3D" parent="Signs" unique_id=973654994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.5, 4.4, -19.75)
+pixel_size = 0.016
+modulate = Color(0.93, 0.9, 0.85, 1)
+outline_modulate = Color(0.05, 0.05, 0.07, 0.9)
+text = "Harvest"
+font_size = 40
+
+[node name="DosingWalk" type="Label3D" parent="Signs" unique_id=1945654400]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -37, 4.6, 19.75)
+pixel_size = 0.016
+modulate = Color(0.93, 0.9, 0.85, 1)
+outline_modulate = Color(0.05, 0.05, 0.07, 0.9)
+text = "Dosing Walk"
+font_size = 40
 
 [node name="Raid" type="Node3D" parent="." unique_id=1321422226]
 

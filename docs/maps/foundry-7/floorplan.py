@@ -92,11 +92,31 @@ legend = [(TIER["low"], "low loot"), (TIER["mid"], "mid loot"), (TIER["high"], "
           (GOLD, "openings"), ("#4cc38a", "extraction"), ("#e5484d", "party spawn")]
 
 # ---------- ground floor (y = 0) ----------
+PROP = "#3a3446"
 g = []
 g += room("", "", -48, -36, 48, -20, "mid")
 g.append(text(0, -24.6, "3 · Scriptorium Line", 14, FG, 600))
 g.append(text(0, -22.2, "96×16 m · open to the roof (16 m) · the long sightline", 11, MUTED, family="Geist Mono, monospace"))
-g += room("2", "Seedhouse", -48, -20, -22, 20, "low", "vat maze · 3 m vats on a 6 m grid", "6 m")
+g += room("", "", -48, -20, -22, 20, "low")
+g.append(text(-34.5, -18.4, "2 · Seedhouse", 13, FG, 600))
+# Seedhouse: vats (5 moved out of line), crystal bursts, the dosing walk.
+VAT, CRYSTAL, WALK = "#2f5c5c", "#9fd3d8", "#b39af7"
+for vx, vz in [(-43, -15), (-43, -3), (-43, 3), (-43, 15), (-31, -9), (-31, -3), (-31, 3), (-31, 9),
+               (-40, -9), (-34, -9), (-28, -9), (-28, 3), (-40, 9)]:
+    g.append(rect(vx - 1.5, vz - 1.5, vx + 1.5, vz + 1.5, fill=VAT, stroke="#3f7676", sw=1))
+for bx, bz in [(-31, -6), (-34, 0), (-31, 6)]:
+    a, b = px(bx, bz); r = 1.3 * S
+    g.append(f'<polygon points="{a},{b-r} {a+r},{b} {a},{b+r} {a-r},{b}" fill="{CRYSTAL}" fill-opacity="0.7"/>')
+g.append(rect(-38.5, -10.5, -35.5, 10.5, fill=WALK, stroke=WALK, sw=1.2, op=0.3))
+g += stair(-38.5, 10.5, -35.5, 16.4, "↑N")
+g.append(vtext(-37, 0, "dosing walk · +3.2 m", 10, WALK))
+for x0, z0, x1, z1 in [(-38.5, -16.5, -35.5, -13.5), (-38.3, -13.3, -35.7, -10.7), (-32.3, -15.8, -29.7, -14.2),
+                       (-44.4, -19.8, -41.6, -17.6), (-41.4, 13.6, -38.6, 19.8), (-35.4, 13.6, -32.6, 16.4),
+                       (-32.2, 14.3, -29.8, 15.7), (-47.8, -7.4, -44.8, -4.6), (-47.8, 4.6, -44.8, 7.4),
+                       (-25.8, -19.6, -22.4, -14.2), (-25.8, -5.0, -22.4, -2.4)]:
+    g.append(rect(x0, z0, x1, z1, fill=PROP, stroke="#4a4458", sw=1))
+g.append(text(-32, -12, "harvest", 10, MUTED))
+g.append(text(-27.5, 12.6, "seeding", 10, MUTED))
 g += room("", "", -22, -20, -14, 20, "none", "", "")
 g.append(vtext(-18, -8, "Pipe Gallery · 8×40 m"))
 g += room("5", "Lantern Furnace", -14, -14, 14, 14, "high", "open to the roof", "16 m")
@@ -106,7 +126,6 @@ g += room("6", "Ringing Room", 22, -20, 48, 20, "mid", "rows of call-test booths
 g += room("", "", -48, 20, -4, 36, "low")
 g.append(text(-25, 34.6, "1 · Freight Receiving · 44×16 m · open to the roof", 12, FG, 600))
 # Receiving dressing: the order cargo moves in (weigh, stage, lift) gives the cover.
-PROP = "#3a3446"
 for x0, z0, x1, z1 in [(-46, 22, -39, 22.3), (-46, 31.7, -39, 32),        # lift barriers
                        (-41.7, 24.4, -39.3, 25.6), (-41.7, 28.9, -39.3, 30.1),  # waiting loads
                        (-34.2, 26, -31.8, 27.2), (-34.2, 30, -31.8, 31.2),    # inbound lane
