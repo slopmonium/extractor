@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_definition.gd" id="1_p2o7o"]
+
+[resource]
+script = ExtResource("1_p2o7o")
+id = &"lantern_fragment"
+display_name = "Lantern fragment"
+rarity = 3
+value = 1500

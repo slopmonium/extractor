@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PackItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/pack_item.gd" id="1_bw5a7"]
+
+[resource]
+script = ExtResource("1_bw5a7")
+id = &"satchel"
+display_name = "Satchel"
+value = 100

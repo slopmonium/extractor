@@ -12,6 +12,8 @@
 [ext_resource type="Script" path="res://src/net/health_sync.gd" id="10_health_sync"]
 [ext_resource type="Script" path="res://src/net/shot_relay.gd" id="11_shot_relay"]
 [ext_resource type="Script" path="res://src/player/interactor.gd" id="12_interactor"]
+[ext_resource type="Script" path="res://src/player/inventory.gd" id="13_inventory"]
+[ext_resource type="Script" path="res://src/player/loadout.gd" id="14_loadout"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 resource_local_to_scene = true
@@ -83,11 +85,12 @@ near = 0.03
 script = ExtResource("8_camera")
 eye = NodePath("..")
 
-[node name="ViewModel" type="Node3D" parent="Head/Camera3D" node_paths=PackedStringArray("weapon", "muzzle_flash")]
+[node name="ViewModel" type="Node3D" parent="Head/Camera3D" node_paths=PackedStringArray("weapon", "muzzle_flash", "gun")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.19, -0.38)
 script = ExtResource("6_view_model")
 weapon = NodePath("../../../Weapon")
 muzzle_flash = NodePath("MuzzleFlash")
+gun = NodePath("Gun")
 
 [node name="Gun" type="MeshInstance3D" parent="Head/Camera3D/ViewModel"]
 cast_shadow = 0
@@ -129,6 +132,14 @@ hit_mask = 5
 script = ExtResource("12_interactor")
 aim = NodePath("../Head")
 player = NodePath("..")
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("13_inventory")
+
+[node name="Loadout" type="Node" parent="." node_paths=PackedStringArray("inventory", "weapon")]
+script = ExtResource("14_loadout")
+inventory = NodePath("../Inventory")
+weapon = NodePath("../Weapon")
 
 [node name="HealthSync" type="Node" parent="." node_paths=PackedStringArray("health")]
 script = ExtResource("10_health_sync")

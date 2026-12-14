@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ItemCatalog" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_definition.gd" id="1_0p8pr"]
+[ext_resource type="Resource" path="res://src/items/data/service_carbine.tres" id="2_y8ycu"]
+[ext_resource type="Resource" path="res://src/items/data/rivet_smg.tres" id="3_fwrxg"]
+[ext_resource type="Resource" path="res://src/items/data/foremans_rifle.tres" id="4_48dia"]
+[ext_resource type="Resource" path="res://src/items/data/shift_vest.tres" id="5_dohmq"]
+[ext_resource type="Resource" path="res://src/items/data/warden_coat.tres" id="6_kuwj2"]
+[ext_resource type="Resource" path="res://src/items/data/ward_plate.tres" id="7_1b7yj"]
+[ext_resource type="Resource" path="res://src/items/data/satchel.tres" id="8_smm3o"]
+[ext_resource type="Resource" path="res://src/items/data/hauler_pack.tres" id="9_munqa"]
+[ext_resource type="Resource" path="res://src/items/data/freight_frame.tres" id="10_re6wl"]
+[ext_resource type="Resource" path="res://src/items/data/bandage_roll.tres" id="11_my3fh"]
+[ext_resource type="Resource" path="res://src/items/data/ward_salve.tres" id="12_0n75x"]
+[ext_resource type="Resource" path="res://src/items/data/crystal_shard.tres" id="13_c8cm2"]
+[ext_resource type="Resource" path="res://src/items/data/etched_wafer.tres" id="14_bs5pw"]
+[ext_resource type="Resource" path="res://src/items/data/choir_phone.tres" id="15_l1mvn"]
+[ext_resource type="Resource" path="res://src/items/data/firmware_drive.tres" id="16_473qe"]
+[ext_resource type="Resource" path="res://src/items/data/sealed_contract.tres" id="17_njulu"]
+[ext_resource type="Resource" path="res://src/items/data/corvane_signet.tres" id="18_ng2rs"]
+[ext_resource type="Resource" path="res://src/items/data/lantern_fragment.tres" id="19_s0h11"]
+[ext_resource type="Resource" path="res://src/items/data/lantern_ember.tres" id="20_n3le8"]
+[ext_resource type="Script" path="res://src/items/item_catalog.gd" id="21_osdcn"]
+
+[resource]
+script = ExtResource("21_osdcn")
+items = Array[ExtResource("1_0p8pr")]([ExtResource("2_y8ycu"), ExtResource("3_fwrxg"), ExtResource("4_48dia"), ExtResource("5_dohmq"), ExtResource("6_kuwj2"), ExtResource("7_1b7yj"), ExtResource("8_smm3o"), ExtResource("9_munqa"), ExtResource("10_re6wl"), ExtResource("11_my3fh"), ExtResource("12_0n75x"), ExtResource("13_c8cm2"), ExtResource("14_bs5pw"), ExtResource("15_l1mvn"), ExtResource("16_473qe"), ExtResource("17_njulu"), ExtResource("18_ng2rs"), ExtResource("19_s0h11"), ExtResource("20_n3le8")])
+starter_weapon = ExtResource("2_y8ycu")
+new_player_items = Array[ExtResource("1_0p8pr")]([ExtResource("5_dohmq"), ExtResource("8_smm3o"), ExtResource("11_my3fh"), ExtResource("11_my3fh"), ExtResource("11_my3fh")])

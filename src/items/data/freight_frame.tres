@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PackItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/pack_item.gd" id="1_feyon"]
+
+[resource]
+script = ExtResource("1_feyon")
+extra_slots = 12
+id = &"freight_frame"
+display_name = "Freight frame"
+rarity = 2
+value = 800

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ArmorItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/armor_item.gd" id="1_4fs10"]
+
+[resource]
+script = ExtResource("1_4fs10")
+share = 0.3
+durability = 100.0
+id = &"warden_coat"
+display_name = "Warden coat"
+rarity = 1
+value = 400

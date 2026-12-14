@@ -5,6 +5,8 @@ extends Node3D
 
 @export var weapon: HitscanWeapon
 @export var muzzle_flash: Node3D
+## Hidden while the weapon has no gun in hand.
+@export var gun: Node3D
 @export var kick_distance := 0.06
 @export var kick_angle := deg_to_rad(4.0)
 ## How fast the kick settles, per second.
@@ -23,6 +25,7 @@ func _ready() -> void:
 	weapon.fired.connect(_on_fired)
 	weapon.reload_started.connect(func(_duration: float) -> void: _reload_dip = 1.0)
 	weapon.reload_finished.connect(func() -> void: _reload_dip = 0.0)
+	weapon.armed_changed.connect(func(armed: bool) -> void: gun.visible = armed)
 
 
 func _process(delta: float) -> void:

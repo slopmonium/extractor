@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MedItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/med_item.gd" id="1_defeh"]
+
+[resource]
+script = ExtResource("1_defeh")
+heal = 60.0
+use_time = 3.0
+id = &"ward_salve"
+display_name = "Ward salve"
+rarity = 1
+value = 150
+max_stack = 2

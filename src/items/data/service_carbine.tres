@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="WeaponItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/weapon_item.gd" id="1_bpkab"]
+
+[resource]
+script = ExtResource("1_bpkab")
+id = &"service_carbine"
+display_name = "Service carbine"
+value = 200

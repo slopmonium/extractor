@@ -16,8 +16,9 @@ Co-op raids on Foundry 7 (a greybox for now), for parties of up to four:
 
 1. **Main menu.** Host a co-op party, play solo, or connect directly by
    address.
-2. **Lobby.** The party gathers between raids: everyone readies up and the
-   host begins the raid. Friends who join while a raid is running wait here
+2. **Lobby.** The party gathers between raids (solo play stops here too):
+   everyone sets their kit under **Loadout**, readies up, and the host
+   begins the raid. Friends who join while a raid is running wait here
    for the next one.
 3. **Raid.** Ten minutes to get out through an extraction: the freight lift
    (hold it for 30 seconds), the escape pod (restore its power and bring it
@@ -114,10 +115,14 @@ src/
   net/        PlayerStateSync + SnapshotBuffer (remote player movement),
               HealthSync, ShotRelay
   raid/       Raid (timer, participants and outcomes), RaidRoster (who is in
-              the world), ExtractionZone
+              the world), ExtractionZone, RaidStakes (kit at stake in a raid)
+  items/      ItemDefinition and its kinds, ItemCatalog, ItemStack, Kit (the
+              slots), Stash, StashStore (saving), GearKeeper (stash rules);
+              data/ holds one .tres per item
   player/     Player (CharacterBody3D) and its parts: PlayerMotor (movement),
               PlayerLook (simulated view), FirstPersonCamera (what you see),
-              Interactor (what you can use), PlayerSpawner, input sources
+              Interactor (what you can use), Inventory (the kit), Loadout
+              (worn gear into the gun), PlayerSpawner, input sources
   interaction/ Interactable (something a player uses with E / USE)
   maps/       GameMap (a map's root), MapCatalog (which map: --map=ID),
               SpawnLayout (entries the party spawns at), test_range/,
@@ -125,10 +130,10 @@ src/
               PodKey and EscapePod)
   combat/     Health, HitscanWeapon, ViewModel, ImpactSpawner
   world/      GreyboxBlock (+ grid shader), TargetDummy, KillVolume
-  ui/         screens/ (MainMenuScreen, LobbyScreen, PauseMenu,
-              SettingsDialog), ScreenRouter (which screen shows), Hud,
-              RaidHud, Crosshair, NetDebugOverlay, TouchControls,
-              MouseCapture, InputModeTracker, OrientationGuard
+  ui/         screens/ (MainMenuScreen, LobbyScreen, LoadoutScreen,
+              ItemButton, PauseMenu, SettingsDialog), ScreenRouter (which
+              screen shows), Hud, RaidHud, Crosshair, NetDebugOverlay,
+              TouchControls, MouseCapture, InputModeTracker, OrientationGuard
     theme/    ArcanePalette (design tokens) and arcane_theme.tres
     arcane/   Arcane components: Ornament, CornerFrame, StarfieldBackdrop,
               StatBar, Badge, Avatar
@@ -202,10 +207,18 @@ key, and an airlock that opens when the Bell tolls) and how the scene is laid
 out. The old greybox test range is kept for automated tests: pass `--map=test_range`
 after `--` to play it.
 
-## Loot and gear (planned)
+## Loot and gear
 
-The plan for stashes, loadouts, containers and losing gear on death, and how
-loot is spread through Foundry 7: [docs/loot-and-gear.md](docs/loot-and-gear.md).
+Each player has a stash, saved on their own machine. From the lobby,
+**Loadout** opens the kit: a worn weapon, armor and pack, and carry slots
+(four, plus the pack's). The worn weapon sets the gun in the raid.
+Extracting moves carried items into the stash; dying, being left behind or
+leaving mid-raid loses the whole kit. A player with no weapon left gets a
+free Service carbine. `--profile=NAME` keeps a separate stash, for running
+several copies on one machine.
+
+Containers, searching and loot spread through Foundry 7 come next. The full
+plan: [docs/loot-and-gear.md](docs/loot-and-gear.md).
 
 ## Building and releasing
 

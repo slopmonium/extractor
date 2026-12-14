@@ -3,17 +3,20 @@ extends Control
 ## The party between raids: who is in, who is ready, how the last raid went
 ## for each, and the next raid. The host begins the raid once everyone is
 ## ready; the others ready up. Shows a raid in progress to those who joined
-## too late for it. Reads the Lobby and Raid; reports what was chosen.
+## too late for it, and what this player is taking in. Reads the Lobby, Raid
+## and GearKeeper; reports what was chosen.
 
 signal begin_requested
 signal ready_changed(ready: bool)
 signal invite_requested
 signal leave_requested
 signal settings_requested
+signal loadout_requested
 
 var _lobby: Lobby
 var _raid: Raid
 var _rows: Array[LobbyMemberRow] = []
+var _keeper: GearKeeper
 
 @onready var _eyebrow: Label = %Eyebrow
 @onready var _lead: Label = %Lead
@@ -22,6 +25,8 @@ var _rows: Array[LobbyMemberRow] = []
 @onready var _raid_title: Label = %Title
 @onready var _raid_facts: Label = %RaidFacts
 @onready var _status: Label = %Status
+@onready var _kit_summary: Label = %KitSummary
+@onready var _loadout_button: Button = %LoadoutButton
 @onready var _main_button: Button = %MainButton
 @onready var _invite_button: Button = %InviteButton
 @onready var _settings_button: Button = %SettingsButton
@@ -33,6 +38,7 @@ func _ready() -> void:
 	_invite_button.pressed.connect(invite_requested.emit)
 	_settings_button.pressed.connect(settings_requested.emit)
 	_leave_button.pressed.connect(leave_requested.emit)
+	_loadout_button.pressed.connect(loadout_requested.emit)
 	visibility_changed.connect(_refresh)
 
 
@@ -43,6 +49,13 @@ func bind(lobby: Lobby, raid: Raid) -> void:
 	lobby.changed.connect(_refresh)
 	raid.state_changed.connect(_refresh)
 	show_map("", "")
+
+
+## Shows what this player is taking in, from keeper's kit, from now on.
+func bind_gear(keeper: GearKeeper) -> void:
+	_keeper = keeper
+	keeper.changed.connect(_show_kit)
+	_show_kit()
 
 
 ## Names the map the next raid is played on, with a line about it.
@@ -75,6 +88,20 @@ func _refresh() -> void:
 	_count.text = "%d / %d" % [ids.size(), Lobby.MAX_MEMBERS]
 	_show_rows(ids, me)
 	_show_actions(me)
+
+
+func _show_kit() -> void:
+	var kit := _keeper.kit()
+	var parts := PackedStringArray()
+	for slot in Kit.WORN_SLOTS:
+		var stack := kit.worn(slot)
+		if stack != null:
+			parts.append(stack.definition.display_name)
+	if kit.weapon() == null:
+		parts.insert(0, "No weapon")
+	var carried := kit.carried()
+	parts.append("%d / %d carried" % [carried.size() - carried.count(null), carried.size()])
+	_kit_summary.text = "Your kit: %s. %d marks at stake." % [" · ".join(parts), kit.value()]
 
 
 func _show_rows(ids: PackedInt32Array, me: int) -> void:

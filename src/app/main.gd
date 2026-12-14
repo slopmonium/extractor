@@ -15,6 +15,7 @@ var _map: GameMap
 @onready var _raid: Raid = $Raid
 @onready var _roster: RaidRoster = $RaidRoster
 @onready var _lobby: Lobby = $Lobby
+@onready var _gear: GearKeeper = $GearKeeper
 @onready var _steam: SteamPlatform = $SteamPlatform
 @onready var _controls: PlayerControls = $PlayerControls
 @onready var _mode_tracker: InputModeTracker = $InputModeTracker
@@ -24,12 +25,14 @@ var _map: GameMap
 @onready var _net_debug: NetDebugOverlay = $UI/NetDebugOverlay
 @onready var _main_menu: MainMenuScreen = $UI/MainMenuScreen
 @onready var _lobby_screen: LobbyScreen = $UI/LobbyScreen
+@onready var _loadout_screen: LoadoutScreen = $UI/LoadoutScreen
 @onready var _pause_menu: PauseMenu = $UI/PauseMenu
 @onready var _settings: SettingsDialog = $UI/SettingsDialog
 @onready var _orientation_guard: OrientationGuard = $UI/OrientationGuard
 
 
 func _ready() -> void:
+	_gear.open(StashStore.from_arguments(OS.get_cmdline_user_args()))
 	_load_map(MapCatalog.from_arguments(OS.get_cmdline_user_args()))
 	_connect_menus()
 	_connect_raid()
@@ -75,6 +78,10 @@ func _connect_menus() -> void:
 	_lobby_screen.invite_requested.connect(func() -> void: _session.invite())
 	_lobby_screen.leave_requested.connect(_leave)
 	_lobby_screen.settings_requested.connect(_settings.show)
+	_lobby_screen.bind_gear(_gear)
+	_lobby_screen.loadout_requested.connect(func() -> void: _router.loadout_open = true)
+	_loadout_screen.bind(_gear)
+	_loadout_screen.closed.connect(func() -> void: _router.loadout_open = false)
 	_pause_menu.resume_requested.connect(_controls.play)
 	_pause_menu.settings_requested.connect(_settings.show)
 	_pause_menu.leave_requested.connect(_leave)
@@ -122,6 +129,7 @@ func _leave() -> void:
 	_raid.reset()
 	_lobby.clear()
 	_net_debug.session = null
+	_router.loadout_open = false
 	_router.in_party = false
 	_main_menu.set_busy(false)
 
@@ -133,8 +141,6 @@ func _on_session_started() -> void:
 	_lobby_screen.show_session(description.left(1).to_upper() + description.substr(1), _session.can_invite())
 	_router.in_party = true
 	print("Extractor ready (%s)" % description)
-	if _session is OfflineSession:
-		_raid.start(PackedInt32Array([_session.local_peer_id()]))  # Solo: straight in.
 
 
 func _on_session_failed(reason: String, session: Session) -> void:
@@ -160,6 +166,8 @@ func _begin_raid() -> void:
 func _on_player_spawned(player: Player, is_local: bool) -> void:
 	if not is_local:
 		return
+	player.inventory.kit = _gear.kit()
+	_router.loadout_open = false
 	_controls.attach(player)
 	_hud.bind(player.health, player.weapon, player.interactor)
 	player.tree_exiting.connect(_on_local_player_left, CONNECT_ONE_SHOT)

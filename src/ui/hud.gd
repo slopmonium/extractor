@@ -37,7 +37,7 @@ func bind(health: Health, weapon: HitscanWeapon, interactor: Interactor) -> void
 	interactor.focus_changed.connect(_show_focus)
 	_show_focus(interactor.focus)
 	_on_health_changed(health.current, health.max_health)
-	_on_ammo_changed(weapon.ammo, weapon.magazine_size)
+	_on_ammo_changed(weapon.ammo, weapon.held_magazine)
 
 
 func _ready() -> void:
@@ -58,7 +58,7 @@ func _on_health_changed(current: float, maximum: float) -> void:
 
 
 func _on_ammo_changed(in_magazine: int, magazine_size: int) -> void:
-	_ammo_label.text = "%d / %d" % [in_magazine, magazine_size]
+	_ammo_label.text = "%d / %d" % [in_magazine, magazine_size] if magazine_size > 0 else "No weapon"
 
 
 func _on_reload_started(_duration: float) -> void:

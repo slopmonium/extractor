@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MedItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/med_item.gd" id="1_iocyo"]
+
+[resource]
+script = ExtResource("1_iocyo")
+id = &"bandage_roll"
+display_name = "Bandage roll"
+value = 40
+max_stack = 3

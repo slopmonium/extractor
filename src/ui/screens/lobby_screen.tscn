@@ -133,6 +133,24 @@ autowrap_mode = 3
 [node name="Separator" type="HSeparator" parent="Margin/Rows/Columns/Side/RaidCard/Rows"]
 layout_mode = 2
 
+[node name="KitSummary" type="Label" parent="Margin/Rows/Columns/Side/RaidCard/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="LoadoutButton" type="Button" parent="Margin/Rows/Columns/Side/RaidCard/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+text = "Loadout"
+
+[node name="Separator2" type="HSeparator" parent="Margin/Rows/Columns/Side/RaidCard/Rows"]
+layout_mode = 2
+
 [node name="Status" type="Label" parent="Margin/Rows/Columns/Side/RaidCard/Rows"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 0)

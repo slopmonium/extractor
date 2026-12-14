@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/weapon_item.gd" id="1_cori0"]
+
+[resource]
+script = ExtResource("1_cori0")
+damage = 45.0
+fire_rate = 3.5
+magazine_size = 12
+reload_time = 2.0
+id = &"foremans_rifle"
+display_name = "Foreman's rifle"
+rarity = 2
+value = 900

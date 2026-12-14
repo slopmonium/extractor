@@ -1,11 +1,13 @@
 class_name ScreenRouter
 extends Node
 ## Decides which screen is shown from where this machine is: the main menu
-## outside a party, the lobby in one, and while its player is in the world
-## the raid's views, with the pause menu whenever it isn't being played.
+## outside a party, the lobby (or its loadout) in one, and while its player
+## is in the world the raid's views, with the pause menu whenever it isn't
+## being played.
 
 @export var main_menu: Control
 @export var lobby: Control
+@export var loadout: Control
 @export var pause_menu: Control
 ## Shown while this machine's player is in the world (HUDs).
 @export var raid_views: Array[Control] = []
@@ -22,6 +24,11 @@ var playing := false:
 	set(value):
 		playing = value
 		_apply()
+## The loadout is open over the lobby.
+var loadout_open := false:
+	set(value):
+		loadout_open = value
+		_apply()
 
 
 func _ready() -> void:
@@ -33,7 +40,9 @@ func _apply() -> void:
 		return
 	var raid_view := in_party and in_raid
 	main_menu.visible = not in_party
-	lobby.visible = in_party and not in_raid
+	var in_lobby := in_party and not in_raid
+	lobby.visible = in_lobby and not loadout_open
+	loadout.visible = in_lobby and loadout_open
 	pause_menu.visible = raid_view and not playing
 	for view in raid_views:
 		view.visible = raid_view

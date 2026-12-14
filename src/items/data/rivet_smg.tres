@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/weapon_item.gd" id="1_jmtr1"]
+
+[resource]
+script = ExtResource("1_jmtr1")
+damage = 16.0
+fire_rate = 14.0
+magazine_size = 40
+reload_time = 1.8
+id = &"rivet_smg"
+display_name = "Rivet SMG"
+rarity = 1
+value = 450

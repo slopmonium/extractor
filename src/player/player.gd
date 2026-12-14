@@ -23,6 +23,7 @@ var _collision_layer := 0
 @onready var health: Health = $Health
 @onready var weapon: HitscanWeapon = $Weapon
 @onready var interactor: Interactor = $Interactor
+@onready var inventory: Inventory = $Inventory
 @onready var camera: FirstPersonCamera = $Head/Camera3D
 @onready var view_model: Node3D = $Head/Camera3D/ViewModel
 @onready var _third_person: Array[GeometryInstance3D] = [$BodyMesh, $Head/WorldGun]

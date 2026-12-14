@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PackItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/pack_item.gd" id="1_ifq1p"]
+
+[resource]
+script = ExtResource("1_ifq1p")
+extra_slots = 8
+id = &"hauler_pack"
+display_name = "Hauler pack"
+rarity = 1
+value = 350

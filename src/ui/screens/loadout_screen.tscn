@@ -1,0 +1,162 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/screens/loadout_screen.gd" id="1_loadout"]
+[ext_resource type="Script" path="res://src/ui/arcane/badge.gd" id="2_badge"]
+
+[node name="LoadoutScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_loadout")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.054902, 0.0509804, 0.0705882, 0.94)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 72
+theme_override_constants/margin_bottom = 32
+
+[node name="Rows" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="VBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Eyebrow" type="Label" parent="Margin/Rows/Header"]
+layout_mode = 2
+theme_type_variation = &"EyebrowLabel"
+text = "Loadout"
+uppercase = true
+
+[node name="Title" type="Label" parent="Margin/Rows/Header"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Ready your kit"
+
+[node name="Lead" type="Label" parent="Margin/Rows/Header"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 15
+text = "Tap stash items to wear or carry them, and slots to put them back. Whatever you take in, you can lose."
+autowrap_mode = 3
+
+[node name="Columns" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="KitCard" type="PanelContainer" parent="Margin/Rows/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Rows/Columns/KitCard"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Margin/Rows/Columns/KitCard/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="TitleRow" type="HBoxContainer" parent="Margin/Rows/Columns/KitCard/Scroll/Rows"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Rows/Columns/KitCard/Scroll/Rows/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitleLabel"
+text = "Kit"
+
+[node name="KitValue" type="PanelContainer" parent="Margin/Rows/Columns/KitCard/Scroll/Rows/TitleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_badge")
+tone = Color(0.839216, 0.682353, 0.360784, 1)
+
+[node name="Worn" type="VBoxContainer" parent="Margin/Rows/Columns/KitCard/Scroll/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CarriedTitle" type="Label" parent="Margin/Rows/Columns/KitCard/Scroll/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"EyebrowLabel"
+uppercase = true
+
+[node name="Carried" type="GridContainer" parent="Margin/Rows/Columns/KitCard/Scroll/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
+
+[node name="StashCard" type="PanelContainer" parent="Margin/Rows/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Rows" type="VBoxContainer" parent="Margin/Rows/Columns/StashCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleRow" type="HBoxContainer" parent="Margin/Rows/Columns/StashCard/Rows"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Rows/Columns/StashCard/Rows/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitleLabel"
+text = "Stash"
+
+[node name="StashValue" type="PanelContainer" parent="Margin/Rows/Columns/StashCard/Rows/TitleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_badge")
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Rows/Columns/StashCard/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="StashList" type="VBoxContainer" parent="Margin/Rows/Columns/StashCard/Rows/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="EmptyStash" type="Label" parent="Margin/Rows/Columns/StashCard/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Your stash is empty. Bring things out of a raid to keep them."
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+alignment = 2
+
+[node name="DoneButton" type="Button" parent="Margin/Rows/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 44)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Done"

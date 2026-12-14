@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_definition.gd" id="1_a7l8m"]
+
+[resource]
+script = ExtResource("1_a7l8m")
+id = &"choir_phone"
+display_name = "Choir phone"
+rarity = 1
+value = 220
+max_stack = 2

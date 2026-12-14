@@ -1,7 +1,8 @@
 # Loot and gear
 
-A plan, not built yet. It covers what players carry into a raid, what they
-find there, what they keep, and how loot is spread through Foundry 7.
+A plan, built in stages: stage 1 (items, stash and loadout) is in the game.
+It covers what players carry into a raid, what they find there, what they
+keep, and how loot is spread through Foundry 7.
 
 - [Decisions](#decisions)
 - [The loop](#the-loop)
@@ -12,7 +13,7 @@ find there, what they keep, and how loot is spread through Foundry 7.
 - [Death and the end of a raid](#death-and-the-end-of-a-raid)
 - [How it fits the code](#how-it-fits-the-code)
 - [Stages](#stages)
-- [To confirm](#to-confirm)
+- [Later ideas](#later-ideas)
 
 ## Decisions
 
@@ -20,24 +21,37 @@ find there, what they keep, and how loot is spread through Foundry 7.
 |----------|----------|
 | Death | Final for the raid: no respawn. |
 | Gear risk | Players bring gear from their stash and lose everything they carry if they die. |
-| Loot in co-op | Per player: each player finds their own copy of every container's loot. |
+| Loot in co-op | Per player: each player sees their own copy of every container, only they can see it, rolled at random for them each raid. Two players rarely find the same thing in one container. |
 | Inventory | Fixed slots, no grid or weight. Works on touch screens. |
 | Meta | A stash and a value score. Traders and crafting come later. |
+| Starter weapon | A free Service carbine whenever a player has no weapon left. |
+| Death drops | Nothing drops; a dead player's kit is gone (see [Later ideas](#later-ideas)). |
 
 ## The loop
 
-1. **Lobby.** Each player picks gear from their stash into their slots.
+1. **Lobby.** Each player picks gear from their stash into their slots
+   (the **Loadout** button). Solo play stops in the lobby too, so the kit
+   can be set before going in.
 2. **Raid.** Search containers, take what fits.
-3. **Extract.** Everything carried and worn goes back into the stash. The
-   results show what came out and what it is worth.
+3. **Extract.** Everything carried goes into the stash; worn gear stays
+   worn for the next raid. The results show what came out and what it is
+   worth.
 4. **Die, or still be inside when the timer runs out.** Everything carried
-   and worn is gone.
+   and worn is gone. Leaving the session or quitting the game mid-raid
+   counts the same: the kit is marked at risk when the raid starts and
+   cleared on the next launch if the raid never settled.
 
 The stash is saved on each player's own machine, like the rest of the game's
-per-player state.
+per-player state: `user://stash.json`, or `user://stash-NAME.json` when the
+game starts with `--profile=NAME` (handy for running several copies on one
+machine).
 
-**Never locked out.** A player with no weapon in their stash can always take
-a free Service carbine (see [To confirm](#to-confirm)).
+**A new player** starts with the Service carbine worn and a Shift vest,
+Satchel and three Bandage rolls in the stash.
+
+**Never locked out.** When a player has no weapon anywhere (worn, carried
+or in the stash), they get a free Service carbine, worn if the weapon slot
+is empty. Going into a raid unarmed is allowed; the HUD says "No weapon".
 
 ## Gear and slots
 
@@ -161,8 +175,9 @@ their own.
 - **The test range keeps respawning** for testing: each map says whether
   its raids allow respawns.
 
-Until there are enemies, the only damage in a raid is friendly fire, so
-armor and meds can only be tested on purpose (see [Stages](#stages)).
+Until there are enemies nothing in a raid hurts players (shots don't hit
+teammates), so armor and meds can only be tested on purpose (see
+[Stages](#stages)).
 
 ## How it fits the code
 
@@ -173,14 +188,18 @@ Each piece has one job; the arrows are the only links between them.
 | `ItemDefinition` and subclasses (`WeaponItem`, `ArmorItem`, `PackItem`, `MedItem`) | Resource | What an item is. Data only. |
 | `ItemCatalog` | Resource | Finds a definition by id, for saving and loading. |
 | `ItemStack` | RefCounted | One stack in a slot: definition, count, durability. |
-| `Inventory` | Node on the player | The slots; adds, removes, moves; emits `changed`. Knows nothing about UI or saving. |
-| `Loadout` | Node on the player | Applies worn gear: weapon stats into `HitscanWeapon`, armor into `Health`, pack size into `Inventory`. |
-| `Stash` | RefCounted | The player's kept items, saved under `user://`. |
+| `Kit` | RefCounted | The slots and their rules: worn weapon, armor and pack; carry slots from the pack. Adds, removes, merges stacks; emits `changed`. Knows nothing about UI or saving. |
+| `Stash` | RefCounted | The player's kept items, their kit, and whether the kit is at risk in a raid. |
+| `StashStore` | RefCounted | Reads and writes a stash as JSON under `user://`, one file per profile. |
+| `GearKeeper` | Node in main | Applies the stash rules: wear, carry, put back, stake a kit, keep it, forfeit it, the starter carbine. Saves after every change. |
+| `RaidStakes` | Node in main | Watches the raid for this player: stakes the kit on entry, keeps it on extraction, forfeits it otherwise. |
+| `Inventory` | Node on the player | Holds the kit on the owner's machine. |
+| `Loadout` | Node on the player | Applies worn gear: weapon stats into `HitscanWeapon` (or an empty hand). Armor into `Health` comes in stage 4. |
 | `LootTable` | Resource | Rolls a list of stacks from a random number generator. |
 | `LootContainer` | Map node with an `Interactable` | Holds a table; rolls this player's contents at raid start; searched by holding E. |
 | `RaidLoot` | Raid feature (`attach(raid, map)`) | At raid start, seeds every container on this machine; at the Toll, adds the ember. |
 | `RaidOutcome` | Node | On extraction, moves the inventory into the stash; on death or left behind, clears it. |
-| UI | Control scenes | Loadout panel in the lobby, inventory and search panels in the raid, the value in the results. |
+| UI | Control scenes | Loadout screen from the lobby (`LoadoutScreen`, `ItemButton`), inventory and search panels in the raid, the value in the results. |
 
 What changes in code that exists:
 
@@ -200,9 +219,10 @@ what gear a player is visibly wearing.
 Each stage is playable, tested with the scripted player like the maps, and
 committed on its own.
 
-1. **Items, stash and loadout.** Item resources and the starting set, the
-   stash file, the loadout panel in the lobby, the starter carbine. Worn
-   weapon and pack apply in the raid. Extracting keeps everything.
+1. **Items, stash and loadout** (done). Item resources and the starting
+   set, the stash file, the loadout screen from the lobby, the starter
+   carbine. Worn weapon and pack apply in the raid. Extracting keeps the
+   kit; being left behind or leaving mid-raid loses it.
 2. **Containers and looting.** Loot tables, hold-to-search, the search and
    inventory panels (keyboard and touch), the ~52 containers in Foundry 7,
    value in the results.
@@ -213,17 +233,8 @@ committed on its own.
    Until enemies exist, the test range gets a turret dummy that shoots back,
    to test armor and meds.
 
-## To confirm
+## Later ideas
 
-1. **"Per-player loot."** I read it as: every container has its own copy for
-   each player, so a teammate looting a container doesn't empty it for you.
-   If you meant only that each player has their own stash, with container
-   loot shared (first come, first served), stage 2 changes: the host owns
-   container contents and taking an item becomes a request to the host,
-   like picking up the pod key.
-2. **The free carbine.** Without it, a player who loses everything can't
-   play. The alternative is a fixed set of starter gear in a new stash and
-   nothing after that.
-3. **Nothing drops on death.** Teammates can't recover a dead player's
-   gear. The alternative is a bag teammates can carry out, which only makes
-   sense with shared loot.
+- **Partial rewards for a teammate's bag.** Nothing drops on death for now.
+  Later, a teammate who extracts with a dead player's bag could earn that
+  player part of its value.

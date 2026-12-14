@@ -11,6 +11,8 @@ signal hit_confirmed(killed: bool)
 signal ammo_changed(in_magazine: int, magazine_size: int)
 signal reload_started(duration: float)
 signal reload_finished
+## A gun was put in hand, or the hand emptied.
+signal armed_changed(armed: bool)
 
 ## Shots start here and travel along its -Z axis: the head, as simulated
 ## on physics ticks (not the camera, which is presentation only).
@@ -26,6 +28,12 @@ signal reload_finished
 @export_flags_3d_physics var hit_mask := 0b111
 
 var ammo := 0
+## False with no gun in hand: the trigger does nothing.
+var armed := true
+## The magazine in hand: none without a gun.
+var held_magazine: int:
+	get:
+		return magazine_size if armed else 0
 var is_reloading: bool:
 	get:
 		return _reload_left > 0.0
@@ -40,6 +48,8 @@ func _ready() -> void:
 
 ## Advances timers and acts on the frame. Call from _physics_process.
 func tick(frame: PlayerInputFrame, delta: float) -> void:
+	if not armed:
+		return
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	if is_reloading:
 		_reload_left -= delta
@@ -55,12 +65,28 @@ func tick(frame: PlayerInputFrame, delta: float) -> void:
 			_start_reload()
 
 
+## Takes these numbers for a gun put in hand, with a full magazine.
+func load_gun(new_damage: float, new_fire_rate: float, new_magazine_size: int, new_reload_time: float) -> void:
+	damage = new_damage
+	fire_rate = new_fire_rate
+	magazine_size = new_magazine_size
+	reload_time = new_reload_time
+	_set_armed(true)
+	reset()
+
+
+## Empties the hand.
+func unload() -> void:
+	_set_armed(false)
+	reset()
+
+
 ## Full magazine, nothing in progress (e.g. on respawn).
 func reset() -> void:
-	ammo = magazine_size
+	ammo = held_magazine
 	_cooldown = 0.0
 	_reload_left = 0.0
-	ammo_changed.emit(ammo, magazine_size)
+	ammo_changed.emit(ammo, held_magazine)
 
 
 func _shoot() -> void:
@@ -82,6 +108,12 @@ func _shoot() -> void:
 	var target_health := Health.find_on(result.collider)
 	if target_health != null and not target_health.is_dead:
 		hit_confirmed.emit(target_health.take_damage(damage))
+
+
+func _set_armed(value: bool) -> void:
+	if armed != value:
+		armed = value
+		armed_changed.emit(value)
 
 
 func _start_reload() -> void:

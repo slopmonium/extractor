@@ -21,6 +21,10 @@
 [ext_resource type="PackedScene" path="res://src/ui/screens/lobby_screen.tscn" id="19_lobby_screen"]
 [ext_resource type="PackedScene" path="res://src/ui/screens/pause_menu.tscn" id="20_pause"]
 [ext_resource type="PackedScene" path="res://src/ui/screens/settings_dialog.tscn" id="21_settings"]
+[ext_resource type="Script" path="res://src/items/gear_keeper.gd" id="23_gear"]
+[ext_resource type="Resource" path="res://src/items/catalog.tres" id="24_catalog"]
+[ext_resource type="Script" path="res://src/raid/raid_stakes.gd" id="25_stakes"]
+[ext_resource type="PackedScene" path="res://src/ui/screens/loadout_screen.tscn" id="26_loadout"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -46,6 +50,15 @@ spawner = NodePath("../PlayerSpawner")
 [node name="Lobby" type="Node" parent="."]
 script = ExtResource("17_lobby")
 
+[node name="GearKeeper" type="Node" parent="."]
+script = ExtResource("23_gear")
+catalog = ExtResource("24_catalog")
+
+[node name="RaidStakes" type="Node" parent="." node_paths=PackedStringArray("raid", "keeper")]
+script = ExtResource("25_stakes")
+raid = NodePath("../Raid")
+keeper = NodePath("../GearKeeper")
+
 [node name="InputModeTracker" type="Node" parent="."]
 script = ExtResource("8_tracker")
 
@@ -61,10 +74,11 @@ touch_controls = NodePath("../UI/TouchControls")
 [node name="MobileRendering" type="Node" parent="."]
 script = ExtResource("12_mobile")
 
-[node name="ScreenRouter" type="Node" parent="." node_paths=PackedStringArray("main_menu", "lobby", "pause_menu", "raid_views")]
+[node name="ScreenRouter" type="Node" parent="." node_paths=PackedStringArray("main_menu", "lobby", "loadout", "pause_menu", "raid_views")]
 script = ExtResource("18_router")
 main_menu = NodePath("../UI/MainMenuScreen")
 lobby = NodePath("../UI/LobbyScreen")
+loadout = NodePath("../UI/LoadoutScreen")
 pause_menu = NodePath("../UI/PauseMenu")
 raid_views = [NodePath("../UI/Hud"), NodePath("../UI/RaidHud")]
 
@@ -85,6 +99,9 @@ mouse_filter = 2
 script = ExtResource("10_touch")
 
 [node name="LobbyScreen" parent="UI" instance=ExtResource("19_lobby_screen")]
+
+[node name="LoadoutScreen" parent="UI" instance=ExtResource("26_loadout")]
+visible = false
 
 [node name="PauseMenu" parent="UI" instance=ExtResource("20_pause")]
 
