@@ -16,6 +16,9 @@ const FEATURE_GROUP := &"raid_features"
 @export var spawn_layout: SpawnLayout
 ## Shown between raids, while this machine has no player in the world.
 @export var overview_camera: Camera3D
+## Whether players come back after dying in a raid (the test range), or
+## are out of it for good (real maps).
+@export var respawns_in_raids := false
 
 
 ## Gives the map's raid features the raid they belong to.

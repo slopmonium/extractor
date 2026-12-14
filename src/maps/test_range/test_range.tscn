@@ -35,6 +35,7 @@ script = ExtResource("5_map")
 title = "The proving range"
 spawn_layout = NodePath("SpawnPoints")
 overview_camera = NodePath("OverviewCamera")
+respawns_in_raids = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_world")

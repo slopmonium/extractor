@@ -28,6 +28,8 @@ var _map: GameMap
 @onready var _lobby_screen: LobbyScreen = $UI/LobbyScreen
 @onready var _loadout_screen: LoadoutScreen = $UI/LoadoutScreen
 @onready var _loot_screen: LootScreen = $UI/LootScreen
+@onready var _spectate_view: SpectateView = $UI/SpectateView
+@onready var _spectator: Spectator = $Spectator
 @onready var _pause_menu: PauseMenu = $UI/PauseMenu
 @onready var _settings: SettingsDialog = $UI/SettingsDialog
 @onready var _orientation_guard: OrientationGuard = $UI/OrientationGuard
@@ -62,8 +64,10 @@ func _load_map(id: StringName) -> void:
 	add_child(_map)
 	move_child(_map, 0)
 	_spawner.spawn_layout = _map.spawn_layout
+	_spawner.respawns = _map.respawns_in_raids
 	_map.attach(_raid)
 	_map.announced.connect(_raid_hud.announce)
+	_spectator.fallback = _map.overview_camera
 
 
 func _connect_menus() -> void:
@@ -91,6 +95,9 @@ func _connect_menus() -> void:
 	_settings.sensitivity_changed.connect(_set_sensitivity)
 	_controls.bag_requested.connect(_open_loot.bind(null))
 	_loot_screen.closed.connect(_on_loot_closed)
+	_spectate_view.next_requested.connect(_spectator.next)
+	_spectate_view.leave_requested.connect(_stop_spectating)
+	_spectator.target_changed.connect(_on_spectator_target_changed)
 	_controls.play_started.connect(func() -> void: _router.playing = true)
 	_controls.play_stopped.connect(func() -> void: _router.playing = false)
 	_orientation_guard.blocked_changed.connect(_on_orientation_blocked)
@@ -100,6 +107,7 @@ func _connect_raid() -> void:
 	_spawner.player_spawned.connect(_on_player_spawned)
 	_raid.ended.connect(_lobby.reset_ready)
 	_gear.kept.connect(_hauls.report)
+	_raid.state_changed.connect(_on_raid_state_changed)
 	_raid_hud.raid = _raid
 	for zone: ExtractionZone in get_tree().get_nodes_in_group(&"extraction_zones"):
 		zone.completed.connect(func(_player: Player) -> void: _raid.request_extraction())
@@ -139,6 +147,7 @@ func _leave() -> void:
 	_net_debug.session = null
 	_router.loadout_open = false
 	_router.looting = false
+	_stop_spectating()
 	_router.in_party = false
 	_main_menu.set_busy(false)
 
@@ -180,6 +189,7 @@ func _on_player_spawned(player: Player, is_local: bool) -> void:
 	_controls.attach(player)
 	_hud.bind(player.health, player.weapon, player.interactor)
 	player.tree_exiting.connect(_on_local_player_left, CONNECT_ONE_SHOT)
+	player.health.died.connect(_loot_screen.close)
 	_router.in_raid = true
 	_controls.play()
 
@@ -187,7 +197,7 @@ func _on_player_spawned(player: Player, is_local: bool) -> void:
 ## Shows this player's bag, beside container when one was opened. The
 ## player stands still until it closes.
 func _open_loot(container: LootContainer) -> void:
-	if not _router.in_raid:
+	if not _router.in_raid or not _raid.is_inside(multiplayer.get_unique_id()):
 		return
 	_loot_screen.open(_gear.kit(), container)
 	_router.looting = true
@@ -200,13 +210,36 @@ func _on_loot_closed() -> void:
 		_controls.play()
 
 
-## Back to the lobby (extracted, or the raid is over): watch the map.
+## Out of the world: killed while the party is still in the raid, watch
+## the others; otherwise (extracted, or the raid is over) back to the
+## lobby, watching the map.
 func _on_local_player_left() -> void:
 	_router.looting = false
 	_loot_screen.close()
 	_router.in_raid = false
 	_controls.stop()
+	if _raid.is_running() and _raid.has_died(multiplayer.get_unique_id()):
+		_router.spectating = true
+		_spectator.start()
+	else:
+		_map.overview_camera.make_current()
+
+
+func _on_raid_state_changed() -> void:
+	if not _raid.is_running():
+		_stop_spectating()
+
+
+func _stop_spectating() -> void:
+	if not _spectator.is_watching():
+		return
+	_spectator.stop()
+	_router.spectating = false
 	_map.overview_camera.make_current()
+
+
+func _on_spectator_target_changed(peer_id: int) -> void:
+	_spectate_view.show_target(_lobby.name_of(peer_id) if peer_id != 0 else "", _spectator.target_count() > 1)
 
 
 func _show_controls_hint(mode: InputModeTracker.Mode) -> void:

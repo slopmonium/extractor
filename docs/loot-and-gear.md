@@ -1,7 +1,7 @@
 # Loot and gear
 
-A plan, built in stages: stages 1 (items, stash and loadout) and 2
-(containers and looting) are in the game.
+A plan, built in stages: stages 1 (items, stash and loadout), 2
+(containers and looting) and 3 (death is final) are in the game.
 It covers what players carry into a raid, what they find there, what they
 keep, and how loot is spread through Foundry 7.
 
@@ -194,17 +194,23 @@ their own.
 ## Death and the end of a raid
 
 - **A dead player stays dead** until the next raid. Everything they carried
-  and wore is lost; nothing drops.
-- **While dead**, the camera follows a living teammate (or the map's
-  overview camera when nobody is left), with "Lost in the foundry" on
-  screen.
+  and wore is lost; nothing drops (the pod key still falls where they
+  died). Their view stays on their body for 2.5 s ("Dead" on the HUD),
+  then they are out of the raid.
+- **While dead**, the camera follows a living teammate from over their
+  shoulder (or shows the map's overview when nobody is left), with "Lost
+  in the foundry" and whom you are watching on screen. **Next raider**
+  switches between teammates; **Back to lobby** stops watching (the lobby
+  then says how long the raid has left). The view comes back to the lobby
+  by itself when the raid ends.
 - **The raid ends** when everyone has extracted or died, or when the timer
   runs out. Anyone still inside then is left behind and loses the same as
   a death.
 - **Outcomes:** *extracted*, *killed*, *left behind*. The lobby shows each
   player's outcome and the value they brought out.
 - **The test range keeps respawning** for testing: each map says whether
-  its raids allow respawns.
+  its raids allow respawns (`respawns_in_raids` on the map's root; off on
+  Foundry 7).
 
 Until there are enemies nothing in a raid hurts players (shots don't hit
 teammates), so armor and meds can only be tested on purpose (see
@@ -230,15 +236,15 @@ Each piece has one job; the arrows are the only links between them.
 | `LootCache` | RefCounted | One player's copy of a container: what is still hidden, what was found, the search's progress, taking and putting back. |
 | `LootContainer` | Map node, a raid feature | Builds its box and the `Interactable` players aim at; rolls this player's copy when a raid they are in starts and drops it when it ends; searches while open. One scene per kind (`src/loot/kinds/`). |
 | `LootMoves` | Static rules | The moves between a kit and an open container (take, put back, take off, wear), so nothing is lost and nothing overflows. |
+| `Raid` and `RaidRoster` | Nodes in main | The raid keeps who was killed (the *killed* outcome) alongside who extracted. On maps without respawns, the roster on the host marks a dying player killed and takes their body out after a moment; the raid ends once nobody is left inside. |
+| `Spectator` | Camera in main | Follows a living raider over the shoulder for a player who is out, or shows the overview. `SpectateView` is the bar over it. |
 | `RaidHauls` | Node in main | Each machine reports its own haul to the host on extraction; the host tells everyone. Cleared when a raid starts. |
 | UI | Control scenes | Loadout screen from the lobby (`LoadoutScreen`, `ItemButton`), the loot screen in the raid (`LootScreen`), the haul in the lobby's rows. |
 
-What changes in code that exists (still to come, in stages 3 and 4):
+What changes in code that exists (still to come, in stage 4):
 
 - `Health` gets a damage filter, so worn armor can take its share without
   `Health` knowing about armor.
-- `RaidRoster` and `PlayerSpawner` stop respawning in raids on maps that
-  don't allow it, and the raid gains the *killed* outcome.
 
 **Networking stays small.** Loot is per player, so rolling, searching and
 taking happen on each player's own machine and are never sent. Only what
@@ -258,8 +264,9 @@ committed on its own.
    items turning up one at a time (keyboard and touch), the bag on Tab or
    BAG, the 52 containers in Foundry 7 and five on the test range, every
    raider's haul in the results.
-3. **Death is final.** No respawn in raids, losses on death and time-out,
-   spectating, the *killed* outcome. The test range keeps respawning.
+3. **Death is final** (done). No respawn in raids, losses on death and
+   time-out, spectating, the *killed* outcome. The test range keeps
+   respawning.
 4. **Armor, meds and the ember.** Armor's damage share and durability,
    using meds (a key and a touch button), the Lantern ember at the Toll.
    Until enemies exist, the test range gets a turret dummy that shoots back,

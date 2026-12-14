@@ -58,10 +58,13 @@ func show_member(display_name: String, is_host: bool, is_you: bool, ready: bool,
 	_role.text = " · ".join(roles)
 
 	_outcome.visible = outcome != Raid.Outcome.NONE
-	if outcome == Raid.Outcome.EXTRACTED:
-		_outcome.text = "Extracted · %d marks" % haul if haul >= 0 else "Extracted"
-	else:
-		_outcome.text = "Left behind"
+	match outcome:
+		Raid.Outcome.EXTRACTED:
+			_outcome.text = "Extracted · %d marks" % haul if haul >= 0 else "Extracted"
+		Raid.Outcome.KILLED:
+			_outcome.text = "Killed"
+		_:
+			_outcome.text = "Left behind"
 	_outcome.tone = ArcanePalette.SUCCESS if outcome == Raid.Outcome.EXTRACTED else ArcanePalette.HEALTH
 
 	_ready.visible = not is_host

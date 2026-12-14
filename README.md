@@ -23,10 +23,12 @@ Co-op raids on Foundry 7 (a greybox for now), for parties of up to four:
 3. **Raid.** Ten minutes to get out through an extraction: the freight lift
    (hold it for 30 seconds), the escape pod (restore its power and bring it
    the pod key first) or the airlock (open once the Bell tolls at 5:00).
-   Whoever is still inside when time runs out is left behind. There are
-   target dummies to shoot; enemies come next.
-4. **Back to the lobby**, where each raider's outcome (extracted or left
-   behind) is shown until the next raid.
+   Whoever is still inside when time runs out is left behind. Death is
+   final: a dead raider watches their teammates until the raid ends (the
+   test range still respawns). There are target dummies to shoot; enemies
+   come next.
+4. **Back to the lobby**, where each raider's outcome (extracted, with what
+   they brought out, killed or left behind) is shown until the next raid.
 
 On desktop, co-op goes through **Steam** (friends-only lobbies, invites from
 the Steam overlay, "Join game" from the friends list) when Steam is running,
@@ -117,7 +119,8 @@ src/
               HealthSync, ShotRelay
   raid/       Raid (timer, participants and outcomes), RaidRoster (who is in
               the world), ExtractionZone, RaidStakes (kit at stake in a raid),
-              RaidHauls (what each raider brought out)
+              RaidHauls (what each raider brought out), Spectator (the
+              view of a raider who is out)
   items/      ItemDefinition and its kinds, ItemCatalog, ItemStack, Kit (the
               slots), Stash, StashStore (saving), GearKeeper (stash rules);
               data/ holds one .tres per item
@@ -136,10 +139,10 @@ src/
   combat/     Health, HitscanWeapon, ViewModel, ImpactSpawner
   world/      GreyboxBlock (+ grid shader), TargetDummy, KillVolume
   ui/         screens/ (MainMenuScreen, LobbyScreen, LoadoutScreen,
-              LootScreen, ItemButton, PauseMenu, SettingsDialog),
-              ScreenRouter (which screen shows), Hud, RaidHud, Crosshair,
-              NetDebugOverlay, TouchControls, MouseCapture,
-              InputModeTracker, OrientationGuard
+              LootScreen, SpectateView, ItemButton, PauseMenu,
+              SettingsDialog), ScreenRouter (which screen shows), Hud,
+              RaidHud, Crosshair, NetDebugOverlay, TouchControls,
+              MouseCapture, InputModeTracker, OrientationGuard
     theme/    ArcanePalette (design tokens) and arcane_theme.tres
     arcane/   Arcane components: Ornament, CornerFrame, StarfieldBackdrop,
               StatBar, Badge, Avatar
@@ -218,8 +221,8 @@ after `--` to play it.
 Each player has a stash, saved on their own machine. From the lobby,
 **Loadout** opens the kit: a worn weapon, armor and pack, and carry slots
 (four, plus the pack's). The worn weapon sets the gun in the raid.
-Extracting moves carried items into the stash; dying, being left behind or
-leaving mid-raid loses the whole kit. A player with no weapon left gets a
+Extracting moves carried items into the stash; dying (for good, on real
+maps), being left behind or leaving mid-raid loses the whole kit. A player with no weapon left gets a
 free Service carbine. `--profile=NAME` keeps a separate stash, for running
 several copies on one machine.
 

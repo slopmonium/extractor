@@ -82,7 +82,10 @@ func show_session(description: String, can_invite: bool) -> void:
 
 func _process(_delta: float) -> void:
 	if visible and _raid != null and _raid.is_running():
-		_status.text = "Raid in progress · %s left. You join the next one." % _clock(_raid.time_left)
+		if _raid.has_died(multiplayer.get_unique_id()):
+			_status.text = "You were lost in the foundry. The raid ends in %s." % _clock(_raid.time_left)
+		else:
+			_status.text = "Raid in progress · %s left. You join the next one." % _clock(_raid.time_left)
 
 
 func _refresh() -> void:

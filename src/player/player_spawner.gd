@@ -1,6 +1,7 @@
 class_name PlayerSpawner
 extends MultiplayerSpawner
-## Creates players on every machine and respawns them after they die.
+## Creates players on every machine and, where the map allows it, respawns
+## them after they die.
 ##
 ## The host decides who has a player (spawn_player and despawn) and where a
 ## raid's party enters the map (choose_entry), and MultiplayerSpawner repeats
@@ -13,6 +14,8 @@ signal player_spawned(player: Player, is_local: bool)
 ## Where players appear: the map's, set once the map is loaded.
 @export var spawn_layout: SpawnLayout
 @export var respawn_delay := 3.0
+## Whether the dead come back; set from the map.
+var respawns := true
 
 var _players: Dictionary[int, Player] = {}
 var _next_spawn := 0
@@ -76,7 +79,7 @@ func _on_player_ready(player: Player, entry: int, spawn_index: int) -> void:
 
 
 func _on_player_died(player: Player, entry: int) -> void:
-	if not player.is_multiplayer_authority():
+	if not player.is_multiplayer_authority() or not respawns:
 		return  # Its owner respawns it; the copies follow.
 	await get_tree().create_timer(respawn_delay, false).timeout
 	if is_instance_valid(player) and player.is_inside_tree():
