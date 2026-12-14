@@ -3,8 +3,8 @@ extends Control
 ## The party between raids: who is in, who is ready, how the last raid went
 ## for each, and the next raid. The host begins the raid once everyone is
 ## ready; the others ready up. Shows a raid in progress to those who joined
-## too late for it, and what this player is taking in. Reads the Lobby, Raid
-## and GearKeeper; reports what was chosen.
+## too late for it, and what this player is taking in. Reads the Lobby,
+## Raid, RaidHauls and GearKeeper; reports what was chosen.
 
 signal begin_requested
 signal ready_changed(ready: bool)
@@ -17,6 +17,7 @@ var _lobby: Lobby
 var _raid: Raid
 var _rows: Array[LobbyMemberRow] = []
 var _keeper: GearKeeper
+var _hauls: RaidHauls
 
 @onready var _eyebrow: Label = %Eyebrow
 @onready var _lead: Label = %Lead
@@ -49,6 +50,12 @@ func bind(lobby: Lobby, raid: Raid) -> void:
 	lobby.changed.connect(_refresh)
 	raid.state_changed.connect(_refresh)
 	show_map("", "")
+
+
+## Shows what each raider brought out of the last raid, from now on.
+func bind_hauls(hauls: RaidHauls) -> void:
+	_hauls = hauls
+	hauls.changed.connect(_refresh)
 
 
 ## Shows what this player is taking in, from keeper's kit, from now on.
@@ -115,7 +122,8 @@ func _show_rows(ids: PackedInt32Array, me: int) -> void:
 		if row.visible:
 			var peer_id := ids[index]
 			row.show_member(_lobby.name_of(peer_id), peer_id == Lobby.HOST_ID, peer_id == me,
-					_lobby.is_ready(peer_id), _raid.outcome_of(peer_id))
+					_lobby.is_ready(peer_id), _raid.outcome_of(peer_id),
+					_hauls.haul_of(peer_id) if _hauls != null else -1)
 
 
 func _show_actions(me: int) -> void:

@@ -1,6 +1,7 @@
 # Loot and gear
 
-A plan, built in stages: stage 1 (items, stash and loadout) is in the game.
+A plan, built in stages: stages 1 (items, stash and loadout) and 2
+(containers and looting) are in the game.
 It covers what players carry into a raid, what they find there, what they
 keep, and how loot is spread through Foundry 7.
 
@@ -26,6 +27,10 @@ keep, and how loot is spread through Foundry 7.
 | Meta | A stash and a value score. Traders and crafting come later. |
 | Starter weapon | A free Service carbine whenever a player has no weapon left. |
 | Death drops | Nothing drops; a dead player's kit is gone (see [Later ideas](#later-ideas)). |
+| Searching | Opening a container is instant; its items turn up one at a time while it stays open. |
+| While looting | The player stands still (no moving or shooting) until the screen closes. |
+| Item moves | Take from a container and put back into it; nothing is ever dropped on the floor. |
+| Results | The lobby shows every raider's haul in marks, not just your own. |
 
 ## The loop
 
@@ -103,15 +108,30 @@ so armor is slowly used up over raids.
 
 ## Containers
 
-A container is a thing in the map you search: look at it, hold **E** (or
-**USE**), and a panel shows what is inside. Take items one at a time into
-free carry slots.
+A container is a thing in the map you search: look at it and press **E**
+(or **USE**). The loot screen opens with the container on the left and you
+on the right (worn gear and bag), and the player stands still until it
+closes (**E**, **Tab**, **Esc** or **Close**).
 
-- **Searching takes time:** 1.5 s for small containers, 3 s for large ones.
-  Letting go stops the search.
-- **Contents are rolled per player** when the raid starts. Each container
-  has a loot table (weighted entries, how many items, a chance of being
-  empty). Places are fixed; what is in them changes every raid.
+- **Items turn up one at a time** while it is open: 0.6 s each in small
+  containers, 0.9 s in large ones, plus 0.3 s for uncommon, 0.7 s for rare
+  and 1.2 s for relic items. A last sweep (60% of that) says nothing else
+  is there. Closing pauses the search; reopening carries on. The prompt
+  says **Search**, then **Open** once it is done, and *(empty)* when
+  nothing is left.
+- **Taking:** tap an item. Gear for an empty worn slot is put on; anything
+  else goes into the bag, topping up stacks first. With no room, nothing
+  moves and the screen says so.
+- **Putting back:** tap one of your carried items, or worn gear, to put it
+  in the container (once it has been searched, up to 8 stacks). A pack
+  only comes off if what it carries still fits.
+- **The bag alone** (**Tab** or **I**, **BAG** on touch screens): tap
+  carried gear to wear it (swapping with what is worn) and worn gear to
+  move it into the bag.
+- **Contents are rolled per player** when the raid starts, on each
+  player's own machine, and never sent. Each container has a loot table
+  (weighted entries, how many finds, a chance of being empty). Places are
+  fixed; what is in them changes every raid.
 - **What a teammate takes doesn't affect you:** your copy of the container
   is still full.
 
@@ -131,25 +151,36 @@ free carry slots.
 ## Distribution in Foundry 7
 
 Loot follows the map's tiers: low at the edges, mid on the main lanes,
-high in the centre and behind locks. There are about 52 containers, so a
+high in the centre and behind locks. There are 52 containers (under the
+map's `Loot` node, one group per room), so a
 player who loots 10–15 in a raid has to choose. The pack, not the map,
 limits how much comes out.
 
 | Room | Tier | Containers |
 |------|------|------------|
-| Freight Receiving | low | 6: casks on the staging lanes and the lift, the office desk, the freighter's hold |
-| Seedhouse | low | 6: harvest crates, the seed store, the cutting table, fallen workers in the maze |
-| Shift Quarters & Canteen | low | 7: lockers, the foreman's locker (a pod key spot already), canteen |
-| Gate Lobby | mid | 2: the security post's weapon case and desk |
-| Pipe Gallery, Loading Spine | low | 2: fallen workers |
-| Scriptorium Line | mid | 6: conveyor bins, along the gantry |
-| Ringing Room | mid | 6: phone booths, deep in the rows |
+| Room | Tier | Containers |
+|------|------|------------|
+| Freight Receiving | low | 6: four crates, the office desk, a crate in the freighter's hold |
+| Seedhouse | low | 6: four crates, two fallen workers in the maze |
+| Shift Quarters & Canteen | low | 7: five lockers, a canteen crate, a fallen worker |
+| Gate Lobby | mid | 2: a weapon case and a desk |
+| Pipe Gallery, Loading Spine | low | 2: a fallen worker in each |
+| Scriptorium Line | mid | 6: conveyor bins |
+| Ringing Room | mid | 6: phone booths against the booth rows |
 | Choir Loft | mid | 5: singers' lockers |
-| Server Chapel | mid | 4: racks by the altar (on the way to the breaker) |
-| Bond Vault | high | 3: vault shelves, a weapon case |
-| Executive Suite | high | 3: the board table, the chairman's desk (a dead end by the pod) |
-| Lantern Furnace | high | 2 around the cradle, plus the ember |
+| Server Chapel | mid | 4: server racks |
+| Bond Vault | high | 3: two vault shelves, a weapon case |
+| Executive Suite | high | 3: two desks, a vault shelf |
+| Lantern Furnace | high | 2 cradles around the empty cradle, plus the ember (stage 4) |
 
+Every container stands on flat floor with its back to a wall (the cradles
+stand free), with room in front to stand, and the scripted player checks
+that each one can be aimed at and searched from there.
+
+Average value of one container, from its loot table (and how often it is
+empty): crate 127 (20%), fallen worker 113 (30%), locker 264 (15%), phone
+booth 303 (20%), server rack 363 (15%), conveyor bin 377 (15%), desk 451
+(15%), weapon case 553 (10%), cradle 933 (20%), vault shelf 1127 (5%).
 Roughly, a low container is worth about 120 marks, a mid one 300 and a high
 one 900. The safe outer loop pays the least per minute; the furnace and the
 upper rooms pay the most.
@@ -195,24 +226,24 @@ Each piece has one job; the arrows are the only links between them.
 | `RaidStakes` | Node in main | Watches the raid for this player: stakes the kit on entry, keeps it on extraction, forfeits it otherwise. |
 | `Inventory` | Node on the player | Holds the kit on the owner's machine. |
 | `Loadout` | Node on the player | Applies worn gear: weapon stats into `HitscanWeapon` (or an empty hand). Armor into `Health` comes in stage 4. |
-| `LootTable` | Resource | Rolls a list of stacks from a random number generator. |
-| `LootContainer` | Map node with an `Interactable` | Holds a table; rolls this player's contents at raid start; searched by holding E. |
-| `RaidLoot` | Raid feature (`attach(raid, map)`) | At raid start, seeds every container on this machine; at the Toll, adds the ember. |
-| `RaidOutcome` | Node | On extraction, moves the inventory into the stash; on death or left behind, clears it. |
-| UI | Control scenes | Loadout screen from the lobby (`LoadoutScreen`, `ItemButton`), inventory and search panels in the raid, the value in the results. |
+| `LootEntry`, `LootTable` | Resource | A weighted line of a table; a table rolls a list of stacks from a random number generator. One table per kind of container (`src/loot/tables/`). |
+| `LootCache` | RefCounted | One player's copy of a container: what is still hidden, what was found, the search's progress, taking and putting back. |
+| `LootContainer` | Map node, a raid feature | Builds its box and the `Interactable` players aim at; rolls this player's copy when a raid they are in starts and drops it when it ends; searches while open. One scene per kind (`src/loot/kinds/`). |
+| `LootMoves` | Static rules | The moves between a kit and an open container (take, put back, take off, wear), so nothing is lost and nothing overflows. |
+| `RaidHauls` | Node in main | Each machine reports its own haul to the host on extraction; the host tells everyone. Cleared when a raid starts. |
+| UI | Control scenes | Loadout screen from the lobby (`LoadoutScreen`, `ItemButton`), the loot screen in the raid (`LootScreen`), the haul in the lobby's rows. |
 
-What changes in code that exists:
+What changes in code that exists (still to come, in stages 3 and 4):
 
 - `Health` gets a damage filter, so worn armor can take its share without
   `Health` knowing about armor.
-- `Interactable` gets a hold time, so containers search while held.
 - `RaidRoster` and `PlayerSpawner` stop respawning in raids on maps that
   don't allow it, and the raid gains the *killed* outcome.
 
 **Networking stays small.** Loot is per player, so rolling, searching and
 taking happen on each player's own machine and are never sent. Only what
-other machines must see is shared: who died (already synced) and, later,
-what gear a player is visibly wearing.
+other machines must see is shared: each raider's haul (one number), who
+died (already synced) and, later, what gear a player is visibly wearing.
 
 ## Stages
 
@@ -223,9 +254,10 @@ committed on its own.
    set, the stash file, the loadout screen from the lobby, the starter
    carbine. Worn weapon and pack apply in the raid. Extracting keeps the
    kit; being left behind or leaving mid-raid loses it.
-2. **Containers and looting.** Loot tables, hold-to-search, the search and
-   inventory panels (keyboard and touch), the ~52 containers in Foundry 7,
-   value in the results.
+2. **Containers and looting** (done). Loot tables, the loot screen with
+   items turning up one at a time (keyboard and touch), the bag on Tab or
+   BAG, the 52 containers in Foundry 7 and five on the test range, every
+   raider's haul in the results.
 3. **Death is final.** No respawn in raids, losses on death and time-out,
    spectating, the *killed* outcome. The test range keeps respawning.
 4. **Armor, meds and the ember.** Armor's damage share and durability,

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_container.gd" id="1_s2js0"]
+[ext_resource type="Resource" path="res://src/loot/tables/fallen_worker.tres" id="2_cupil"]
+
+[node name="FallenWorker" type="Node3D" unique_id=1053590812]
+script = ExtResource("1_s2js0")
+table = ExtResource("2_cupil")
+title = "Fallen worker"
+size = Vector3(1.6, 0.35, 0.6)
+color = Color(0.7, 0.42, 0.18, 1)

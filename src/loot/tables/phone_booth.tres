@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_entry.gd" id="1_wldix"]
+[ext_resource type="Resource" path="res://src/items/data/choir_phone.tres" id="2_wi5ot"]
+[ext_resource type="Resource" path="res://src/items/data/crystal_shard.tres" id="3_mxav2"]
+[ext_resource type="Resource" path="res://src/items/data/etched_wafer.tres" id="4_5w774"]
+[ext_resource type="Script" path="res://src/loot/loot_table.gd" id="5_6ff7v"]
+
+[sub_resource type="Resource" id="Resource_ixjie"]
+script = ExtResource("1_wldix")
+item = ExtResource("2_wi5ot")
+weight = 5.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_ljpl5"]
+script = ExtResource("1_wldix")
+item = ExtResource("3_mxav2")
+weight = 2.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_0eb2p"]
+script = ExtResource("1_wldix")
+item = ExtResource("4_5w774")
+
+[resource]
+script = ExtResource("5_6ff7v")
+entries = Array[ExtResource("1_wldix")]([SubResource("Resource_ixjie"), SubResource("Resource_ljpl5"), SubResource("Resource_0eb2p")])
+max_finds = 2
+empty_chance = 0.2

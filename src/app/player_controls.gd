@@ -6,6 +6,8 @@ extends Node
 
 signal play_started
 signal play_stopped
+## The player asked for their bag while playing (Tab or I, or BAG).
+signal bag_requested
 
 @export var mode_tracker: InputModeTracker
 @export var mouse: MouseCapture
@@ -28,6 +30,7 @@ var _touch_mode := false
 func _ready() -> void:
 	touch_controls.hide()
 	touch_controls.pause_pressed.connect(stop)
+	touch_controls.bag_pressed.connect(bag_requested.emit)
 	mouse.captured.connect(_on_mouse_captured)
 	mouse.released.connect(_on_mouse_released)
 
@@ -35,6 +38,9 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"menu") and is_playing:
 		stop()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"inventory") and is_playing:
+		bag_requested.emit()
 		get_viewport().set_input_as_handled()
 
 

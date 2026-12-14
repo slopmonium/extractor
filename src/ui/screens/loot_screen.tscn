@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/screens/loot_screen.gd" id="1_loot"]
+[ext_resource type="Script" path="res://src/ui/arcane/badge.gd" id="2_badge"]
+[ext_resource type="Script" path="res://src/ui/arcane/stat_bar.gd" id="3_stat_bar"]
+
+[node name="LootScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_loot")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.054902, 0.0509804, 0.0705882, 0.93)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 72
+theme_override_constants/margin_bottom = 32
+
+[node name="Rows" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Columns" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="ContainerCard" type="PanelContainer" parent="Margin/Rows/Columns"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Rows" type="VBoxContainer" parent="Margin/Rows/Columns/ContainerCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ContainerTitle" type="Label" parent="Margin/Rows/Columns/ContainerCard/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CardTitleLabel"
+text = "Crate"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Rows/Columns/ContainerCard/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Found" type="VBoxContainer" parent="Margin/Rows/Columns/ContainerCard/Rows/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Searching" type="VBoxContainer" parent="Margin/Rows/Columns/ContainerCard/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("3_stat_bar")
+caption = "Searching…"
+percent = true
+
+[node name="ContainerNote" type="Label" parent="Margin/Rows/Columns/ContainerCard/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="BagCard" type="PanelContainer" parent="Margin/Rows/Columns"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Rows/Columns/BagCard"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Margin/Rows/Columns/BagCard/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="TitleRow" type="HBoxContainer" parent="Margin/Rows/Columns/BagCard/Scroll/Rows"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Rows/Columns/BagCard/Scroll/Rows/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardTitleLabel"
+text = "You"
+
+[node name="KitValue" type="PanelContainer" parent="Margin/Rows/Columns/BagCard/Scroll/Rows/TitleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_badge")
+tone = Color(0.839216, 0.682353, 0.360784, 1)
+
+[node name="Worn" type="VBoxContainer" parent="Margin/Rows/Columns/BagCard/Scroll/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CarriedTitle" type="Label" parent="Margin/Rows/Columns/BagCard/Scroll/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"EyebrowLabel"
+uppercase = true
+
+[node name="Carried" type="GridContainer" parent="Margin/Rows/Columns/BagCard/Scroll/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
+
+[node name="Footer" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Hint" type="Label" parent="Margin/Rows/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="Margin/Rows/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 44)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Close"

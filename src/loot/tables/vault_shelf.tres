@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_entry.gd" id="1_pgskw"]
+[ext_resource type="Resource" path="res://src/items/data/sealed_contract.tres" id="2_fxdci"]
+[ext_resource type="Resource" path="res://src/items/data/corvane_signet.tres" id="3_p78gd"]
+[ext_resource type="Resource" path="res://src/items/data/lantern_fragment.tres" id="4_pcwso"]
+[ext_resource type="Resource" path="res://src/items/data/firmware_drive.tres" id="5_75x2i"]
+[ext_resource type="Resource" path="res://src/items/data/freight_frame.tres" id="6_knm3q"]
+[ext_resource type="Script" path="res://src/loot/loot_table.gd" id="7_cxc7y"]
+
+[sub_resource type="Resource" id="Resource_ty7km"]
+script = ExtResource("1_pgskw")
+item = ExtResource("2_fxdci")
+weight = 4.0
+
+[sub_resource type="Resource" id="Resource_iaruu"]
+script = ExtResource("1_pgskw")
+item = ExtResource("3_p78gd")
+weight = 3.0
+
+[sub_resource type="Resource" id="Resource_re1ws"]
+script = ExtResource("1_pgskw")
+item = ExtResource("4_pcwso")
+
+[sub_resource type="Resource" id="Resource_opid2"]
+script = ExtResource("1_pgskw")
+item = ExtResource("5_75x2i")
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_v06lw"]
+script = ExtResource("1_pgskw")
+item = ExtResource("6_knm3q")
+
+[resource]
+script = ExtResource("7_cxc7y")
+entries = Array[ExtResource("1_pgskw")]([SubResource("Resource_ty7km"), SubResource("Resource_iaruu"), SubResource("Resource_re1ws"), SubResource("Resource_opid2"), SubResource("Resource_v06lw")])
+max_finds = 2
+empty_chance = 0.05

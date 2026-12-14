@@ -44,8 +44,9 @@ browsers have neither Steam nor the UDP connections direct connect needs.
 | Jump | Space | JUMP |
 | Crouch | Ctrl or C (hold) | CROUCH (toggle) |
 | Reload | R | RELOAD |
-| Use | E | USE |
-| Pause | Esc or Tab | II |
+| Use, search | E | USE |
+| Bag | Tab or I | BAG |
+| Pause | Esc | II |
 | Network info | F3 | |
 
 The game switches between the two sets by itself, from whatever you touched
@@ -115,10 +116,14 @@ src/
   net/        PlayerStateSync + SnapshotBuffer (remote player movement),
               HealthSync, ShotRelay
   raid/       Raid (timer, participants and outcomes), RaidRoster (who is in
-              the world), ExtractionZone, RaidStakes (kit at stake in a raid)
+              the world), ExtractionZone, RaidStakes (kit at stake in a raid),
+              RaidHauls (what each raider brought out)
   items/      ItemDefinition and its kinds, ItemCatalog, ItemStack, Kit (the
               slots), Stash, StashStore (saving), GearKeeper (stash rules);
               data/ holds one .tres per item
+  loot/       LootTable + LootEntry, LootCache (one player's copy of a
+              container), LootContainer, LootMoves; tables/ and kinds/
+              (one table and one scene per kind of container)
   player/     Player (CharacterBody3D) and its parts: PlayerMotor (movement),
               PlayerLook (simulated view), FirstPersonCamera (what you see),
               Interactor (what you can use), Inventory (the kit), Loadout
@@ -131,9 +136,10 @@ src/
   combat/     Health, HitscanWeapon, ViewModel, ImpactSpawner
   world/      GreyboxBlock (+ grid shader), TargetDummy, KillVolume
   ui/         screens/ (MainMenuScreen, LobbyScreen, LoadoutScreen,
-              ItemButton, PauseMenu, SettingsDialog), ScreenRouter (which
-              screen shows), Hud, RaidHud, Crosshair, NetDebugOverlay,
-              TouchControls, MouseCapture, InputModeTracker, OrientationGuard
+              LootScreen, ItemButton, PauseMenu, SettingsDialog),
+              ScreenRouter (which screen shows), Hud, RaidHud, Crosshair,
+              NetDebugOverlay, TouchControls, MouseCapture,
+              InputModeTracker, OrientationGuard
     theme/    ArcanePalette (design tokens) and arcane_theme.tres
     arcane/   Arcane components: Ornament, CornerFrame, StarfieldBackdrop,
               StatBar, Badge, Avatar
@@ -217,8 +223,13 @@ leaving mid-raid loses the whole kit. A player with no weapon left gets a
 free Service carbine. `--profile=NAME` keeps a separate stash, for running
 several copies on one machine.
 
-Containers, searching and loot spread through Foundry 7 come next. The full
-plan: [docs/loot-and-gear.md](docs/loot-and-gear.md).
+In a raid, **E** on a crate, locker, desk or any of the 52 containers in
+Foundry 7 opens it beside your bag: items turn up one at a time while it is
+open, and you stand still until you close it. Tap an item to take it and
+one of yours to put it back; **Tab** (or **BAG**) opens the bag on its own.
+Every player gets their own copy of each container, rolled for them each
+raid. The lobby shows what each raider brought out. The full plan:
+[docs/loot-and-gear.md](docs/loot-and-gear.md).
 
 ## Building and releasing
 

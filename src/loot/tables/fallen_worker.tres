@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_entry.gd" id="1_cmyns"]
+[ext_resource type="Resource" path="res://src/items/data/crystal_shard.tres" id="2_kyq3d"]
+[ext_resource type="Resource" path="res://src/items/data/bandage_roll.tres" id="3_vs65o"]
+[ext_resource type="Resource" path="res://src/items/data/satchel.tres" id="4_iijo7"]
+[ext_resource type="Resource" path="res://src/items/data/service_carbine.tres" id="5_8forh"]
+[ext_resource type="Resource" path="res://src/items/data/shift_vest.tres" id="6_pofyh"]
+[ext_resource type="Resource" path="res://src/items/data/etched_wafer.tres" id="7_j8hoy"]
+[ext_resource type="Script" path="res://src/loot/loot_table.gd" id="8_neyxl"]
+
+[sub_resource type="Resource" id="Resource_44t1e"]
+script = ExtResource("1_cmyns")
+item = ExtResource("2_kyq3d")
+weight = 3.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_jo6be"]
+script = ExtResource("1_cmyns")
+item = ExtResource("3_vs65o")
+weight = 3.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_san3r"]
+script = ExtResource("1_cmyns")
+item = ExtResource("4_iijo7")
+
+[sub_resource type="Resource" id="Resource_fqv1h"]
+script = ExtResource("1_cmyns")
+item = ExtResource("5_8forh")
+
+[sub_resource type="Resource" id="Resource_6hept"]
+script = ExtResource("1_cmyns")
+item = ExtResource("6_pofyh")
+
+[sub_resource type="Resource" id="Resource_kpswk"]
+script = ExtResource("1_cmyns")
+item = ExtResource("7_j8hoy")
+
+[resource]
+script = ExtResource("8_neyxl")
+entries = Array[ExtResource("1_cmyns")]([SubResource("Resource_44t1e"), SubResource("Resource_jo6be"), SubResource("Resource_san3r"), SubResource("Resource_fqv1h"), SubResource("Resource_6hept"), SubResource("Resource_kpswk")])
+max_finds = 2
+empty_chance = 0.3

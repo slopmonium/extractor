@@ -11,7 +11,17 @@
 [ext_resource type="Script" path="res://src/maps/foundry_7/escape_pod.gd" id="10_0n2rv"]
 [ext_resource type="Script" path="res://src/maps/spawn_layout.gd" id="11_7f3cc"]
 [ext_resource type="PackedScene" path="res://src/world/target_dummy.tscn" id="12_y6aa3"]
+[ext_resource type="PackedScene" path="res://src/loot/kinds/crate.tscn" id="13_j3cm7"]
+[ext_resource type="PackedScene" path="res://src/loot/kinds/desk.tscn" id="14_0n2rv"]
 [ext_resource type="Script" path="res://src/world/kill_volume.gd" id="14_j7o2p"]
+[ext_resource type="PackedScene" path="res://src/loot/kinds/fallen_worker.tscn" id="15_7f3cc"]
+[ext_resource type="PackedScene" path="res://src/loot/kinds/locker.tscn" id="16_y6aa3"]
+[ext_resource type="PackedScene" path="res://src/loot/kinds/weapon_case.tscn" id="17_h3ewd"]
+[ext_resource type="PackedScene" path="res://src/loot/kinds/conveyor_bin.tscn" id="18_j7o2p"]
+[ext_resource type="PackedScene" path="res://src/loot/kinds/phone_booth.tscn" id="19_df0vb"]
+[ext_resource type="PackedScene" path="res://src/loot/kinds/server_rack.tscn" id="20_xkte1"]
+[ext_resource type="PackedScene" path="res://src/loot/kinds/vault_shelf.tscn" id="21_xfojj"]
+[ext_resource type="PackedScene" path="res://src/loot/kinds/cradle.tscn" id="22_4t1t6"]
 
 [sub_resource type="Environment" id="Environment_df0vb"]
 background_mode = 1
@@ -3604,3 +3614,203 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.2, 0.625, 40)
 script = ExtResource("2_hm8sw")
 size = Vector3(2.2, 0.95000005, 1)
 color = Color(0.3, 0.55, 0.55, 1)
+
+[node name="Loot" type="Node3D" parent="." unique_id=1670043416]
+
+[node name="Receiving" type="Node3D" parent="Loot" unique_id=1351271621]
+
+[node name="Crate1" parent="Loot/Receiving" unique_id=1533164348 instance=ExtResource("13_j3cm7")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -27.61, 0.42000002, 21)
+
+[node name="Crate2" parent="Loot/Receiving" unique_id=2145008957 instance=ExtResource("13_j3cm7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 0.42000002, 35.27)
+
+[node name="Crate3" parent="Loot/Receiving" unique_id=1018630731 instance=ExtResource("13_j3cm7")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -12.070001, 0.42000002, 33.5)
+
+[node name="Crate4" parent="Loot/Receiving" unique_id=401771564 instance=ExtResource("13_j3cm7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0.42000002, 35.27)
+
+[node name="ReceivingOffice" type="Node3D" parent="Loot" unique_id=321096444]
+
+[node name="Desk1" parent="Loot/ReceivingOffice" unique_id=2113867016 instance=ExtResource("14_0n2rv")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.5, 0.42000002, 22.23)
+
+[node name="FreighterHold" type="Node3D" parent="Loot" unique_id=1361998323]
+
+[node name="Crate1" parent="Loot/FreighterHold" unique_id=485832991 instance=ExtResource("13_j3cm7")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -19.47, 0.41999954, 53)
+
+[node name="Seedhouse" type="Node3D" parent="Loot" unique_id=1144505188]
+
+[node name="Crate1" parent="Loot/Seedhouse" unique_id=597172702 instance=ExtResource("13_j3cm7")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -45.03, 0.42000002, -15.5)
+
+[node name="Crate2" parent="Loot/Seedhouse" unique_id=1713710915 instance=ExtResource("13_j3cm7")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -22.730001, 0.42000002, -5.5)
+
+[node name="Crate3" parent="Loot/Seedhouse" unique_id=373554933 instance=ExtResource("13_j3cm7")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -47.27, 0.42000002, 8)
+
+[node name="Crate4" parent="Loot/Seedhouse" unique_id=916586772 instance=ExtResource("13_j3cm7")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -29, 0.42000002, -19.269999)
+
+[node name="SeedhouseMaze" type="Node3D" parent="Loot" unique_id=1121840961]
+
+[node name="FallenWorker1" parent="Loot/SeedhouseMaze" unique_id=1053590812 instance=ExtResource("15_7f3cc")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -36.5, 0.195, -1.1699998)
+
+[node name="FallenWorker2" parent="Loot/SeedhouseMaze" unique_id=1868637048 instance=ExtResource("15_7f3cc")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -35.17, 0.195, 11)
+
+[node name="Quarters" type="Node3D" parent="Loot" unique_id=577521077]
+
+[node name="Locker1" parent="Loot/Quarters" unique_id=225862185 instance=ExtResource("16_y6aa3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0.96999997, 33.22)
+
+[node name="Locker2" parent="Loot/Quarters" unique_id=373923392 instance=ExtResource("16_y6aa3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0.96999997, 35.52)
+
+[node name="Locker3" parent="Loot/Quarters" unique_id=443302080 instance=ExtResource("16_y6aa3")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 47.52, 0.96999997, 21)
+
+[node name="Locker4" parent="Loot/Quarters" unique_id=606871817 instance=ExtResource("16_y6aa3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 20.5, 0.96999997, 20.480001)
+
+[node name="Locker5" parent="Loot/Quarters" unique_id=1832562335 instance=ExtResource("16_y6aa3")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 8.48, 0.96999997, 23.5)
+
+[node name="Canteen" type="Node3D" parent="Loot" unique_id=2133275707]
+
+[node name="Crate1" parent="Loot/Canteen" unique_id=739678902 instance=ExtResource("13_j3cm7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5, 0.42000002, 20.97)
+
+[node name="QuartersHall" type="Node3D" parent="Loot" unique_id=1586242837]
+
+[node name="FallenWorker1" parent="Loot/QuartersHall" unique_id=716375508 instance=ExtResource("15_7f3cc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0.195, 35.469997)
+
+[node name="GateLobby" type="Node3D" parent="Loot" unique_id=1869194451]
+
+[node name="WeaponCase1" parent="Loot/GateLobby" unique_id=260193753 instance=ExtResource("17_h3ewd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.27, 35.469997)
+
+[node name="GateLobbyDesk" type="Node3D" parent="Loot" unique_id=699742685]
+
+[node name="Desk1" parent="Loot/GateLobbyDesk" unique_id=2047144220 instance=ExtResource("14_0n2rv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.3700004, 0.42000002, 31)
+
+[node name="PipeGallery" type="Node3D" parent="Loot" unique_id=1930919854]
+
+[node name="FallenWorker1" parent="Loot/PipeGallery" unique_id=1328652204 instance=ExtResource("15_7f3cc")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.53, 0.195, 8.5)
+
+[node name="LoadingSpine" type="Node3D" parent="Loot" unique_id=1530725492]
+
+[node name="FallenWorker1" parent="Loot/LoadingSpine" unique_id=1906971128 instance=ExtResource("15_7f3cc")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18, 0.195, -19.47)
+
+[node name="Scriptorium" type="Node3D" parent="Loot" unique_id=245563432]
+
+[node name="ConveyorBin1" parent="Loot/Scriptorium" unique_id=25885457 instance=ExtResource("18_j7o2p")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.5, 0.37, -35.32)
+
+[node name="ConveyorBin2" parent="Loot/Scriptorium" unique_id=878589807 instance=ExtResource("18_j7o2p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0.37, -20.68)
+
+[node name="ConveyorBin3" parent="Loot/Scriptorium" unique_id=714909318 instance=ExtResource("18_j7o2p")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 31.5, 0.37, -35.32)
+
+[node name="ConveyorBin4" parent="Loot/Scriptorium" unique_id=236134814 instance=ExtResource("18_j7o2p")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -41, 0.37, -35.32)
+
+[node name="ConveyorBin5" parent="Loot/Scriptorium" unique_id=1344155912 instance=ExtResource("18_j7o2p")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -23, 0.37, -35.32)
+
+[node name="ConveyorBin6" parent="Loot/Scriptorium" unique_id=1865118368 instance=ExtResource("18_j7o2p")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.5, 0.37, -35.32)
+
+[node name="RingingRoom" type="Node3D" parent="Loot" unique_id=63436446]
+
+[node name="PhoneBooth1" parent="Loot/RingingRoom" unique_id=1788823595 instance=ExtResource("19_df0vb")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 32, 1.12, -3.37)
+
+[node name="PhoneBooth2" parent="Loot/RingingRoom" unique_id=1136038943 instance=ExtResource("19_df0vb")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 47.32, 1.12, 4)
+
+[node name="PhoneBooth3" parent="Loot/RingingRoom" unique_id=1931485946 instance=ExtResource("19_df0vb")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 32, 1.12, -19.32)
+
+[node name="PhoneBooth4" parent="Loot/RingingRoom" unique_id=122987116 instance=ExtResource("19_df0vb")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 26.5, 1.12, 8.629999)
+
+[node name="PhoneBooth5" parent="Loot/RingingRoom" unique_id=2133324858 instance=ExtResource("19_df0vb")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 47.32, 1.12, -8.5)
+
+[node name="PhoneBooth6" parent="Loot/RingingRoom" unique_id=42093502 instance=ExtResource("19_df0vb")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 22.68, 1.12, -9.5)
+
+[node name="ChoirLoft" type="Node3D" parent="Loot" unique_id=1018355764]
+
+[node name="Locker1" parent="Loot/ChoirLoft" unique_id=1328747773 instance=ExtResource("16_y6aa3")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.48, 6.97, -4.4585615e-08)
+
+[node name="Locker2" parent="Loot/ChoirLoft" unique_id=741054995 instance=ExtResource("16_y6aa3")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.519999, 6.97, -19)
+
+[node name="Locker3" parent="Loot/ChoirLoft" unique_id=861330516 instance=ExtResource("16_y6aa3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 6.97, 19.519999)
+
+[node name="Locker4" parent="Loot/ChoirLoft" unique_id=1942640751 instance=ExtResource("16_y6aa3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 6.97, -19.519999)
+
+[node name="Locker5" parent="Loot/ChoirLoft" unique_id=251638794 instance=ExtResource("16_y6aa3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 6.97, 19.519999)
+
+[node name="ServerChapel" type="Node3D" parent="Loot" unique_id=1425967177]
+
+[node name="ServerRack1" parent="Loot/ServerChapel" unique_id=333096346 instance=ExtResource("20_xkte1")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -43.32, 7.02, -13)
+
+[node name="ServerRack2" parent="Loot/ServerChapel" unique_id=770230676 instance=ExtResource("20_xkte1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 7.02, 11.320001)
+
+[node name="ServerRack3" parent="Loot/ServerChapel" unique_id=1324141008 instance=ExtResource("20_xkte1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.5, 7.02, -13.320001)
+
+[node name="ServerRack4" parent="Loot/ServerChapel" unique_id=1484539816 instance=ExtResource("20_xkte1")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -40.02, 7.02, -1)
+
+[node name="BondVault" type="Node3D" parent="Loot" unique_id=1079322323]
+
+[node name="VaultShelf1" parent="Loot/BondVault" unique_id=473370890 instance=ExtResource("21_xfojj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 33.52, 7.02, -7)
+
+[node name="VaultShelf2" parent="Loot/BondVault" unique_id=2098491883 instance=ExtResource("21_xfojj")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 22.480001, 7.02, -8)
+
+[node name="BondVaultCase" type="Node3D" parent="Loot" unique_id=51521771]
+
+[node name="WeaponCase1" parent="Loot/BondVaultCase" unique_id=1417255076 instance=ExtResource("17_h3ewd")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 33, 6.27, -17.47)
+
+[node name="ExecutiveSuite" type="Node3D" parent="Loot" unique_id=785723733]
+
+[node name="Desk1" parent="Loot/ExecutiveSuite" unique_id=648196268 instance=ExtResource("14_0n2rv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 6.42, 15.37)
+
+[node name="Desk2" parent="Loot/ExecutiveSuite" unique_id=360082203 instance=ExtResource("14_0n2rv")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 28, 6.42, 6.43)
+
+[node name="ExecutiveSafe" type="Node3D" parent="Loot" unique_id=1270183169]
+
+[node name="VaultShelf1" parent="Loot/ExecutiveSafe" unique_id=435998390 instance=ExtResource("21_xfojj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 43.52, 7.02, 0.99999994)
+
+[node name="Furnace" type="Node3D" parent="Loot" unique_id=829548674]
+
+[node name="Cradle1" parent="Loot/Furnace" unique_id=807457672 instance=ExtResource("22_4t1t6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, -7.5)
+
+[node name="Cradle2" parent="Loot/Furnace" unique_id=741708583 instance=ExtResource("22_4t1t6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.52, 7)

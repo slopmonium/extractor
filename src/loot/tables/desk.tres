@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_entry.gd" id="1_2g8ow"]
+[ext_resource type="Resource" path="res://src/items/data/etched_wafer.tres" id="2_rgxkc"]
+[ext_resource type="Resource" path="res://src/items/data/choir_phone.tres" id="3_ynmno"]
+[ext_resource type="Resource" path="res://src/items/data/sealed_contract.tres" id="4_p60c1"]
+[ext_resource type="Resource" path="res://src/items/data/corvane_signet.tres" id="5_h6lsi"]
+[ext_resource type="Resource" path="res://src/items/data/crystal_shard.tres" id="6_sauxl"]
+[ext_resource type="Script" path="res://src/loot/loot_table.gd" id="7_t8ig8"]
+
+[sub_resource type="Resource" id="Resource_1b74p"]
+script = ExtResource("1_2g8ow")
+item = ExtResource("2_rgxkc")
+weight = 4.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_lwl3d"]
+script = ExtResource("1_2g8ow")
+item = ExtResource("3_ynmno")
+weight = 3.0
+
+[sub_resource type="Resource" id="Resource_00mot"]
+script = ExtResource("1_2g8ow")
+item = ExtResource("4_p60c1")
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_qxhnh"]
+script = ExtResource("1_2g8ow")
+item = ExtResource("5_h6lsi")
+
+[sub_resource type="Resource" id="Resource_4aa11"]
+script = ExtResource("1_2g8ow")
+item = ExtResource("6_sauxl")
+weight = 2.0
+max_count = 3
+
+[resource]
+script = ExtResource("7_t8ig8")
+entries = Array[ExtResource("1_2g8ow")]([SubResource("Resource_1b74p"), SubResource("Resource_lwl3d"), SubResource("Resource_00mot"), SubResource("Resource_qxhnh"), SubResource("Resource_4aa11")])
+max_finds = 2

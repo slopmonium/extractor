@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_container.gd" id="1_um5bn"]
+[ext_resource type="Resource" path="res://src/loot/tables/desk.tres" id="2_lrxwo"]
+
+[node name="Desk" type="Node3D" unique_id=2113867016]
+script = ExtResource("1_um5bn")
+table = ExtResource("2_lrxwo")
+title = "Desk"
+size = Vector3(1.6, 0.8, 0.8)
+color = Color(0.38, 0.28, 0.2, 1)

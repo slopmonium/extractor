@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_entry.gd" id="1_sr5hj"]
+[ext_resource type="Resource" path="res://src/items/data/service_carbine.tres" id="2_6jy45"]
+[ext_resource type="Resource" path="res://src/items/data/rivet_smg.tres" id="3_fwyyb"]
+[ext_resource type="Resource" path="res://src/items/data/foremans_rifle.tres" id="4_u8i6u"]
+[ext_resource type="Resource" path="res://src/items/data/warden_coat.tres" id="5_ubbrf"]
+[ext_resource type="Resource" path="res://src/items/data/ward_plate.tres" id="6_85aln"]
+[ext_resource type="Resource" path="res://src/items/data/shift_vest.tres" id="7_fdtvh"]
+[ext_resource type="Script" path="res://src/loot/loot_table.gd" id="8_se6af"]
+
+[sub_resource type="Resource" id="Resource_xe1qg"]
+script = ExtResource("1_sr5hj")
+item = ExtResource("2_6jy45")
+weight = 3.0
+
+[sub_resource type="Resource" id="Resource_bxln3"]
+script = ExtResource("1_sr5hj")
+item = ExtResource("3_fwyyb")
+weight = 3.0
+
+[sub_resource type="Resource" id="Resource_2xx1b"]
+script = ExtResource("1_sr5hj")
+item = ExtResource("4_u8i6u")
+
+[sub_resource type="Resource" id="Resource_eu7us"]
+script = ExtResource("1_sr5hj")
+item = ExtResource("5_ubbrf")
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_o0pnt"]
+script = ExtResource("1_sr5hj")
+item = ExtResource("6_85aln")
+
+[sub_resource type="Resource" id="Resource_nfk7t"]
+script = ExtResource("1_sr5hj")
+item = ExtResource("7_fdtvh")
+weight = 2.0
+
+[resource]
+script = ExtResource("8_se6af")
+entries = Array[ExtResource("1_sr5hj")]([SubResource("Resource_xe1qg"), SubResource("Resource_bxln3"), SubResource("Resource_2xx1b"), SubResource("Resource_eu7us"), SubResource("Resource_o0pnt"), SubResource("Resource_nfk7t")])
+max_finds = 2
+empty_chance = 0.1

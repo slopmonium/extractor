@@ -2,14 +2,15 @@ class_name TouchControls
 extends Control
 ## On-screen controls for touch screens: a floating stick on the left to
 ## move, dragging anywhere else to look, and buttons to fire (drag on it to
-## aim while firing), jump, crouch (toggle), reload, use and pause. Draws itself
+## aim while firing), jump, crouch (toggle), reload, use, bag and pause. Draws itself
 ## and only reports state; TouchInputSource turns it into player input.
 
 ## A finger moved on the look area or the fire button, in pixels.
 signal look_dragged(relative: Vector2)
 signal pause_pressed
+signal bag_pressed
 
-enum Role { NONE, STICK, LOOK, FIRE, JUMP, CROUCH, RELOAD, USE, PAUSE }
+enum Role { NONE, STICK, LOOK, FIRE, JUMP, CROUCH, RELOAD, USE, BAG, PAUSE }
 
 const LABELS: Dictionary[int, String] = {
 	Role.FIRE: "FIRE",
@@ -17,6 +18,7 @@ const LABELS: Dictionary[int, String] = {
 	Role.CROUCH: "CROUCH",
 	Role.RELOAD: "RELOAD",
 	Role.USE: "USE",
+	Role.BAG: "BAG",
 	Role.PAUSE: "II",
 }
 
@@ -83,6 +85,7 @@ func _buttons() -> Dictionary[int, Vector3]:
 		Role.CROUCH: Vector3(s.x - 330.0, s.y - 250.0, 44.0),
 		Role.RELOAD: Vector3(s.x - 180.0, s.y - 345.0, 40.0),
 		Role.USE: Vector3(s.x - 330.0, s.y - 390.0, 40.0),
+		Role.BAG: Vector3(s.x - 136.0, 56.0, 32.0),
 		Role.PAUSE: Vector3(s.x - 56.0, 56.0, 32.0),
 	}
 
@@ -108,6 +111,8 @@ func _press(index: int, at: Vector2) -> void:
 			reload = true
 		Role.USE:
 			use = true
+		Role.BAG:
+			bag_pressed.emit()
 		Role.PAUSE:
 			pause_pressed.emit()
 

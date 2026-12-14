@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_entry.gd" id="1_vvxyl"]
+[ext_resource type="Resource" path="res://src/items/data/crystal_shard.tres" id="2_0kd0f"]
+[ext_resource type="Resource" path="res://src/items/data/bandage_roll.tres" id="3_1ym3s"]
+[ext_resource type="Resource" path="res://src/items/data/satchel.tres" id="4_f787u"]
+[ext_resource type="Resource" path="res://src/items/data/etched_wafer.tres" id="5_fr35h"]
+[ext_resource type="Script" path="res://src/loot/loot_table.gd" id="6_k4qgv"]
+
+[sub_resource type="Resource" id="Resource_x7d38"]
+script = ExtResource("1_vvxyl")
+item = ExtResource("2_0kd0f")
+weight = 5.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_dogip"]
+script = ExtResource("1_vvxyl")
+item = ExtResource("3_1ym3s")
+weight = 3.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_dx68p"]
+script = ExtResource("1_vvxyl")
+item = ExtResource("4_f787u")
+
+[sub_resource type="Resource" id="Resource_j313p"]
+script = ExtResource("1_vvxyl")
+item = ExtResource("5_fr35h")
+
+[resource]
+script = ExtResource("6_k4qgv")
+entries = Array[ExtResource("1_vvxyl")]([SubResource("Resource_x7d38"), SubResource("Resource_dogip"), SubResource("Resource_dx68p"), SubResource("Resource_j313p")])
+max_finds = 2
+empty_chance = 0.2

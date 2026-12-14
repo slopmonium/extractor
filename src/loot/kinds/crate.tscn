@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_container.gd" id="1_npubq"]
+[ext_resource type="Resource" path="res://src/loot/tables/crate.tres" id="2_gtm0i"]
+
+[node name="Crate" type="Node3D" unique_id=1533164348]
+script = ExtResource("1_npubq")
+table = ExtResource("2_gtm0i")
+size = Vector3(1, 0.8, 1)
+color = Color(0.45, 0.36, 0.26, 1)

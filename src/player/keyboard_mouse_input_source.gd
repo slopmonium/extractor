@@ -6,6 +6,8 @@ extends LocalInputSource
 # Fire only once the button has been seen released while active, so the click
 # that captures the mouse doesn't also shoot.
 var _fire_armed := false
+# Likewise interact, so the key that closed a panel doesn't open it again.
+var _interact_armed := false
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -18,13 +20,17 @@ func sample() -> PlayerInputFrame:
 	var frame := super.sample()
 	if not _is_active():
 		_fire_armed = false
+		_interact_armed = false
 		return frame
 	frame.move = Input.get_vector(&"move_left", &"move_right", &"move_back", &"move_forward")
 	frame.jump = Input.is_action_pressed(&"jump")
 	frame.sprint = Input.is_action_pressed(&"sprint")
 	frame.crouch = Input.is_action_pressed(&"crouch")
 	frame.reload = Input.is_action_pressed(&"reload")
-	frame.interact = Input.is_action_pressed(&"interact")
+	var interact_held := Input.is_action_pressed(&"interact")
+	if not interact_held:
+		_interact_armed = true
+	frame.interact = interact_held and _interact_armed
 	var fire_held := Input.is_action_pressed(&"fire")
 	if not fire_held:
 		_fire_armed = true

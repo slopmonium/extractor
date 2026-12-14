@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_container.gd" id="1_xhhed"]
+[ext_resource type="Resource" path="res://src/loot/tables/weapon_case.tres" id="2_i2j4t"]
+
+[node name="WeaponCase" type="Node3D" unique_id=260193753]
+script = ExtResource("1_xhhed")
+table = ExtResource("2_i2j4t")
+title = "Weapon case"
+search_time = 0.9
+size = Vector3(1.2, 0.5, 0.6)
+color = Color(0.3, 0.36, 0.25, 1)

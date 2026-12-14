@@ -1,7 +1,8 @@
 class_name LobbyMemberRow
 extends PanelContainer
 ## One member of the lobby's party: avatar, name, a crown for the host, and
-## badges for their last raid's outcome and whether they are ready.
+## badges for their last raid's outcome (and what they brought out) and
+## whether they are ready.
 
 const CROWN := preload("res://assets/icons/crown.svg")
 
@@ -44,7 +45,8 @@ func _init() -> void:
 	row.add_child(_ready)
 
 
-func show_member(display_name: String, is_host: bool, is_you: bool, ready: bool, outcome: Raid.Outcome) -> void:
+## haul: marks brought out of the last raid; below 0 when unknown.
+func show_member(display_name: String, is_host: bool, is_you: bool, ready: bool, outcome: Raid.Outcome, haul := -1) -> void:
 	_avatar.display_name = display_name
 	_avatar.ring = ArcanePalette.tint(ArcanePalette.PRIMARY, 0.6) if is_host else ArcanePalette.BORDER
 	_name.text = display_name
@@ -56,7 +58,10 @@ func show_member(display_name: String, is_host: bool, is_you: bool, ready: bool,
 	_role.text = " · ".join(roles)
 
 	_outcome.visible = outcome != Raid.Outcome.NONE
-	_outcome.text = "Extracted" if outcome == Raid.Outcome.EXTRACTED else "Left behind"
+	if outcome == Raid.Outcome.EXTRACTED:
+		_outcome.text = "Extracted · %d marks" % haul if haul >= 0 else "Extracted"
+	else:
+		_outcome.text = "Left behind"
 	_outcome.tone = ArcanePalette.SUCCESS if outcome == Raid.Outcome.EXTRACTED else ArcanePalette.HEALTH
 
 	_ready.visible = not is_host

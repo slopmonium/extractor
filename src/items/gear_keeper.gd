@@ -6,6 +6,8 @@ extends Node
 ## screens: RaidStakes and the loadout screen call it.
 
 signal changed
+## The kit came out of a raid, worth this many marks.
+signal kept(value: int)
 
 @export var catalog: ItemCatalog
 
@@ -71,10 +73,12 @@ func stake() -> void:
 
 ## Came out: what was carried goes into the stash, worn gear stays on.
 func keep() -> void:
+	var value := stash.kit.value()
 	stash.at_risk = false
 	for index in stash.kit.capacity():
 		stash.add(stash.kit.take_carried(index))
 	_settle()
+	kept.emit(value)
 
 
 ## Didn't come out: everything in the kit is gone.

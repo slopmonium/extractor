@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_container.gd" id="1_d484i"]
+[ext_resource type="Resource" path="res://src/loot/tables/server_rack.tres" id="2_qywal"]
+
+[node name="ServerRack" type="Node3D" unique_id=333096346]
+script = ExtResource("1_d484i")
+table = ExtResource("2_qywal")
+title = "Server rack"
+search_time = 0.9
+size = Vector3(0.7, 2, 0.9)
+color = Color(0.18, 0.2, 0.24, 1)

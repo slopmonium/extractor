@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_container.gd" id="1_vo4ue"]
+[ext_resource type="Resource" path="res://src/loot/tables/conveyor_bin.tres" id="2_h7bsd"]
+
+[node name="ConveyorBin" type="Node3D" unique_id=25885457]
+script = ExtResource("1_vo4ue")
+table = ExtResource("2_h7bsd")
+title = "Conveyor bin"
+size = Vector3(1.2, 0.7, 0.9)
+color = Color(0.55, 0.5, 0.3, 1)

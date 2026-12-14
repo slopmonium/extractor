@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_entry.gd" id="1_wvtfb"]
+[ext_resource type="Resource" path="res://src/items/data/lantern_fragment.tres" id="2_1ekyy"]
+[ext_resource type="Resource" path="res://src/items/data/corvane_signet.tres" id="3_wynq3"]
+[ext_resource type="Resource" path="res://src/items/data/firmware_drive.tres" id="4_aq3vs"]
+[ext_resource type="Script" path="res://src/loot/loot_table.gd" id="5_iyr5d"]
+
+[sub_resource type="Resource" id="Resource_4qpv7"]
+script = ExtResource("1_wvtfb")
+item = ExtResource("2_1ekyy")
+weight = 3.0
+
+[sub_resource type="Resource" id="Resource_e3lqc"]
+script = ExtResource("1_wvtfb")
+item = ExtResource("3_wynq3")
+
+[sub_resource type="Resource" id="Resource_4gov0"]
+script = ExtResource("1_wvtfb")
+item = ExtResource("4_aq3vs")
+
+[resource]
+script = ExtResource("5_iyr5d")
+entries = Array[ExtResource("1_wvtfb")]([SubResource("Resource_4qpv7"), SubResource("Resource_e3lqc"), SubResource("Resource_4gov0")])
+max_finds = 1
+empty_chance = 0.2

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_entry.gd" id="1_xj0j3"]
+[ext_resource type="Resource" path="res://src/items/data/etched_wafer.tres" id="2_7pfxb"]
+[ext_resource type="Resource" path="res://src/items/data/crystal_shard.tres" id="3_78hnn"]
+[ext_resource type="Resource" path="res://src/items/data/firmware_drive.tres" id="4_w0qxn"]
+[ext_resource type="Script" path="res://src/loot/loot_table.gd" id="5_88i2v"]
+
+[sub_resource type="Resource" id="Resource_l8kat"]
+script = ExtResource("1_xj0j3")
+item = ExtResource("2_7pfxb")
+weight = 4.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_4dvi5"]
+script = ExtResource("1_xj0j3")
+item = ExtResource("3_78hnn")
+weight = 4.0
+min_count = 2
+max_count = 4
+
+[sub_resource type="Resource" id="Resource_oaiwn"]
+script = ExtResource("1_xj0j3")
+item = ExtResource("4_w0qxn")
+
+[resource]
+script = ExtResource("5_88i2v")
+entries = Array[ExtResource("1_xj0j3")]([SubResource("Resource_l8kat"), SubResource("Resource_4dvi5"), SubResource("Resource_oaiwn")])
+max_finds = 2

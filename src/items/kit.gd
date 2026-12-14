@@ -84,6 +84,17 @@ func carry(stack: ItemStack) -> void:
 	changed.emit()
 
 
+## Whether carry() would take any of stack.
+func has_room_for(stack: ItemStack) -> bool:
+	return _carried.any(func(slot: ItemStack) -> bool:
+		return slot == null or (slot.definition == stack.definition and slot.room() > 0))
+
+
+## Carry slots in use.
+func used_slots() -> int:
+	return _carried.size() - _carried.count(null)
+
+
 func take_carried(index: int) -> ItemStack:
 	var stack := carried_at(index)
 	if stack != null:

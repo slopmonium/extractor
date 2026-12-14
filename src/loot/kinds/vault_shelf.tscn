@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_container.gd" id="1_tfgl1"]
+[ext_resource type="Resource" path="res://src/loot/tables/vault_shelf.tres" id="2_q6025"]
+
+[node name="VaultShelf" type="Node3D" unique_id=473370890]
+script = ExtResource("1_tfgl1")
+table = ExtResource("2_q6025")
+title = "Vault shelf"
+search_time = 0.9
+size = Vector3(1.4, 2, 0.5)
+color = Color(0.5, 0.52, 0.56, 1)

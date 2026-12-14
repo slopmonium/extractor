@@ -25,6 +25,8 @@
 [ext_resource type="Resource" path="res://src/items/catalog.tres" id="24_catalog"]
 [ext_resource type="Script" path="res://src/raid/raid_stakes.gd" id="25_stakes"]
 [ext_resource type="PackedScene" path="res://src/ui/screens/loadout_screen.tscn" id="26_loadout"]
+[ext_resource type="PackedScene" path="res://src/ui/screens/loot_screen.tscn" id="27_loot"]
+[ext_resource type="Script" path="res://src/raid/raid_hauls.gd" id="28_hauls"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -59,6 +61,10 @@ script = ExtResource("25_stakes")
 raid = NodePath("../Raid")
 keeper = NodePath("../GearKeeper")
 
+[node name="RaidHauls" type="Node" parent="." node_paths=PackedStringArray("raid")]
+script = ExtResource("28_hauls")
+raid = NodePath("../Raid")
+
 [node name="InputModeTracker" type="Node" parent="."]
 script = ExtResource("8_tracker")
 
@@ -74,12 +80,13 @@ touch_controls = NodePath("../UI/TouchControls")
 [node name="MobileRendering" type="Node" parent="."]
 script = ExtResource("12_mobile")
 
-[node name="ScreenRouter" type="Node" parent="." node_paths=PackedStringArray("main_menu", "lobby", "loadout", "pause_menu", "raid_views")]
+[node name="ScreenRouter" type="Node" parent="." node_paths=PackedStringArray("main_menu", "lobby", "loadout", "pause_menu", "loot", "raid_views")]
 script = ExtResource("18_router")
 main_menu = NodePath("../UI/MainMenuScreen")
 lobby = NodePath("../UI/LobbyScreen")
 loadout = NodePath("../UI/LoadoutScreen")
 pause_menu = NodePath("../UI/PauseMenu")
+loot = NodePath("../UI/LootScreen")
 raid_views = [NodePath("../UI/Hud"), NodePath("../UI/RaidHud")]
 
 [node name="UI" type="CanvasLayer" parent="."]
@@ -97,6 +104,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("10_touch")
+
+[node name="LootScreen" parent="UI" instance=ExtResource("27_loot")]
+visible = false
 
 [node name="LobbyScreen" parent="UI" instance=ExtResource("19_lobby_screen")]
 

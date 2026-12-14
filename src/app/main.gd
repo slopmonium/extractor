@@ -16,6 +16,7 @@ var _map: GameMap
 @onready var _roster: RaidRoster = $RaidRoster
 @onready var _lobby: Lobby = $Lobby
 @onready var _gear: GearKeeper = $GearKeeper
+@onready var _hauls: RaidHauls = $RaidHauls
 @onready var _steam: SteamPlatform = $SteamPlatform
 @onready var _controls: PlayerControls = $PlayerControls
 @onready var _mode_tracker: InputModeTracker = $InputModeTracker
@@ -26,6 +27,7 @@ var _map: GameMap
 @onready var _main_menu: MainMenuScreen = $UI/MainMenuScreen
 @onready var _lobby_screen: LobbyScreen = $UI/LobbyScreen
 @onready var _loadout_screen: LoadoutScreen = $UI/LoadoutScreen
+@onready var _loot_screen: LootScreen = $UI/LootScreen
 @onready var _pause_menu: PauseMenu = $UI/PauseMenu
 @onready var _settings: SettingsDialog = $UI/SettingsDialog
 @onready var _orientation_guard: OrientationGuard = $UI/OrientationGuard
@@ -79,6 +81,7 @@ func _connect_menus() -> void:
 	_lobby_screen.leave_requested.connect(_leave)
 	_lobby_screen.settings_requested.connect(_settings.show)
 	_lobby_screen.bind_gear(_gear)
+	_lobby_screen.bind_hauls(_hauls)
 	_lobby_screen.loadout_requested.connect(func() -> void: _router.loadout_open = true)
 	_loadout_screen.bind(_gear)
 	_loadout_screen.closed.connect(func() -> void: _router.loadout_open = false)
@@ -86,6 +89,8 @@ func _connect_menus() -> void:
 	_pause_menu.settings_requested.connect(_settings.show)
 	_pause_menu.leave_requested.connect(_leave)
 	_settings.sensitivity_changed.connect(_set_sensitivity)
+	_controls.bag_requested.connect(_open_loot.bind(null))
+	_loot_screen.closed.connect(_on_loot_closed)
 	_controls.play_started.connect(func() -> void: _router.playing = true)
 	_controls.play_stopped.connect(func() -> void: _router.playing = false)
 	_orientation_guard.blocked_changed.connect(_on_orientation_blocked)
@@ -94,10 +99,13 @@ func _connect_menus() -> void:
 func _connect_raid() -> void:
 	_spawner.player_spawned.connect(_on_player_spawned)
 	_raid.ended.connect(_lobby.reset_ready)
+	_gear.kept.connect(_hauls.report)
 	_raid_hud.raid = _raid
 	for zone: ExtractionZone in get_tree().get_nodes_in_group(&"extraction_zones"):
 		zone.completed.connect(func(_player: Player) -> void: _raid.request_extraction())
 		zone.progress_changed.connect(_raid_hud.show_extraction_progress)
+	for container: LootContainer in get_tree().get_nodes_in_group(LootContainer.GROUP):
+		container.opened.connect(_open_loot)
 
 
 ## Leaves any session for this one; the lobby shows once it has started.
@@ -130,6 +138,7 @@ func _leave() -> void:
 	_lobby.clear()
 	_net_debug.session = null
 	_router.loadout_open = false
+	_router.looting = false
 	_router.in_party = false
 	_main_menu.set_busy(false)
 
@@ -175,8 +184,26 @@ func _on_player_spawned(player: Player, is_local: bool) -> void:
 	_controls.play()
 
 
+## Shows this player's bag, beside container when one was opened. The
+## player stands still until it closes.
+func _open_loot(container: LootContainer) -> void:
+	if not _router.in_raid:
+		return
+	_loot_screen.open(_gear.kit(), container)
+	_router.looting = true
+	_controls.stop()
+
+
+func _on_loot_closed() -> void:
+	if _router.looting:
+		_router.looting = false
+		_controls.play()
+
+
 ## Back to the lobby (extracted, or the raid is over): watch the map.
 func _on_local_player_left() -> void:
+	_router.looting = false
+	_loot_screen.close()
 	_router.in_raid = false
 	_controls.stop()
 	_map.overview_camera.make_current()

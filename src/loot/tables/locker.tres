@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/loot/loot_entry.gd" id="1_1foas"]
+[ext_resource type="Resource" path="res://src/items/data/bandage_roll.tres" id="2_7alf8"]
+[ext_resource type="Resource" path="res://src/items/data/ward_salve.tres" id="3_rlw7k"]
+[ext_resource type="Resource" path="res://src/items/data/shift_vest.tres" id="4_6gior"]
+[ext_resource type="Resource" path="res://src/items/data/satchel.tres" id="5_fqf7e"]
+[ext_resource type="Resource" path="res://src/items/data/hauler_pack.tres" id="6_f7nil"]
+[ext_resource type="Resource" path="res://src/items/data/warden_coat.tres" id="7_acxkn"]
+[ext_resource type="Resource" path="res://src/items/data/etched_wafer.tres" id="8_h0s4k"]
+[ext_resource type="Resource" path="res://src/items/data/choir_phone.tres" id="9_fug1o"]
+[ext_resource type="Script" path="res://src/loot/loot_table.gd" id="10_evc0y"]
+
+[sub_resource type="Resource" id="Resource_5w8u4"]
+script = ExtResource("1_1foas")
+item = ExtResource("2_7alf8")
+weight = 4.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_mroop"]
+script = ExtResource("1_1foas")
+item = ExtResource("3_rlw7k")
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_pm4rp"]
+script = ExtResource("1_1foas")
+item = ExtResource("4_6gior")
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_fu08y"]
+script = ExtResource("1_1foas")
+item = ExtResource("5_fqf7e")
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_4qtda"]
+script = ExtResource("1_1foas")
+item = ExtResource("6_f7nil")
+
+[sub_resource type="Resource" id="Resource_45t26"]
+script = ExtResource("1_1foas")
+item = ExtResource("7_acxkn")
+
+[sub_resource type="Resource" id="Resource_p5e31"]
+script = ExtResource("1_1foas")
+item = ExtResource("8_h0s4k")
+
+[sub_resource type="Resource" id="Resource_0tu4b"]
+script = ExtResource("1_1foas")
+item = ExtResource("9_fug1o")
+
+[resource]
+script = ExtResource("10_evc0y")
+entries = Array[ExtResource("1_1foas")]([SubResource("Resource_5w8u4"), SubResource("Resource_mroop"), SubResource("Resource_pm4rp"), SubResource("Resource_fu08y"), SubResource("Resource_4qtda"), SubResource("Resource_45t26"), SubResource("Resource_p5e31"), SubResource("Resource_0tu4b")])
