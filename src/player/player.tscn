@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://src/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://src/player/player_motor.gd" id="2_motor"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://src/combat/hitscan_weapon.gd" id="5_weapon"]
 [ext_resource type="Script" path="res://src/combat/view_model.gd" id="6_view_model"]
 [ext_resource type="Script" path="res://src/combat/impact_spawner.gd" id="7_impacts"]
+[ext_resource type="Script" path="res://src/player/first_person_camera.gd" id="8_camera"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 resource_local_to_scene = true
@@ -57,9 +58,13 @@ mesh = SubResource("CapsuleMesh_body")
 [node name="Head" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Head"]
+[node name="Camera3D" type="Camera3D" parent="Head" node_paths=PackedStringArray("eye")]
+physics_interpolation_mode = 2
+top_level = true
 fov = 80.0
 near = 0.03
+script = ExtResource("8_camera")
+eye = NodePath("..")
 
 [node name="ViewModel" type="Node3D" parent="Head/Camera3D" node_paths=PackedStringArray("weapon", "muzzle_flash")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.19, -0.38)
@@ -99,9 +104,10 @@ script = ExtResource("4_health")
 
 [node name="Weapon" type="Node" parent="." node_paths=PackedStringArray("aim", "shooter")]
 script = ExtResource("5_weapon")
-aim = NodePath("../Head/Camera3D")
+aim = NodePath("../Head")
 shooter = NodePath("..")
 
 [node name="ImpactSpawner" type="Node3D" parent="." node_paths=PackedStringArray("weapon")]
+physics_interpolation_mode = 2
 script = ExtResource("7_impacts")
 weapon = NodePath("../Weapon")

@@ -3,8 +3,8 @@ extends Node
 ## Where a player's intent comes from. This base class is an idle player:
 ## it never moves and keeps looking where it was told to.
 ##
-## Subclasses: LocalInputSource (this machine's keyboard and mouse). A remote
-## source, fed by the network, goes here next.
+## Subclasses: LocalInputSource (this machine's keyboard, mouse or touch
+## screen). A remote source, fed by the network, goes here next.
 
 ## How far the view can tilt up or down.
 const PITCH_LIMIT := deg_to_rad(89.0)

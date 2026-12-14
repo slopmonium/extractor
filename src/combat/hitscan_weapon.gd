@@ -12,7 +12,8 @@ signal ammo_changed(in_magazine: int, magazine_size: int)
 signal reload_started(duration: float)
 signal reload_finished
 
-## Shots start here and travel along its -Z axis (the camera).
+## Shots start here and travel along its -Z axis: the head, as simulated
+## on physics ticks (not the camera, which is presentation only).
 @export var aim: Node3D
 ## Excluded from the shot, so it can't hit itself.
 @export var shooter: CollisionObject3D

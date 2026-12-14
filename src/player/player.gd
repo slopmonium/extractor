@@ -16,14 +16,17 @@ var input_source: PlayerInputSource
 @onready var look: PlayerLook = $Look
 @onready var health: Health = $Health
 @onready var weapon: HitscanWeapon = $Weapon
-@onready var camera: Camera3D = $Head/Camera3D
+@onready var camera: FirstPersonCamera = $Head/Camera3D
 @onready var view_model: Node3D = $Head/Camera3D/ViewModel
 @onready var body_mesh: GeometryInstance3D = $BodyMesh
 
 
-## Sets where this player's intent comes from. The source becomes a child.
+## Sets where this player's intent comes from, keeping the current view
+## direction. The source becomes a child; the previous one is freed.
 func set_input_source(source: PlayerInputSource) -> void:
 	if input_source != null:
+		var view := input_source.view_angles()
+		source.set_view(view.x, view.y)
 		input_source.queue_free()
 	input_source = source
 	add_child(source)
@@ -45,6 +48,8 @@ func respawn(at: Transform3D) -> void:
 	motor.reset()
 	weapon.reset()
 	health.reset()
+	# A teleport: don't smooth the jump from the old position.
+	reset_physics_interpolation()
 
 
 func _ready() -> void:
@@ -54,7 +59,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	look.apply(input_source.view_angles())
+	if camera.current:
+		camera.show_view(input_source.view_angles())
 
 
 func _physics_process(delta: float) -> void:

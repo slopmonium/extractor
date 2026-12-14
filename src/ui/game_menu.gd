@@ -8,10 +8,14 @@ signal play_requested
 signal quit_requested
 signal sensitivity_changed(value: float)
 
+const KEYBOARD_HINT := "WASD move · Space jump · Shift sprint · Ctrl/C crouch\nLeft click fire · R reload · Esc menu"
+const TOUCH_HINT := "Left thumb moves (push up fully to sprint)\nDrag on the right to look · Drag on FIRE to aim while firing"
+
 @onready var _play_button: Button = %PlayButton
 @onready var _quit_button: Button = %QuitButton
 @onready var _sensitivity: HSlider = %Sensitivity
 @onready var _sensitivity_value: Label = %SensitivityValue
+@onready var _controls_hint: Label = %ControlsHint
 
 
 func _ready() -> void:
@@ -26,6 +30,11 @@ func _ready() -> void:
 func set_sensitivity(value: float) -> void:
 	_sensitivity.set_value_no_signal(value)
 	_sensitivity_value.text = "%.1f" % value
+
+
+## Explains the controls of the given InputModeTracker.Mode.
+func show_controls_for(mode: InputModeTracker.Mode) -> void:
+	_controls_hint.text = TOUCH_HINT if mode == InputModeTracker.Mode.TOUCH else KEYBOARD_HINT
 
 
 func open() -> void:

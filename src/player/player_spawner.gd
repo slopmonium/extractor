@@ -16,14 +16,14 @@ var _players: Dictionary[int, Player] = {}
 var _next_spawn := 0
 
 
-## Spawns the player of peer_id. The local one reads this machine's input.
+## Spawns the player of peer_id, idle until something gives it an input
+## source. The local one gets this machine's camera.
 func spawn(peer_id: int, is_local: bool) -> Player:
 	if _players.has(peer_id):
 		return _players[peer_id]
 	var player: Player = player_scene.instantiate()
 	player.name = "Player%d" % peer_id
 	player.peer_id = peer_id
-	player.set_input_source(LocalInputSource.new() if is_local else PlayerInputSource.new())
 	players_root.add_child(player)
 	if is_local:
 		player.make_local()

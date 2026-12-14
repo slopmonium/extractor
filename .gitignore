@@ -4,4 +4,6 @@
 *.translation
 export_credentials.cfg
 /build/templates/
-/dist/
+/dist/*
+# Keeps Godot from importing exported builds into the project.
+!/dist/.gdignore

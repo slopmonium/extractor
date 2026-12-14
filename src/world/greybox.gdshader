@@ -26,5 +26,6 @@ void fragment() {
 	vec3 n = abs(world_normal);
 	vec2 uv = n.y > max(n.x, n.z) ? world_position.xz : (n.x > n.z ? world_position.zy : world_position.xy);
 	ALBEDO = mix(albedo.rgb, line_color.rgb, grid(uv) * line_color.a);
-	ROUGHNESS = 0.9;
+	ROUGHNESS = 1.0;
+	SPECULAR = 0.1;
 }

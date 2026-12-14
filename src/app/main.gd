@@ -8,29 +8,28 @@ const SENSITIVITY_SCALE := 0.001
 @export var sensitivity := 2.5
 
 var _session: Session
-var _local_input: LocalInputSource
 
 @onready var _spawner: PlayerSpawner = $PlayerSpawner
+@onready var _controls: PlayerControls = $PlayerControls
+@onready var _mode_tracker: InputModeTracker = $InputModeTracker
 @onready var _hud: Hud = $UI/Hud
 @onready var _menu: GameMenu = $UI/GameMenu
-@onready var _mouse: MouseCapture = $MouseCapture
+@onready var _orientation_guard: OrientationGuard = $UI/OrientationGuard
 
 
 func _ready() -> void:
 	_menu.set_sensitivity(sensitivity)
-	_menu.play_requested.connect(_mouse.capture)
+	_set_sensitivity(sensitivity)
+	_menu.show_controls_for(_mode_tracker.mode)
+	_mode_tracker.mode_changed.connect(_menu.show_controls_for)
+	_menu.play_requested.connect(_controls.play)
 	_menu.quit_requested.connect(get_tree().quit)
 	_menu.sensitivity_changed.connect(_set_sensitivity)
-	_mouse.captured.connect(_menu.close)
-	_mouse.released.connect(_menu.open)
+	_controls.play_started.connect(_menu.close)
+	_controls.play_stopped.connect(_menu.open)
+	_orientation_guard.blocked_changed.connect(_on_orientation_blocked)
 	_spawner.player_spawned.connect(_on_player_spawned)
 	_start_session(SessionFactory.from_arguments(OS.get_cmdline_user_args()))
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"menu") and _mouse.is_captured:
-		_mouse.release()
-		get_viewport().set_input_as_handled()
 
 
 func _start_session(session: Session) -> void:
@@ -50,23 +49,24 @@ func _on_peer_joined(peer_id: int) -> void:
 
 
 func _on_player_spawned(player: Player, is_local: bool) -> void:
-	if not is_local:
-		return
-	_local_input = player.input_source as LocalInputSource
-	_set_sensitivity(sensitivity)
-	_hud.bind(player.health, player.weapon)
+	if is_local:
+		_controls.attach(player)
+		_hud.bind(player.health, player.weapon)
 
 
 func _set_sensitivity(value: float) -> void:
 	sensitivity = value
-	if _local_input != null:
-		_local_input.mouse_sensitivity = value * SENSITIVITY_SCALE
+	_controls.look_sensitivity = value * SENSITIVITY_SCALE
+
+
+func _on_orientation_blocked(blocked: bool) -> void:
+	if blocked:
+		_controls.stop()
 
 
 func _on_session_failed(reason: String) -> void:
 	push_warning("%s. Playing offline instead." % reason)
 	_spawner.despawn_all()
-	_local_input = null
 	var old := _session
 	old.stop()
 	remove_child(old)
