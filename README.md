@@ -185,6 +185,13 @@ godot --headless --path . --script res://build/build_theme.gd
 Fonts are under the SIL Open Font License and icons are from Lucide (ISC):
 see `assets/fonts` and `assets/icons`.
 
+## Maps
+
+The playable map today is a greybox test range (`src/world/test_map.tscn`).
+The first real map, Foundry 7, is being designed in
+[docs/maps/foundry-7](docs/maps/foundry-7/README.md): its story, rooms, floor
+plans and the decisions still open.
+
 ## Building and releasing
 
 GitHub Actions builds everything: see [docs/building.md](docs/building.md).
