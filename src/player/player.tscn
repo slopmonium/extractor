@@ -1,0 +1,107 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://src/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://src/player/player_motor.gd" id="2_motor"]
+[ext_resource type="Script" path="res://src/player/player_look.gd" id="3_look"]
+[ext_resource type="Script" path="res://src/combat/health.gd" id="4_health"]
+[ext_resource type="Script" path="res://src/combat/hitscan_weapon.gd" id="5_weapon"]
+[ext_resource type="Script" path="res://src/combat/view_model.gd" id="6_view_model"]
+[ext_resource type="Script" path="res://src/combat/impact_spawner.gd" id="7_impacts"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+resource_local_to_scene = true
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.25, 0.45, 0.75, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+material = SubResource("StandardMaterial3D_body")
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gun"]
+albedo_color = Color(0.12, 0.13, 0.15, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_gun"]
+material = SubResource("StandardMaterial3D_gun")
+size = Vector3(0.07, 0.1, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flash"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 0.35, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_flash"]
+material = SubResource("StandardMaterial3D_flash")
+radius = 0.04
+height = 0.08
+radial_segments = 8
+rings = 4
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 7
+floor_snap_length = 0.3
+script = ExtResource("1_player")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+fov = 80.0
+near = 0.03
+
+[node name="ViewModel" type="Node3D" parent="Head/Camera3D" node_paths=PackedStringArray("weapon", "muzzle_flash")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.19, -0.38)
+script = ExtResource("6_view_model")
+weapon = NodePath("../../../Weapon")
+muzzle_flash = NodePath("MuzzleFlash")
+
+[node name="Gun" type="MeshInstance3D" parent="Head/Camera3D/ViewModel"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_gun")
+
+[node name="MuzzleFlash" type="Node3D" parent="Head/Camera3D/ViewModel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -0.26)
+
+[node name="Glow" type="MeshInstance3D" parent="Head/Camera3D/ViewModel/MuzzleFlash"]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_flash")
+
+[node name="Light" type="OmniLight3D" parent="Head/Camera3D/ViewModel/MuzzleFlash"]
+light_color = Color(1, 0.8, 0.45, 1)
+light_energy = 2.0
+omni_range = 4.0
+
+[node name="Motor" type="Node" parent="." node_paths=PackedStringArray("body", "collision", "head")]
+script = ExtResource("2_motor")
+body = NodePath("..")
+collision = NodePath("../Collision")
+head = NodePath("../Head")
+
+[node name="Look" type="Node" parent="." node_paths=PackedStringArray("body", "head")]
+script = ExtResource("3_look")
+body = NodePath("..")
+head = NodePath("../Head")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_health")
+
+[node name="Weapon" type="Node" parent="." node_paths=PackedStringArray("aim", "shooter")]
+script = ExtResource("5_weapon")
+aim = NodePath("../Head/Camera3D")
+shooter = NodePath("..")
+
+[node name="ImpactSpawner" type="Node3D" parent="." node_paths=PackedStringArray("weapon")]
+script = ExtResource("7_impacts")
+weapon = NodePath("../Weapon")

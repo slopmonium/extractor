@@ -1,0 +1,233 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://src/world/greybox_block.gd" id="1_block"]
+[ext_resource type="PackedScene" path="res://src/world/target_dummy.tscn" id="2_dummy"]
+[ext_resource type="Script" path="res://src/world/kill_volume.gd" id="3_kill"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.32, 0.47, 0.68, 1)
+sky_horizon_color = Color(0.68, 0.72, 0.76, 1)
+ground_bottom_color = Color(0.2, 0.2, 0.22, 1)
+ground_horizon_color = Color(0.68, 0.72, 0.76, 1)
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kill"]
+size = Vector3(400, 10, 400)
+
+[node name="TestMap" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_world")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9599, -0.6109, 0)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Geometry" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Geometry"]
+position = Vector3(0, -0.5, 0)
+script = ExtResource("1_block")
+size = Vector3(60, 1, 60)
+color = Color(0.55, 0.57, 0.6, 1)
+
+[node name="WallNorth" type="StaticBody3D" parent="Geometry"]
+position = Vector3(0, 2, -30.5)
+script = ExtResource("1_block")
+size = Vector3(62, 4, 1)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="WallSouth" type="StaticBody3D" parent="Geometry"]
+position = Vector3(0, 2, 30.5)
+script = ExtResource("1_block")
+size = Vector3(62, 4, 1)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="WallWest" type="StaticBody3D" parent="Geometry"]
+position = Vector3(-30.5, 2, 0)
+script = ExtResource("1_block")
+size = Vector3(1, 4, 60)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="WallEast" type="StaticBody3D" parent="Geometry"]
+position = Vector3(30.5, 2, 0)
+script = ExtResource("1_block")
+size = Vector3(1, 4, 60)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="Platform" type="StaticBody3D" parent="Geometry"]
+position = Vector3(18, 1.5, -18)
+script = ExtResource("1_block")
+size = Vector3(10, 3, 10)
+color = Color(0.5, 0.55, 0.62, 1)
+
+[node name="Ramp" type="StaticBody3D" parent="Geometry"]
+position = Vector3(18, 1.233, -9)
+rotation = Vector3(0.3588, 0, 0)
+script = ExtResource("1_block")
+size = Vector3(4, 0.5, 8.544)
+color = Color(0.6, 0.5, 0.45, 1)
+
+[node name="Crate1" type="StaticBody3D" parent="Geometry"]
+position = Vector3(-6, 1, -6)
+script = ExtResource("1_block")
+size = Vector3(2, 2, 2)
+color = Color(0.72, 0.6, 0.42, 1)
+
+[node name="Crate2" type="StaticBody3D" parent="Geometry"]
+position = Vector3(-8, 1, -4)
+rotation = Vector3(0, 0.2618, 0)
+script = ExtResource("1_block")
+size = Vector3(2, 2, 2)
+color = Color(0.72, 0.6, 0.42, 1)
+
+[node name="Crate3" type="StaticBody3D" parent="Geometry"]
+position = Vector3(6, 1, 4)
+rotation = Vector3(0, 0.5236, 0)
+script = ExtResource("1_block")
+size = Vector3(2, 2, 2)
+color = Color(0.72, 0.6, 0.42, 1)
+
+[node name="Crate4" type="StaticBody3D" parent="Geometry"]
+position = Vector3(-16, 1, 10)
+script = ExtResource("1_block")
+size = Vector3(2, 2, 2)
+color = Color(0.72, 0.6, 0.42, 1)
+
+[node name="Crate5" type="StaticBody3D" parent="Geometry"]
+position = Vector3(12, 1, 18)
+rotation = Vector3(0, 0.2618, 0)
+script = ExtResource("1_block")
+size = Vector3(2, 2, 2)
+color = Color(0.72, 0.6, 0.42, 1)
+
+[node name="Crate6" type="StaticBody3D" parent="Geometry"]
+position = Vector3(-20, 1, -20)
+rotation = Vector3(0, 0.5236, 0)
+script = ExtResource("1_block")
+size = Vector3(2, 2, 2)
+color = Color(0.72, 0.6, 0.42, 1)
+
+[node name="Crate7" type="StaticBody3D" parent="Geometry"]
+position = Vector3(4, 1, -20)
+script = ExtResource("1_block")
+size = Vector3(2, 2, 2)
+color = Color(0.72, 0.6, 0.42, 1)
+
+[node name="Crate8" type="StaticBody3D" parent="Geometry"]
+position = Vector3(22, 1, 6)
+rotation = Vector3(0, 0.2618, 0)
+script = ExtResource("1_block")
+size = Vector3(2, 2, 2)
+color = Color(0.72, 0.6, 0.42, 1)
+
+[node name="Crate9" type="StaticBody3D" parent="Geometry"]
+position = Vector3(-4, 1, 14)
+rotation = Vector3(0, 0.5236, 0)
+script = ExtResource("1_block")
+size = Vector3(2, 2, 2)
+color = Color(0.72, 0.6, 0.42, 1)
+
+[node name="CrateStack" type="StaticBody3D" parent="Geometry"]
+position = Vector3(-6, 3, -6)
+rotation = Vector3(0, 0.5236, 0)
+script = ExtResource("1_block")
+size = Vector3(1.6, 2, 1.6)
+color = Color(0.72, 0.6, 0.42, 1)
+
+[node name="CoverWall1" type="StaticBody3D" parent="Geometry"]
+position = Vector3(0, 1.5, -4)
+script = ExtResource("1_block")
+size = Vector3(6, 3, 0.6)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="CoverWall2" type="StaticBody3D" parent="Geometry"]
+position = Vector3(-12, 1.5, 4)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("1_block")
+size = Vector3(6, 3, 0.6)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="CoverWall3" type="StaticBody3D" parent="Geometry"]
+position = Vector3(12, 1.5, -2)
+rotation = Vector3(0, 0.6109, 0)
+script = ExtResource("1_block")
+size = Vector3(8, 3, 0.6)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="CoverWall4" type="StaticBody3D" parent="Geometry"]
+position = Vector3(-18, 1.5, -10)
+rotation = Vector3(0, -0.5236, 0)
+script = ExtResource("1_block")
+size = Vector3(6, 3, 0.6)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="Pillar1" type="StaticBody3D" parent="Geometry"]
+position = Vector3(-24, 2, -24)
+script = ExtResource("1_block")
+size = Vector3(1.5, 4, 1.5)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="Pillar2" type="StaticBody3D" parent="Geometry"]
+position = Vector3(24, 2, 24)
+script = ExtResource("1_block")
+size = Vector3(1.5, 4, 1.5)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="Pillar3" type="StaticBody3D" parent="Geometry"]
+position = Vector3(-24, 2, 24)
+script = ExtResource("1_block")
+size = Vector3(1.5, 4, 1.5)
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="Targets" type="Node3D" parent="."]
+
+[node name="TargetDummy1" parent="Targets" instance=ExtResource("2_dummy")]
+position = Vector3(18, 3, -18)
+
+[node name="TargetDummy2" parent="Targets" instance=ExtResource("2_dummy")]
+position = Vector3(0, 0, -15)
+
+[node name="TargetDummy3" parent="Targets" instance=ExtResource("2_dummy")]
+position = Vector3(-12, 0, -8)
+
+[node name="TargetDummy4" parent="Targets" instance=ExtResource("2_dummy")]
+position = Vector3(-20, 0, 15)
+
+[node name="TargetDummy5" parent="Targets" instance=ExtResource("2_dummy")]
+position = Vector3(10, 0, 12)
+
+[node name="TargetDummy6" parent="Targets" instance=ExtResource("2_dummy")]
+position = Vector3(-24, 0, -14)
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="Spawn1" type="Marker3D" parent="SpawnPoints"]
+position = Vector3(0, 0.05, 24)
+
+[node name="Spawn2" type="Marker3D" parent="SpawnPoints"]
+position = Vector3(-24, 0.05, 20)
+rotation = Vector3(0, -0.7854, 0)
+
+[node name="Spawn3" type="Marker3D" parent="SpawnPoints"]
+position = Vector3(24, 0.05, 20)
+rotation = Vector3(0, 0.7854, 0)
+
+[node name="KillVolume" type="Area3D" parent="."]
+position = Vector3(0, -30, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3_kill")
+
+[node name="Shape" type="CollisionShape3D" parent="KillVolume"]
+shape = SubResource("BoxShape3D_kill")
