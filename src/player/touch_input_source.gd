@@ -24,6 +24,7 @@ func sample() -> PlayerInputFrame:
 	frame.fire = _controls.fire
 	frame.reload = _controls.reload
 	frame.interact = _controls.use
+	frame.use_med = _controls.med
 	return frame
 
 

@@ -17,7 +17,10 @@ static func of(item: ItemDefinition, how_many := 1) -> ItemStack:
 	return stack
 
 
+## What it is worth; worn items lose value as they wear.
 func value() -> int:
+	if definition.has_durability() and definition.max_durability() > 0.0:
+		return roundi(definition.value * count * durability / definition.max_durability())
 	return definition.value * count
 
 

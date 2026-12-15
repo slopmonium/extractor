@@ -10,6 +10,8 @@ const SENSITIVITY_SCALE := 0.001
 
 var _session: Session
 var _map: GameMap
+## The local player's meds, while they are in the world.
+var _meds: MedUser
 
 @onready var _spawner: PlayerSpawner = $PlayerSpawner
 @onready var _raid: Raid = $Raid
@@ -95,6 +97,7 @@ func _connect_menus() -> void:
 	_settings.sensitivity_changed.connect(_set_sensitivity)
 	_controls.bag_requested.connect(_open_loot.bind(null))
 	_loot_screen.closed.connect(_on_loot_closed)
+	_loot_screen.med_requested.connect(_use_med)
 	_spectate_view.next_requested.connect(_spectator.next)
 	_spectate_view.leave_requested.connect(_stop_spectating)
 	_spectator.target_changed.connect(_on_spectator_target_changed)
@@ -188,6 +191,8 @@ func _on_player_spawned(player: Player, is_local: bool) -> void:
 	_router.loadout_open = false
 	_controls.attach(player)
 	_hud.bind(player.health, player.weapon, player.interactor)
+	_hud.bind_gear(player.armor, player.meds)
+	_meds = player.meds
 	player.tree_exiting.connect(_on_local_player_left, CONNECT_ONE_SHOT)
 	player.health.died.connect(_loot_screen.close)
 	_router.in_raid = true
@@ -204,6 +209,17 @@ func _open_loot(container: LootContainer) -> void:
 	_controls.stop()
 
 
+## A med tapped in the bag: start it and get out of the way, or say why not.
+func _use_med(index: int) -> void:
+	if _meds == null:
+		return
+	var reason := _meds.start(index)
+	if reason.is_empty():
+		_loot_screen.close()
+	else:
+		_loot_screen.note(reason)
+
+
 func _on_loot_closed() -> void:
 	if _router.looting:
 		_router.looting = false
@@ -214,6 +230,7 @@ func _on_loot_closed() -> void:
 ## the others; otherwise (extracted, or the raid is over) back to the
 ## lobby, watching the map.
 func _on_local_player_left() -> void:
+	_meds = null
 	_router.looting = false
 	_loot_screen.close()
 	_router.in_raid = false

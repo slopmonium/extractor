@@ -14,6 +14,8 @@
 [ext_resource type="Script" path="res://src/player/interactor.gd" id="12_interactor"]
 [ext_resource type="Script" path="res://src/player/inventory.gd" id="13_inventory"]
 [ext_resource type="Script" path="res://src/player/loadout.gd" id="14_loadout"]
+[ext_resource type="Script" path="res://src/player/body_armor.gd" id="15_armor"]
+[ext_resource type="Script" path="res://src/player/med_user.gd" id="16_meds"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 resource_local_to_scene = true
@@ -140,6 +142,16 @@ script = ExtResource("13_inventory")
 script = ExtResource("14_loadout")
 inventory = NodePath("../Inventory")
 weapon = NodePath("../Weapon")
+
+[node name="Armor" type="Node" parent="." node_paths=PackedStringArray("inventory", "health")]
+script = ExtResource("15_armor")
+inventory = NodePath("../Inventory")
+health = NodePath("../Health")
+
+[node name="Meds" type="Node" parent="." node_paths=PackedStringArray("inventory", "health")]
+script = ExtResource("16_meds")
+inventory = NodePath("../Inventory")
+health = NodePath("../Health")
 
 [node name="HealthSync" type="Node" parent="." node_paths=PackedStringArray("health")]
 script = ExtResource("10_health_sync")

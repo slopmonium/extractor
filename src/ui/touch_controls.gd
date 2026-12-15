@@ -2,7 +2,7 @@ class_name TouchControls
 extends Control
 ## On-screen controls for touch screens: a floating stick on the left to
 ## move, dragging anywhere else to look, and buttons to fire (drag on it to
-## aim while firing), jump, crouch (toggle), reload, use, bag and pause. Draws itself
+## aim while firing), jump, crouch (toggle), reload, use, med, bag and pause. Draws itself
 ## and only reports state; TouchInputSource turns it into player input.
 
 ## A finger moved on the look area or the fire button, in pixels.
@@ -10,7 +10,7 @@ signal look_dragged(relative: Vector2)
 signal pause_pressed
 signal bag_pressed
 
-enum Role { NONE, STICK, LOOK, FIRE, JUMP, CROUCH, RELOAD, USE, BAG, PAUSE }
+enum Role { NONE, STICK, LOOK, FIRE, JUMP, CROUCH, RELOAD, USE, MED, BAG, PAUSE }
 
 const LABELS: Dictionary[int, String] = {
 	Role.FIRE: "FIRE",
@@ -18,6 +18,7 @@ const LABELS: Dictionary[int, String] = {
 	Role.CROUCH: "CROUCH",
 	Role.RELOAD: "RELOAD",
 	Role.USE: "USE",
+	Role.MED: "MED",
 	Role.BAG: "BAG",
 	Role.PAUSE: "II",
 }
@@ -39,6 +40,7 @@ var jump := false
 var crouch := false
 var reload := false
 var use := false
+var med := false
 
 # Touch index -> Role of each finger on the screen.
 var _touches: Dictionary[int, int] = {}
@@ -85,6 +87,7 @@ func _buttons() -> Dictionary[int, Vector3]:
 		Role.CROUCH: Vector3(s.x - 330.0, s.y - 250.0, 44.0),
 		Role.RELOAD: Vector3(s.x - 180.0, s.y - 345.0, 40.0),
 		Role.USE: Vector3(s.x - 330.0, s.y - 390.0, 40.0),
+		Role.MED: Vector3(s.x - 470.0, s.y - 330.0, 36.0),
 		Role.BAG: Vector3(s.x - 136.0, 56.0, 32.0),
 		Role.PAUSE: Vector3(s.x - 56.0, 56.0, 32.0),
 	}
@@ -111,6 +114,8 @@ func _press(index: int, at: Vector2) -> void:
 			reload = true
 		Role.USE:
 			use = true
+		Role.MED:
+			med = true
 		Role.BAG:
 			bag_pressed.emit()
 		Role.PAUSE:
@@ -146,6 +151,8 @@ func _release(index: int) -> void:
 			reload = false
 		Role.USE:
 			use = false
+		Role.MED:
+			med = false
 
 
 func _release_all() -> void:
@@ -158,6 +165,7 @@ func _release_all() -> void:
 	crouch = false
 	reload = false
 	use = false
+	med = false
 	queue_redraw()
 
 

@@ -16,6 +16,9 @@ signal damage_requested(amount: float)
 @export var max_health := 100.0
 
 var current := 0.0
+## Each takes an amount of damage and returns how much gets through, e.g.
+## armor taking its share. Run in order, on the authority only.
+var _filters: Array[Callable] = []
 var is_dead: bool:
 	get:
 		return current <= 0.0
@@ -43,8 +46,27 @@ func take_damage(amount: float) -> bool:
 	if not is_multiplayer_authority():
 		damage_requested.emit(amount)
 		return amount >= current
+	for filter in _filters:
+		amount = maxf(filter.call(amount), 0.0)
 	set_current(current - amount)
 	return is_dead
+
+
+## Has filter (float -> float) change all damage before it lands.
+func add_damage_filter(filter: Callable) -> void:
+	if not _filters.has(filter):
+		_filters.append(filter)
+
+
+func remove_damage_filter(filter: Callable) -> void:
+	_filters.erase(filter)
+
+
+## Adds hit points, up to the maximum; only on the authority.
+func heal(amount: float) -> void:
+	if is_dead or amount <= 0.0 or not is_multiplayer_authority():
+		return
+	set_current(current + amount)
 
 
 ## Sets the hit points, emitting what changed. Used by the authority, and on

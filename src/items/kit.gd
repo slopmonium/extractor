@@ -84,6 +84,25 @@ func carry(stack: ItemStack) -> void:
 	changed.emit()
 
 
+## Uses up one of item from the carried stacks, emptying the slot when it
+## was the last. Returns false when none is carried.
+func use_up(item: ItemDefinition) -> bool:
+	for index in _carried.size():
+		var stack := _carried[index]
+		if stack != null and stack.definition == item:
+			stack.count -= 1
+			if stack.count <= 0:
+				_carried[index] = null
+			changed.emit()
+			return true
+	return false
+
+
+## Tells listeners a stack in the kit changed in place, e.g. armor wore down.
+func touch() -> void:
+	changed.emit()
+
+
 ## Whether carry() would take any of stack.
 func has_room_for(stack: ItemStack) -> bool:
 	return _carried.any(func(slot: ItemStack) -> bool:

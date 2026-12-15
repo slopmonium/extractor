@@ -17,3 +17,5 @@ var crouch := false
 var fire := false
 var reload := false
 var interact := false
+## Held: start using a med, or stop using one (on the press, not the hold).
+var use_med := false

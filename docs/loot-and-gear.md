@@ -63,9 +63,16 @@ is empty. Going into a raid unarmed is allowed; the HUD says "No weapon".
 | Slot | Holds | Notes |
 |------|-------|-------|
 | Weapon | One weapon | Sets the gun's damage, fire rate, magazine and reload. Ammo stays unlimited for now. |
-| Armor | One armor | Takes a share of incoming damage until its durability runs out. |
+| Armor | One armor | Takes its share of each hit out of its durability; the rest reaches health. Worn out, it stays on but stops nothing. Its value falls with the durability it has left, and the wear is kept in the stash. |
 | Pack | One backpack | Adds carry slots. |
 | Carry | 4 slots, plus the pack's | Each slot holds one stack of one item. Found loot and meds go here. |
+
+**Using meds.** H (or MED on touch screens) starts the carried med that
+heals least, so bandages go before salves; tapping a med in the bag uses
+that one. A med takes its use time and heals only when done, never past
+full health. Meanwhile the player walks at 40% speed; firing, sprinting or
+pressing H again stops it and nothing is used up. At full health, or with
+no meds, the HUD says so.
 
 There are no headshots yet, so there is no helmet slot. One can be added
 when hits know where they landed.
@@ -189,7 +196,9 @@ upper rooms pay the most.
 airlock opens, an ember appears in the furnace cradle, worth more than
 anything else in the raid. It pulls players into the most exposed room at
 the most dangerous moment. Being per-player loot, every player can take
-their own.
+their own. The cradle in the middle of the furnace is cold ("The cradle is
+cold until the Bell tolls") until then; at the Toll every machine puts an
+ember in its own player's copy, and the announcement says so.
 
 ## Death and the end of a raid
 
@@ -213,8 +222,8 @@ their own.
   Foundry 7).
 
 Until there are enemies nothing in a raid hurts players (shots don't hit
-teammates), so armor and meds can only be tested on purpose (see
-[Stages](#stages)).
+teammates). The test range has a damage pad (10 a second while standing
+on it) to try armor and meds.
 
 ## How it fits the code
 
@@ -231,7 +240,11 @@ Each piece has one job; the arrows are the only links between them.
 | `GearKeeper` | Node in main | Applies the stash rules: wear, carry, put back, stake a kit, keep it, forfeit it, the starter carbine. Saves after every change. |
 | `RaidStakes` | Node in main | Watches the raid for this player: stakes the kit on entry, keeps it on extraction, forfeits it otherwise. |
 | `Inventory` | Node on the player | Holds the kit on the owner's machine. |
-| `Loadout` | Node on the player | Applies worn gear: weapon stats into `HitscanWeapon` (or an empty hand). Armor into `Health` comes in stage 4. |
+| `Loadout` | Node on the player | Applies worn gear: weapon stats into `HitscanWeapon` (or an empty hand). |
+| `BodyArmor` | Node on the player | A damage filter on `Health`: the worn armor takes its share of each hit and wears down. `Health` only knows it has filters. |
+| `MedUser` | Node on the player | Uses meds: the H key's press, the use time, the slow walk, cancelling, healing and using up one from the kit. |
+| `TollOffering` | Foundry 7 node | At a beat of the Toll, stocks a container (sealed until then) for this machine's player: the ember in the furnace cradle. |
+| `DamagePad` | Map node | Hurts the players standing on it, each on their own machine. On the test range. |
 | `LootEntry`, `LootTable` | Resource | A weighted line of a table; a table rolls a list of stacks from a random number generator. One table per kind of container (`src/loot/tables/`). |
 | `LootCache` | RefCounted | One player's copy of a container: what is still hidden, what was found, the search's progress, taking and putting back. |
 | `LootContainer` | Map node, a raid feature | Builds its box and the `Interactable` players aim at; rolls this player's copy when a raid they are in starts and drops it when it ends; searches while open. One scene per kind (`src/loot/kinds/`). |
@@ -240,11 +253,6 @@ Each piece has one job; the arrows are the only links between them.
 | `Spectator` | Camera in main | Follows a living raider over the shoulder for a player who is out, or shows the overview. `SpectateView` is the bar over it. |
 | `RaidHauls` | Node in main | Each machine reports its own haul to the host on extraction; the host tells everyone. Cleared when a raid starts. |
 | UI | Control scenes | Loadout screen from the lobby (`LoadoutScreen`, `ItemButton`), the loot screen in the raid (`LootScreen`), the haul in the lobby's rows. |
-
-What changes in code that exists (still to come, in stage 4):
-
-- `Health` gets a damage filter, so worn armor can take its share without
-  `Health` knowing about armor.
 
 **Networking stays small.** Loot is per player, so rolling, searching and
 taking happen on each player's own machine and are never sent. Only what
@@ -267,10 +275,10 @@ committed on its own.
 3. **Death is final** (done). No respawn in raids, losses on death and
    time-out, spectating, the *killed* outcome. The test range keeps
    respawning.
-4. **Armor, meds and the ember.** Armor's damage share and durability,
-   using meds (a key and a touch button), the Lantern ember at the Toll.
-   Until enemies exist, the test range gets a turret dummy that shoots back,
-   to test armor and meds.
+4. **Armor, meds and the ember** (done). Armor's damage share and
+   durability, using meds (H, MED or a tap in the bag), the Lantern ember
+   in the furnace cradle at the first Toll. Until enemies exist, the test
+   range has a damage pad to test armor and meds.
 
 ## Later ideas
 

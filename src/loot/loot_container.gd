@@ -3,7 +3,8 @@ class_name LootContainer
 extends Node3D
 ## Something in a map players search: a crate, a locker, a desk. Each raid,
 ## every player gets their own copy of its contents, rolled at random on
-## their own machine and never sent anywhere. Using it opens it; what is
+## their own machine and never sent anywhere. A sealed one starts each raid
+## shut and empty until something stocks it. Using it opens it; what is
 ## shown and how is up to whoever listens to opened. Builds its own box and
 ## the area players aim at.
 
@@ -26,6 +27,10 @@ const GROUP := &"loot_containers"
 	set(value):
 		color = value
 		_rebuild()
+## Shut each raid until stock() puts something in it.
+@export var sealed := false
+## What a player looking at it is told while it is shut.
+@export var sealed_prompt := "Sealed"
 
 ## This player's copy; null outside a raid they are in.
 var cache: LootCache
@@ -36,6 +41,7 @@ var searching := false:
 		set_process(value)
 
 var _raid: Raid
+var _shut := false
 var _block: GreyboxBlock
 var _pickup: Interactable
 var _shape: CollisionShape3D
@@ -67,19 +73,38 @@ func _on_raid_state_changed() -> void:
 	if inside and cache == null:
 		var rng := RandomNumberGenerator.new()
 		rng.randomize()
-		var stacks: Array[ItemStack] = table.roll(rng) if table != null else []
+		var stacks: Array[ItemStack] = []
+		if table != null:
+			stacks = table.roll(rng)
 		cache = LootCache.new(stacks, search_time)
 		cache.changed.connect(_show)
+		_shut = sealed
 	elif not inside:
 		cache = null
 		searching = false
 	_show()
 
 
+## Hides stacks in this player's copy and opens it if it was shut. Does
+## nothing outside a raid this player is in.
+func stock(stacks: Array[ItemStack]) -> void:
+	if cache == null:
+		return
+	_shut = false
+	cache.add(stacks)
+	_show()
+
+
+## Whether it is shut until stocked.
+func is_shut() -> bool:
+	return cache != null and _shut
+
+
 func _show() -> void:
 	if _pickup == null:
 		return
-	_pickup.usable = cache != null
+	_pickup.usable = cache != null and not _shut
+	_pickup.unusable_prompt = sealed_prompt if is_shut() else ""
 	if cache == null:
 		return
 	if not cache.is_searched():

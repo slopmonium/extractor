@@ -22,6 +22,9 @@
 [ext_resource type="PackedScene" path="res://src/loot/kinds/server_rack.tscn" id="20_xkte1"]
 [ext_resource type="PackedScene" path="res://src/loot/kinds/vault_shelf.tscn" id="21_xfojj"]
 [ext_resource type="PackedScene" path="res://src/loot/kinds/cradle.tscn" id="22_4t1t6"]
+[ext_resource type="Script" path="res://src/loot/loot_container.gd" id="23_lootc"]
+[ext_resource type="Script" path="res://src/maps/foundry_7/toll_offering.gd" id="24_offer"]
+[ext_resource type="Resource" path="res://src/items/data/lantern_ember.tres" id="25_ember"]
 
 [sub_resource type="Environment" id="Environment_df0vb"]
 background_mode = 1
@@ -1691,11 +1694,15 @@ color = Color(0.3, 0.32, 0.37, 1)
 
 [node name="Furnace" type="Node3D" parent="." unique_id=1312257377]
 
-[node name="Cradle" type="StaticBody3D" parent="Furnace" unique_id=943383711]
+[node name="Cradle" type="Node3D" parent="Furnace" unique_id=943383711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-script = ExtResource("2_hm8sw")
+script = ExtResource("23_lootc")
+title = "Furnace cradle"
+search_time = 1.2
 size = Vector3(2.5, 1.2, 2.5)
 color = Color(0.84, 0.68, 0.36, 1)
+sealed = true
+sealed_prompt = "The cradle is cold until the Bell tolls"
 
 [node name="Cage1" type="StaticBody3D" parent="Furnace" unique_id=884376525]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5, 0)
@@ -3286,7 +3293,13 @@ enabled = false
 [node name="Toll" type="Node" parent="Raid" unique_id=1713234354 groups=["raid_features"]]
 script = ExtResource("5_h4mut")
 beats_at = PackedFloat32Array(300, 60)
-announcements = PackedStringArray("The Bell tolls · the airlock is open", "The Bell tolls again · one minute left")
+announcements = PackedStringArray("The Bell tolls · the airlock is open · an ember wakes in the furnace cradle", "The Bell tolls again · one minute left")
+
+[node name="EmberOffering" type="Node" parent="Raid" unique_id=1795530117 node_paths=PackedStringArray("toll", "container")]
+script = ExtResource("24_offer")
+toll = NodePath("../Toll")
+container = NodePath("../../Furnace/Cradle")
+items = Array[Resource]([ExtResource("25_ember")])
 
 [node name="AirlockGate" type="Node" parent="Raid" unique_id=60133405 node_paths=PackedStringArray("toll", "zone") groups=["raid_features"]]
 script = ExtResource("6_831i1")

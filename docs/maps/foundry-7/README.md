@@ -258,7 +258,9 @@ The host picks one of three entries per raid, and the whole party enters there
 Two beats on the raid timer. At each, every light in the foundry gutters out
 and comes back while the furnace flares, and everyone is told:
 
-- At 5:00 left: "The Bell tolls · the airlock is open". E3 opens.
+- At 5:00 left: "The Bell tolls · the airlock is open · an ember wakes in
+  the furnace cradle". E3 opens, and the cradle in the furnace's centre,
+  cold until now, holds a Lantern ember for each player.
 - At 1:00 left: "The Bell tolls again · one minute left".
 
 ### Using things

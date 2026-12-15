@@ -47,6 +47,7 @@ browsers have neither Steam nor the UDP connections direct connect needs.
 | Crouch | Ctrl or C (hold) | CROUCH (toggle) |
 | Reload | R | RELOAD |
 | Use, search | E | USE |
+| Use a med | H | MED |
 | Bag | Tab or I | BAG |
 | Pause | Esc | II |
 | Network info | F3 | |
@@ -130,7 +131,8 @@ src/
   player/     Player (CharacterBody3D) and its parts: PlayerMotor (movement),
               PlayerLook (simulated view), FirstPersonCamera (what you see),
               Interactor (what you can use), Inventory (the kit), Loadout
-              (worn gear into the gun), PlayerSpawner, input sources
+              (worn gear into the gun), BodyArmor (armor's share of each
+              hit), MedUser (using meds), PlayerSpawner, input sources
   interaction/ Interactable (something a player uses with E / USE)
   maps/       GameMap (a map's root), MapCatalog (which map: --map=ID),
               SpawnLayout (entries the party spawns at), test_range/,
@@ -231,7 +233,11 @@ Foundry 7 opens it beside your bag: items turn up one at a time while it is
 open, and you stand still until you close it. Tap an item to take it and
 one of yours to put it back; **Tab** (or **BAG**) opens the bag on its own.
 Every player gets their own copy of each container, rolled for them each
-raid. The lobby shows what each raider brought out. The full plan:
+raid. The lobby shows what each raider brought out. Worn armor takes its
+share of each hit and wears down; **H** (or **MED**, or a tap in the bag)
+uses a med, walking slowly until it is done. At the first Toll, a Lantern
+ember waits for each player in the furnace cradle. The test range's red
+pad hurts, to try armor and meds. The full plan:
 [docs/loot-and-gear.md](docs/loot-and-gear.md).
 
 ## Building and releasing

@@ -63,6 +63,18 @@ func search(delta: float) -> void:
 		changed.emit()
 
 
+## Hides more stacks in it, to be found by searching again.
+func add(stacks: Array[ItemStack]) -> void:
+	if stacks.is_empty():
+		return
+	_hidden.append_array(stacks)
+	capacity = maxi(capacity, _found.size() + _hidden.size())
+	if _searched:
+		_searched = false
+		_progress = 0.0
+	changed.emit()
+
+
 ## Takes a found stack out.
 func take(index: int) -> ItemStack:
 	if index < 0 or index >= _found.size():

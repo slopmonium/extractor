@@ -3,13 +3,16 @@ extends Control
 ## The player's bag in a raid, beside a container they opened (or alone).
 ## The container's items turn up one at a time while it is open. Tap a
 ## container item to take it, one of yours to put it back; with only the
-## bag open, tap carried gear to wear it and worn gear to take it off.
+## bag open, tap carried gear to wear it, worn gear to take it off and a
+## med to use it (whoever listens to med_requested uses it).
 ## Moves follow LootMoves; the screen only shows and asks. While it is
 ## open the player stands still (PlayerControls is stopped by whoever opens
 ## it).
 
 ## The player closed it (E, Tab, Esc or the button).
 signal closed
+## With only the bag open, the player tapped the med carried in slot index.
+signal med_requested(index: int)
 
 const SLOT_NAMES := {&"weapon": "Weapon", &"armor": "Armor", &"pack": "Pack"}
 const NO_ROOM_BAG := "No room in your bag"
@@ -159,9 +162,16 @@ func _use_carried(index: int) -> void:
 	if _container != null:
 		if not LootMoves.put_back(_kit, index, _container.cache):
 			_note("Not until it's searched" if not _container.cache.is_searched() else NO_ROOM_HERE)
+	elif _kit.carried_at(index).definition is MedItem:
+		med_requested.emit(index)
 	elif not _kit.carried_at(index).definition.worn_slot().is_empty():
 		if not LootMoves.wear(_kit, index):
 			_note(NO_ROOM_BAG)
+
+
+## Shows text in place of the hint for a moment, e.g. why a move failed.
+func note(text: String) -> void:
+	_note(text)
 
 
 func _note(text: String) -> void:
@@ -175,7 +185,7 @@ func _show_hint() -> void:
 	if _container != null:
 		_hint.text = "Tap an item to take it, one of yours to put it back."
 	else:
-		_hint.text = "Tap carried gear to wear it, worn gear to take it off."
+		_hint.text = "Tap carried gear to wear it, a med to use it, worn gear to take it off."
 
 
 func _add_button(parent: Container, stack: ItemStack, caption: String, detail: bool) -> ItemButton:

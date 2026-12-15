@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://src/loot/kinds/weapon_case.tscn" id="12_weapon_case"]
 [ext_resource type="PackedScene" path="res://src/loot/kinds/desk.tscn" id="13_desk"]
 [ext_resource type="PackedScene" path="res://src/loot/kinds/vault_shelf.tscn" id="14_vault_shelf"]
+[ext_resource type="Script" path="res://src/world/damage_pad.gd" id="15_pad"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.32, 0.47, 0.68, 1)
@@ -239,6 +240,10 @@ position = Vector3(12, 0.4, 28.5)
 
 [node name="VaultShelf" parent="Loot" instance=ExtResource("14_vault_shelf")]
 position = Vector3(15, 1.0, 29.2)
+
+[node name="DamagePad" type="Area3D" parent="."]
+position = Vector3(-5, 0, 19.5)
+script = ExtResource("15_pad")
 
 [node name="SpawnPoints" type="Node3D" parent="."]
 script = ExtResource("6_spawns")

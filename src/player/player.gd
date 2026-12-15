@@ -2,9 +2,9 @@ class_name Player
 extends CharacterBody3D
 ## A player body. It holds no rules of its own: on the machine of the peer
 ## that owns it, every physics tick it takes one frame from its input source
-## and hands it to the motor and the weapon. On other machines it is a copy
-## that only shows what the owner reports (see PlayerStateSync). Spawning,
-## respawning and who controls it are decided elsewhere.
+## and hands it to the meds, the motor and the weapon. On other machines it
+## is a copy that only shows what the owner reports (see PlayerStateSync).
+## Spawning, respawning and who controls it are decided elsewhere.
 
 ## Render layer of the player's own body, hidden from its own camera.
 const OWN_BODY_LAYER := 1 << 19
@@ -24,6 +24,8 @@ var _collision_layer := 0
 @onready var weapon: HitscanWeapon = $Weapon
 @onready var interactor: Interactor = $Interactor
 @onready var inventory: Inventory = $Inventory
+@onready var armor: BodyArmor = $Armor
+@onready var meds: MedUser = $Meds
 @onready var camera: FirstPersonCamera = $Head/Camera3D
 @onready var view_model: Node3D = $Head/Camera3D/ViewModel
 @onready var _third_person: Array[GeometryInstance3D] = [$BodyMesh, $Head/WorldGun]
@@ -58,6 +60,7 @@ func respawn(at: Transform3D) -> void:
 	motor.reset()
 	weapon.reset()
 	interactor.clear()
+	meds.cancel()
 	health.reset()
 	# A teleport: don't smooth the jump from the old position.
 	reset_physics_interpolation()
@@ -94,6 +97,7 @@ func _physics_process(delta: float) -> void:
 		frame = PlayerInputFrame.new()
 		frame.yaw = input_source.view_angles().x
 		frame.pitch = input_source.view_angles().y
+	meds.tick(frame, delta)
 	look.apply(Vector2(frame.yaw, frame.pitch))
 	motor.step(frame, delta)
 	weapon.tick(frame, delta)
